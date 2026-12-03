@@ -168,7 +168,7 @@ input,textarea{font:400 1rem var(--body);padding:10px;border:2px solid var(--lin
 <section id="canela" hidden style="display:flex;flex-direction:column;gap:16px"><div id="cBox" class="cgame"></div></section>
 <section id="pref" hidden style="display:flex;flex-direction:column;gap:16px"><div id="pfBox" class="pf"></div></section>
 <section id="pix" hidden style="display:flex;flex-direction:column;gap:16px"><h2>Apoie o Zoop</h2><p>O Zoop é feito com carinho para que as brincadeiras da nossa infância não sejam esquecidas. Jogar é de graça. Se quiser ajudar o projeto a crescer, faça um Pix de qualquer valor.</p><div class="card"><strong>Chave Pix (e-mail)</strong><span id="pixKey" class="pk"></span><button id="copyPix" style="align-self:flex-start">Copiar chave Pix</button><p id="pixOut" class="tag" aria-live="polite"></p></div><div class="card"><strong>Como fazer</strong><ol><li>Abra o app do seu banco e escolha Pix.</li><li>Escolha pagar com chave e cole a chave copiada.</li><li>Digite o valor, confira o nome que aparece e confirme.</li></ol></div><p class="tag">Obrigado por cuidar das brincadeiras com a gente!</p></section>
-<footer class="bar"><p><strong>Contato</strong></p><p><span id="mail">nossozoop@gmail.com</span></p><button id="copyMail" style="align-self:flex-start">Copiar e-mail</button><button id="cnToggle" style="align-self:flex-start">Esconder a Chiquinha</button></footer>
+<footer class="bar"><p><strong>Contato</strong></p><p><span id="mail">nossozoop@gmail.com</span></p><button id="copyMail" style="align-self:flex-start">Copiar e-mail</button><button id="cnToggle" style="align-self:flex-start">Esconder a Chiquinha</button><button id="goPix" style="align-self:flex-start">Apoie o Zoop</button></footer>
 </main>
 <script>
 const G=[
@@ -802,9 +802,10 @@ const P=[['Brincadeiras',[['home','Jogar'],['chess','Xadrez'],['sing','Cantigas'
 function tab(id){stop();if(id!=='canela'){try{cgStop()}catch(e){}}const all=P.flatMap(p=>p[1].map(t=>t[0])),sec=id==='game'?'home':id;
  ['game',...all].forEach(s=>$(s).hidden=s!==id);const pi=P.findIndex(p=>p[1].some(t=>t[0]===sec));
  [...$('pillars').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));
- $('tabs').replaceChildren(...P[pi][1].map(([k,t])=>{const b=el('button',t);b.dataset.k=k;b.setAttribute('aria-pressed',k===sec);b.onclick=()=>tab(k);return b}));
+ $('tabs').replaceChildren(...P[pi][1].filter(t=>t[0]!=='pix').map(([k,t])=>{const b=el('button',t);b.dataset.k=k;b.setAttribute('aria-pressed',k===sec);b.onclick=()=>tab(k);return b}));
  cnVis(id);if(id!=='canela')cgStop();if(id==='world')globe();scrollTo(0,0)}
 P.forEach(([n,t])=>{const b=el('button',n);b.onclick=()=>tab(t[0][0]);$('pillars').append(b)});
+$('goPix').onclick=()=>tab('pix');
 function copy(text,btn){const done=()=>btn.textContent='Copiado';const sel=()=>{const r=document.createRange();r.selectNodeContents($('mail'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='Selecione e copie'};try{navigator.clipboard.writeText(text).then(done,sel)}catch(e){sel()}}
 // formulários: montam um e-mail para o Zoop!
 document.querySelectorAll('form[data-subject]').forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const body=[...f.querySelectorAll('input:not([type=checkbox]),textarea')].map(i=>i.dataset.label+': '+i.value).concat([...f.querySelectorAll('input[type=checkbox]')].map(i=>i.dataset.label+': sim')).join('\n');
