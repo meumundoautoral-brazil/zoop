@@ -251,6 +251,8 @@ X.move=(s,m)=>{const b=s.b.slice();let p=b[m.f];b[m.to]=p;b[m.f]='';if(m.ep!==un
  return{b,w:!s.w,c,e:m.dbl===undefined?-1:m.dbl}};
 X.legal=s=>pseudo(s).filter(m=>!X.check(X.move(s,m),s.w));
 const MAIL='nossozoop@gmail.com';
+// Para envio direto sem app de e-mail: crie uma chave grátis em web3forms.com (com o e-mail acima) e cole aqui.
+const FORM_KEY='';
 const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
 // abas
 CATS.forEach((n,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=n;b.append(s);b.onclick=()=>{cat=cat===i?-1:i;list();if(cat>=0)$('count').scrollIntoView()};$('cats').append(b)});
@@ -871,9 +873,14 @@ $('goPix').onclick=()=>tab('pix');
 function copy(text,btn){const done=()=>btn.textContent='Copiado';const sel=()=>{const r=document.createRange();r.selectNodeContents($('mail'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='Selecione e copie'};try{navigator.clipboard.writeText(text).then(done,sel)}catch(e){sel()}}
 // formulários: montam um e-mail para o Zoop!
 document.querySelectorAll('form[data-subject]').forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const body=[...f.querySelectorAll('input:not([type=checkbox]),textarea')].map(i=>i.dataset.label+': '+i.value).concat([...f.querySelectorAll('input[type=checkbox]')].map(i=>i.dataset.label+': sim')).join('\n');
- const out=f.querySelector('.out');out.replaceChildren(el('p','Falta enviar. Toque em abrir o e-mail. Se não abrir, copie o texto e mande para '+MAIL+'.'));
- const a=el('a','Abrir o e-mail','link');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(body);
- const c=el('button','Copiar texto');c.type='button';const pre=el('p',body,'pre');c.onclick=()=>{const s=()=>{getSelection().selectAllChildren(pre);c.textContent='Selecione e copie'};try{navigator.clipboard.writeText(body).then(()=>c.textContent='Copiado',s)}catch(e){s()}};out.append(a,c,pre)});
+ const out=f.querySelector('.out');const subj=f.dataset.subject;
+ const fallback=()=>{out.replaceChildren(el('p','Escolha como enviar. Se um não abrir, use o outro ou copie o texto e mande para '+MAIL+'.'));
+  const a=el('a','Abrir no app de e-mail','link');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  const g=el('a','Abrir no Gmail','link');g.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);g.target='_blank';g.rel='noopener';
+  const c=el('button','Copiar texto');c.type='button';const pre=el('p',body,'pre');c.onclick=()=>{const s=()=>{getSelection().selectAllChildren(pre);c.textContent='Selecione e copie'};try{navigator.clipboard.writeText(body).then(()=>c.textContent='Copiado',s)}catch(e){s()}};out.append(a,g,c,pre)};
+ if(!FORM_KEY){fallback();return}
+ out.replaceChildren(el('p','Enviando...'));
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Zoop: '+subj,from_name:'Zoop (app)',message:body})}).then(r=>r.json()).then(j=>{if(j&&j.success){out.replaceChildren(el('p','Enviado! Obrigado pela sua mensagem.'));f.reset()}else fallback()}).catch(fallback)});
 $('copyMail').onclick=e=>copy(MAIL,e.target);
 // xadrez
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},NOME={k:'rei',q:'dama',r:'torre',b:'bispo',n:'cavalo',p:'peão'};
