@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6d3413"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style></head><body>
-<title>Zoop! Jogos para Grupo</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Zoop! Jogos para Grupo</title><meta name="description" content="Mais de 200 jogos, cantigas, xadrez e a Chiquinha para brincar com a sua turma."><meta property="og:type" content="website"><meta property="og:site_name" content="Zoop!"><meta property="og:title" content="Zoop! Jogos para Grupo"><meta property="og:description" content="Mais de 200 jogos, cantigas, xadrez e a Chiquinha para brincar com a sua turma."><meta property="og:url" content="https://meumundoautoral-brazil.github.io/zoop/"><meta property="og:image" content="https://meumundoautoral-brazil.github.io/zoop/zoop-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://meumundoautoral-brazil.github.io/zoop/zoop-share.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6d3413"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style></head><body>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:wght@400;700;900&display=swap">
 <style>
 /* uma coluna de celular; visual único tirado do logo */
@@ -101,7 +101,12 @@ input,textarea{font:400 1rem var(--body);padding:10px;border:2px solid var(--lin
 .ctruck.stop .wh{animation:none}
 .cmsg{min-height:1.6em}
 .pk{font-weight:900;overflow-wrap:anywhere;user-select:all;font-size:1.1rem}
-@media (prefers-reduced-motion:reduce){.cn,.cn *,.hole,.bub,.ctruck .wh{animation:none!important}}
+main{position:relative;z-index:1}
+.cn.tug svg{transform-origin:100% 60%;animation:cnTugD .22s ease-in-out infinite alternate}
+.tabs button.tug{animation:tugT .22s ease-in-out infinite alternate}
+@keyframes cnTugD{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateX(-3px)}}
+@keyframes tugT{from{transform:translateX(0) rotate(0)}to{transform:translateX(calc(var(--d,1)*-7px)) rotate(calc(var(--d,1)*-4deg))}}
+@media (prefers-reduced-motion:reduce){.hole,.bub,.ctruck .wh{animation:none!important}}
 
 .pf{display:flex;flex-direction:column;gap:12px}
 .pfo{width:100%;text-align:left;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:900 1.05rem/1.3 var(--body);border-width:3px}
@@ -259,30 +264,41 @@ function cnSvg(){return `<svg viewBox="0 0 100 80" aria-hidden="true"><g ${CK}>
 const cnEl=document.createElement('button');cnEl.type='button';cnEl.className='cn walk';
 cnEl.setAttribute('aria-label','Chiquinha, a cachorrinha do Zoop. Toque para ela cavar um buraquinho e aparecer em outro lugar.');
 cnEl.innerHTML='<span class="fl">'+cnSvg()+'</span>';document.body.append(cnEl);
-let cn={x:12,y:0,dir:1,mode:RM?'stand':'walk',busy:false,until:0,off:false,hid:false,last:0};
+let cn={x:12,y:0,dir:1,mode:'walk',busy:false,until:0,off:false,hid:false,last:0};
 try{cn.off=localStorage.getItem('zoop-canela')==='0'}catch(e){}
 const cnMax=()=>[Math.max(0,innerWidth-72),Math.max(70,innerHeight-64)];
 const cnPos=()=>{cnEl.style.transform='translate('+Math.round(cn.x)+'px,'+Math.round(cn.y)+'px)'};
 const cnSet=m=>{cn.mode=m;cnEl.className='cn '+m+(cn.dir<0?' left':'')};
 const cnApply=()=>{cnEl.hidden=cn.off||cn.hid;$('cnToggle').textContent=cn.off?'Chamar a Chiquinha':'Esconder a Chiquinha'};
-function cnVis(id){cn.hid=['chess','color','world','canela'].includes(id);cnApply()}
+function cnVis(id){cnTugEnd();cn.hid=['chess','color','world','canela'].includes(id);cnApply()}
 function cnHole(x,y){const h=el('div',undefined,'hole');h.style.left=(x+13)+'px';h.style.top=(y+50)+'px';document.body.append(h);setTimeout(()=>h.remove(),3300)}
 function cnSay(x,y,t){const b=el('div',t,'bub');b.style.left=Math.max(4,Math.min(innerWidth-56,x+30))+'px';b.style.top=Math.max(4,y-24)+'px';document.body.append(b);setTimeout(()=>b.remove(),950)}
-function cnTap(){if(cn.busy||cn.off)return;cn.busy=true;cnHole(cn.x,cn.y);
+function cnTap(){if(cn.busy||cn.off)return;cnTugEnd();cn.busy=true;cnHole(cn.x,cn.y);
  const go=()=>{const[mx,my]=cnMax();cn.x=Math.random()*mx;cn.y=70+Math.random()*(my-70);cn.dir=Math.random()<.5?1:-1;cnPos();cnHole(cn.x,cn.y);
   cnSet(RM?'stand':'rise');cnSay(cn.x,cn.y,'Au!');
   setTimeout(()=>{cnSet(RM?'stand':'walk');cn.busy=false;cn.until=performance.now()+4000+Math.random()*5000},RM?0:450)};
  if(RM)go();else{cnSet('sink');setTimeout(go,450)}}
 cnEl.onclick=cnTap;
+function cnBeh(){cn.behind=Math.random()<.4;cnEl.style.zIndex=cn.behind?0:60}
+function cnPickTab(){const r=[...$('tabs').children].filter(b=>{const q=b.getBoundingClientRect();return q.width>0&&q.top>8&&q.bottom<innerHeight-80&&q.left>=0&&q.right<=innerWidth});return r.length?r[Math.random()*r.length|0]:null}
+function cnTugEnd(){if(cn.plan){cn.plan.el.classList.remove('tug');cn.plan=null}cnEl.style.zIndex=60;cnSet('walk')}
+function cnTugStart(b){const q=b.getBoundingClientRect(),L=q.left>110;cn.plan={el:b,ph:'go',L,end:0};cnEl.style.zIndex=60;b.style.setProperty('--d',L?-1:1);cnSet('walk')}
+function cnPlan(t,dt){const pl=cn.plan,b=pl.el;if(!b.isConnected){cnTugEnd();cn.until=t+3000;return}const q=b.getBoundingClientRect(),sp=120*dt;
+ if(pl.ph==='go'){if(q.top<4||q.bottom>innerHeight-4){cnTugEnd();cn.until=t+3000;return}
+  const tx=pl.L?q.left-62:q.right-10,ty=q.top+q.height/2-30,dx=tx-cn.x,dy=ty-cn.y,d=Math.hypot(dx,dy);
+  if(d<=sp+1){cn.x=tx;cn.y=ty;cn.dir=pl.L?1:-1;cnSet('tug');b.classList.add('tug');cnSay(cn.x,cn.y,'Grrr!');pl.ph='pull';pl.end=t+2400}
+  else{cn.x+=dx/d*sp;cn.y+=dy/d*sp;if(Math.abs(dx)>6){const nd=dx>0?1:-1;if(nd!==cn.dir){cn.dir=nd;cnSet('walk')}}}}
+ else if(pl.ph==='pull'){if(t>pl.end){b.classList.remove('tug');pl.ph='back';cn.dir=Math.random()<.5?1:-1;cnSet('walk')}}
+ else{const my=cnMax()[1],dy=my-cn.y;if(dy<=sp){cn.y=my;cn.plan=null;cnSet('walk');cn.until=t+5000+Math.random()*6000;cnBeh()}else cn.y+=sp}}
 function cnTick(t){requestAnimationFrame(cnTick);const dt=Math.min(.05,(t-cn.last)/1000||0);cn.last=t;
  const[mx,my]=cnMax();if(cn.y>my)cn.y=my;if(cn.x>mx)cn.x=mx;
- if(!RM&&!cn.busy&&!cn.off&&!cn.hid&&!document.hidden){
-  if(cn.mode==='walk'){cn.x+=cn.dir*34*dt;if(cn.x<=0){cn.x=0;cn.dir=1;cnSet('walk')}else if(cn.x>=mx){cn.x=mx;cn.dir=-1;cnSet('walk')}
-   if(t>cn.until){cnSet('dig');cn.until=t+1700;cnHole(cn.x,cn.y)}}
-  else if(cn.mode==='dig'&&t>cn.until){cn.dir=Math.random()<.5?1:-1;cnSet('walk');cn.until=t+5000+Math.random()*6000}}
+ if(!cn.busy&&!cn.off&&!cn.hid&&!document.hidden){
+  if(cn.plan)cnPlan(t,dt);else if(cn.mode==='walk'){cn.x+=cn.dir*34*dt;if(cn.x<=0){cn.x=0;cn.dir=1;cnSet('walk')}else if(cn.x>=mx){cn.x=mx;cn.dir=-1;cnSet('walk')}
+   if(t>cn.until){const tb=Math.random()<.55&&cnPickTab();if(tb)cnTugStart(tb);else{cnSet('dig');cn.until=t+1700;cnHole(cn.x,cn.y);cnBeh()}}}
+  else if(cn.mode==='dig'&&t>cn.until){cn.dir=Math.random()<.5?1:-1;cnSet('walk');cn.until=t+5000+Math.random()*6000;cnBeh()}}
  cnPos()}
-cn.y=cnMax()[1];if(RM)cn.x=cnMax()[0]-8;cn.until=4000;cnSet(cn.mode);cnPos();cnApply();requestAnimationFrame(cnTick);
-$('cnToggle').onclick=()=>{cn.off=!cn.off;try{localStorage.setItem('zoop-canela',cn.off?'0':'1')}catch(e){}cnApply()};
+cn.y=cnMax()[1];cn.until=4000;cnSet(cn.mode);cnPos();cnApply();requestAnimationFrame(cnTick);
+$('cnToggle').onclick=()=>{cnTugEnd();cn.off=!cn.off;try{localStorage.setItem('zoop-canela',cn.off?'0':'1')}catch(e){}cnApply()};
 
 // Chiquinha na Bike: ajude a Chiquinha a alcançar o caminhão de mudança (funciona sem internet)
 const GW=560,GH=340;let gG=1000,gJV=410;
