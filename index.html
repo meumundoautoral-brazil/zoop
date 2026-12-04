@@ -130,7 +130,7 @@ main{position:relative;z-index:1}
 .gmini button{padding:6px 12px;font-size:.85rem}
 .gwrap:fullscreen{width:100vw;height:100vh;border:0;border-radius:0}
 @media (max-height:480px){.gov{gap:6px;padding:8px}.gov h2{font-size:1.1rem}.gov .big{padding:8px;font-size:1rem}}
-.ct summary{font-weight:900;cursor:pointer}.ct p{margin:8px 0 4px}.ct[open]{background:#fff}</style>
+.ct summary{font-weight:900;cursor:pointer}.ct p{margin:8px 0 4px}.ct[open]{background:#fff}.sbem{font-style:normal;font-weight:400;line-height:1}.sbbig{font-size:4.2rem;text-align:center;width:100%}.agbtn .sbem{font-size:3rem;text-align:center}.ct summary .sbem{font-size:1.3rem;margin-right:2px}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".8"/></filter></defs></svg>
 <main>
 <nav class="pillars" id="pillars" aria-label="Partes do Zoop"></nav>
@@ -141,6 +141,7 @@ main{position:relative;z-index:1}
  <button class="big" id="draw">Sortear brincadeira</button>
  <div class="row" id="filters" role="group" aria-label="Onde vocês estão?"></div>
  <button id="goSing" class="card agbtn"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3Z" fill="#f0a828" stroke="#4a220d" stroke-width="3" stroke-linejoin="round"/></svg><span><strong>Complete a cantiga</strong><small>Viagem pelo Brasil e Troféu Infância</small></span></button>
+ <button id="goSab" class="card agbtn"><b class="sbem" aria-hidden="true">💡</b><span><strong>Você sabia?</strong><small>150 curiosidades que a gente nunca parou para pensar</small></span></button>
  <button id="goCan" class="card agbtn"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#4a220d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M28 32Q8 36 12 64Q28 66 36 44Z" fill="#9a5518"/><path d="M72 32Q92 36 88 64Q72 66 64 44Z" fill="#9a5518"/><circle cx="50" cy="50" r="28" fill="#e0963f"/><ellipse cx="50" cy="62" rx="13" ry="10" fill="#efc07c"/><circle cx="50" cy="57" r="4.5" fill="#2b1408"/><circle cx="39" cy="45" r="3" fill="#2b1408" stroke="none"/><circle cx="61" cy="45" r="3" fill="#2b1408" stroke="none"/><path d="M44 68Q50 73 56 68" fill="none"/><path d="M50 24L38 15L38 33ZM50 24L62 15L62 33Z" fill="#4caf50"/><circle cx="50" cy="24" r="4" fill="#1f6f43"/><path d="M28 78L72 78L50 96Z" fill="#43a047"/></g></svg><span><strong>Ajude a Chiquinha</strong><small>Bike, rampas e cambalhotas até o caminhão!</small></span></button>
  <button id="goPf" class="card agbtn"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="30" cy="50" r="24" fill="#f0a828" stroke="#4a220d" stroke-width="3"/><circle cx="70" cy="50" r="24" fill="#b8500f" stroke="#4a220d" stroke-width="3"/><text x="30" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#4a220d" font-family="Nunito Sans,system-ui,sans-serif">A</text><text x="70" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#fff8ea" font-family="Nunito Sans,system-ui,sans-serif">B</text></svg><span><strong>Você prefere?</strong><small>60 dilemas para a turma votar</small></span></button>
  <button id="goAg" class="card agbtn"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 92V42L50 20L88 42V92Z" fill="#fff8ea" stroke="#4a220d" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="46" width="56" height="14" fill="#6d3413"/><circle cx="46" cy="53" r="4" fill="none" stroke="#f0a828" stroke-width="2"/><path d="M49 56l4 4" stroke="#f0a828" stroke-width="2"/><rect x="40" y="66" width="20" height="26" fill="#f0a828" stroke="#4a220d" stroke-width="3"/><path d="M44 18q6-12 12 0" fill="#f0a828" stroke="#4a220d" stroke-width="3"/></svg><span><strong>Agência Zoop</strong><small>Jogo de detetive com 30 casos</small></span></button>
@@ -168,6 +169,7 @@ main{position:relative;z-index:1}
 <section id="mem" hidden style="display:flex;flex-direction:column;gap:16px"><h2>Memórias Zoop</h2><p>Uma biblioteca das brincadeiras da nossa infância e do mundo, para a nossa cultura não ser esquecida. Os desenhos são ilustrações simples em aquarela Zoop.</p><label for="mq">Procurar<input id="mq" type="search"></label><div class="row" id="mchips"></div><p id="mcount" class="lead" aria-live="polite"></p><div id="mlist" class="mlist"></div><button id="mmore">Mostrar mais</button><p class="card">Ainda faltam brincadeiras do Norte e do Centro-Oeste. Conhece alguma? Conte abaixo ou na aba Sugerir.</p><h2>Conte a sua memória</h2><form data-subject="Memória Zoop"><label for="mn">Seu nome<input id="mn" data-label="Seu nome" required></label><label for="mc">Cidade<input id="mc" data-label="Cidade" required></label><label for="md">Década<input id="md" data-label="Década" required></label><label for="mb">Brincadeira<input id="mb" data-label="Brincadeira" required></label><label for="mt">Sua lembrança<textarea id="mt" data-label="Sua lembrança" rows="4" required></textarea></label><label class="ck" for="mok"><input type="checkbox" id="mok" data-label="Autorizo publicar no Zoop!" required> Autorizo publicar no Zoop!</label><button class="big">Preparar envio</button><div class="out" aria-live="polite"></div></form></section>
 <section id="crowd" hidden style="display:flex;flex-direction:column;gap:16px"><h2>A galera jogando</h2><div class="card"><p>As primeiras fotos ainda vão chegar. Mostre sua turma brincando.</p></div><p>Preencha, abra o e-mail e <strong>anexe a foto ou o vídeo</strong>. Publicamos depois de conferir.</p><form data-subject="Foto da galera Zoop"><label for="gn">Seu nome<input id="gn" data-label="Seu nome" required></label><label for="gc">Cidade<input id="gc" data-label="Cidade" required></label><label for="gb">Brincadeira<input id="gb" data-label="Brincadeira" required></label><label class="ck" for="gok"><input type="checkbox" id="gok" data-label="Todos que aparecem autorizaram a publicação, e no caso de crianças, os responsáveis" required> Todos que aparecem autorizaram a publicação, e no caso de crianças, os responsáveis</label><button class="big">Preparar envio</button><div class="out" aria-live="polite"></div></form></section>
 <section id="sug" hidden style="display:flex;flex-direction:column;gap:16px"><h2>Sugira um jogo</h2><p>Qual brincadeira está faltando?</p><form data-subject="Sugestão de jogo para o Zoop"><label for="sn">Seu nome<input id="sn" data-label="Seu nome"></label><label for="sj">Nome do jogo<input id="sj" data-label="Nome do jogo" required></label><label for="sr">Como se joga<textarea id="sr" data-label="Como se joga" rows="4" required></textarea></label><button class="big">Preparar envio</button><div class="out" aria-live="polite"></div></form></section>
+<section id="sabia" hidden style="display:flex;flex-direction:column;gap:16px"><div id="sbBox" style="display:flex;flex-direction:column;gap:16px;align-items:stretch"></div></section>
 <section id="sing" hidden style="display:flex;flex-direction:column;gap:16px"><div id="sBox" style="display:flex;flex-direction:column;gap:16px"></div></section>
 <section id="agency" hidden style="display:flex;flex-direction:column;gap:16px"><div id="agBox" style="display:flex;flex-direction:column;gap:16px"></div></section>
 <section id="canela" hidden style="display:flex;flex-direction:column;gap:16px"><div id="cBox" class="cgame"></div></section>
@@ -814,7 +816,7 @@ function pfDraw(){const box=$('pfBox');box.replaceChildren();const q=PFQ[pf.orde
 pfDeal();pfDraw();
 $('goPf').onclick=()=>tab('pref');
 // três pilares
-const P=[['Brincadeiras',[['home','Jogar'],['chess','Xadrez'],['sing','Cantigas'],['canela','Chiquinha'],['pref','Prefere?']]],['Cultura',[['world','Globo'],['hist','História'],['color','Colorir']]],['Resgate',[['mem','Memórias'],['crowd','Galera'],['sug','Sugerir'],['pix','Apoie']]],['Agência',[['agency','Agência Zoop']]]];
+const P=[['Brincadeiras',[['home','Jogar'],['chess','Xadrez'],['sing','Cantigas'],['canela','Chiquinha'],['pref','Prefere?']]],['Cultura',[['world','Globo'],['hist','História'],['sabia','Você sabia?'],['color','Colorir']]],['Resgate',[['mem','Memórias'],['crowd','Galera'],['sug','Sugerir'],['pix','Apoie']]],['Agência',[['agency','Agência Zoop']]]];
 function tab(id){stop();if(id!=='canela'){try{cgStop()}catch(e){}}const all=P.flatMap(p=>p[1].map(t=>t[0])),sec=id==='game'?'home':id;
  ['game',...all].forEach(s=>$(s).hidden=s!==id);const pi=P.findIndex(p=>p[1].some(t=>t[0]===sec));
  [...$('pillars').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));
@@ -1092,6 +1094,196 @@ function sQLevel(){const c=cq.l[cq.i],b=$('sBox');b.replaceChildren();cq.w=0;
 function sQEnd(){const b=$('sBox'),s=cq.stars,r=s>=27?'Mestre das Cantigas':s>=20?'Cantor de Roda':'Aprendiz de Cantigas',t=el('div',undefined,'trophy');t.innerHTML=trophy();
  const a=el('button','Jogar de novo','big');a.onclick=sQuiz;const sh2=el('button','Chamar a galera');sh2.onclick=()=>$('share').click();
  b.replaceChildren(t,el('h2','Fim do quiz!'),el('p','Você fez '+s+' de 30 estrelas.'),el('p',r,'lead'),el('p','Que tal cantar uma delas agora com a turma? Use o sorteio.'),a,sh2,ctBack())}
+const SB=[
+['✏️','Escola','Por que o lápis se chama "de chumbo" se não tem chumbo?','O miolo é feito de grafite, um mineral descoberto na Inglaterra no século XVI. Como parecia chumbo, o nome pegou e ficou até hoje.'],
+['🧽','Escola','Quem descobriu que a borracha apaga o lápis?','Em 1770, o cientista inglês Joseph Priestley notou que um pedaço de borracha natural apagava os riscos. Antes disso, muita gente apagava com miolo de pão.'],
+['🟩','Escola','De onde veio o quadro-negro?','Ele se espalhou no começo do século XIX, em escolas e academias militares dos Estados Unidos, como a de West Point. Antes, muito se ensinava com pequenas lousas individuais.'],
+['🔤','Escola','De onde vêm as letras que a gente usa?','O nosso alfabeto descende do alfabeto fenício, que passou para os gregos e depois para os romanos. As letras de hoje são parentes de sinais usados há mais de 3 mil anos.'],
+['🔢','Escola','Os números 1, 2, 3 são mesmo "arábicos"?','Eles nasceram na Índia e foram levados à Europa pelos árabes. Por isso o nome "algarismos arábicos" lembra quem espalhou, não quem inventou.'],
+['0️⃣','Escola','Quem inventou o zero?','Povos antigos já usavam espaços vazios para contar, mas foi na Índia que o zero virou número, com regras de cálculo. O matemático Brahmagupta escreveu essas regras no século VII.'],
+['➕','Escola','De onde vieram os sinais de mais e de menos?','Eles aparecem impressos num livro de matemática alemão de 1489, de Johannes Widmann. Antes, se escrevia "mais" e "menos" por extenso.'],
+['🟰','Escola','Por que o sinal de igual são duas linhas?','O galês Robert Recorde o usou em 1557 e explicou que não existe coisa mais igual do que duas retas paralelas.'],
+['📎','Escola','Quem inventou o clipe de papel?','Ninguém sabe qual foi o primeiro. O formato de hoje foi se desenhando no fim do século XIX, com vários inventores tentando resolver o mesmo problema.'],
+['📝','Escola','Quem decidiu que a nota vai de 0 a 10?','Não existe um inventor conhecido. As notas em números ganharam força nas escolas europeias entre os séculos XVIII e XIX, e cada país foi escolhendo a sua escala.'],
+['📅','Escola','Por que a semana tem 7 dias?','Povos da Mesopotâmia, como os babilônios, já organizavam o tempo em grupos de 7 dias, talvez ligados aos 7 astros visíveis a olho nu. Essa ideia viajou e chegou até nós.'],
+['⏱️','Escola','Por que a hora tem 60 minutos?','Os babilônios contavam em base 60, e esse costume sobreviveu nos relógios. Por isso o círculo também tem 360 graus.'],
+['🕛','Escola','Por que o relógio gira "para a direita"?','Os relógios copiaram as sombras dos relógios de sol, que no hemisfério norte, onde eles foram inventados, andam nesse sentido. Se tivessem nascido no sul, talvez girassem ao contrário.'],
+['🌞','Escola','Por que dizemos "AM" e "PM"?','São siglas do latim: "ante meridiem" (antes do meio-dia) e "post meridiem" (depois do meio-dia).'],
+['🗓️','Escola','Quem inventou o ano bissexto?','Júlio César, em 46 a.C., criou um calendário com um dia a mais a cada 4 anos para acertar a conta com o movimento do Sol. Pouco depois, o calendário foi chamado de juliano.'],
+['📆','Escola','Por que julho e agosto têm esses nomes?','Em homenagem aos imperadores romanos Júlio César e Augusto. Já setembro, outubro, novembro e dezembro significavam sétimo, oitavo, nono e décimo mês, de quando o ano começava em março.'],
+['🗒️','Escola','Por que os dias da semana têm "feira" em português?','No século VI, o bispo Martinho de Braga trocou os nomes ligados a deuses por "feira", que vem de um termo para dia de descanso. Por isso temos segunda-feira, terça-feira e assim por diante.'],
+['🌍','Escola','Por que existem fusos horários?','Eles surgiram com as ferrovias, no século XIX, quando cada cidade tinha a sua hora. Em 1884, uma conferência internacional escolheu Greenwich, na Inglaterra, como ponto de partida para contar as horas no mundo.'],
+['📏','Escola','Quem decidiu o tamanho do metro?','Na Revolução Francesa, os cientistas definiram o metro como a décima milionésima parte da distância entre o Polo Norte e o Equador. Era para criar uma medida igual para todos.'],
+['🌡️','Escola','A escala Celsius começou de cabeça para baixo?','Sim. Anders Celsius propôs em 1742 que a água fervesse a 0 grau e congelasse a 100. Depois a escala foi invertida.'],
+['⚽','Escola','Quem inventou o futebol?','Jogos de bola com os pés existem há milhares de anos, como o cuju, na China. As regras modernas foram escritas na Inglaterra em 1863.'],
+['🏅','Escola','Como começaram as Olimpíadas?','Os primeiros jogos olímpicos de que se tem registro foram na Grécia, em 776 a.C., em honra a Zeus. Eles voltaram em formato moderno em 1896.'],
+['🎲','Escola','Os dados são muito antigos?','Sim. Já havia dados há mais de 5 mil anos. Alguns dos mais antigos foram achados em regiões onde hoje ficam o Irã e o Iraque.'],
+['♟️','Escola','De onde veio o xadrez?','Ele descende de um jogo da Índia chamado chaturanga, de mais de 1.500 anos. Passou pela Pérsia e pelos árabes até chegar à Europa.'],
+['🃏','Escola','De onde vieram as cartas de baralho?','As cartas surgiram na China e chegaram à Europa no fim da Idade Média. Os naipes de hoje, como paus e copas, mudaram de país para país.'],
+['🏀','Escola','Qual a bola mais antiga do mundo?','Povos da Mesoamérica, como os olmecas, já faziam bolas de borracha há mais de 3 mil anos e jogavam com elas.'],
+['🛞','Mundo','Quem inventou a roda?','Não sabemos o nome. Por volta de 3500 a.C., na Mesopotâmia, ela já aparecia, a princípio como roda de oleiro para fazer vasos. Só depois foi para carroças.'],
+['🪙','Mundo','Quando surgiram as primeiras moedas?','Por volta do século VII a.C., no reino da Lídia, onde hoje fica a Turquia. Eram feitas de uma liga de ouro e prata.'],
+['📄','Mundo','Quem inventou o papel?','Segundo a tradição, Cai Lun, na China, por volta do ano 105. Já se achou papel ainda mais antigo, então o invento foi crescendo aos poucos.'],
+['🧭','Mundo','Quem inventou a bússola?','Ela surgiu na China, primeiro como uma pedra de ímã usada para adivinhação, e só depois serviu para navegar.'],
+['👓','Mundo','De onde vieram os óculos?','Os primeiros óculos para ler surgiram na Itália, no fim do século XIII. Não se sabe quem foi o inventor.'],
+['📚','Mundo','Quem inventou a imprensa?','Por volta de 1450, o alemão Johannes Gutenberg criou a prensa com letras móveis de metal. Já existia impressão antes, na China e na Coreia, mas ele deu escala.'],
+['🥶','Mundo','Quando foi inventada a geladeira?','Em 1748, o escocês William Cullen mostrou como o frio podia ser feito de forma artificial. Mais de cem anos depois vieram as geladeiras que conhecemos.'],
+['🎼','Mundo','Qual é o instrumento mais antigo?','Flautas feitas de osso de ave e marfim, achadas na Alemanha, têm cerca de 40 mil anos. A música é mais velha que a escrita.'],
+['🔥','Mundo','Quando as pessoas começaram a usar o fogo?','Há centenas de milhares de anos. Mas ninguém sabe ao certo quando alguém passou a acender o fogo por conta própria.'],
+['🖋️','Mundo','Tatuagem é coisa nova?','Não. Ötzi, o "homem do gelo" de mais de 5 mil anos, achado nos Alpes, tinha dezenas de tatuagens no corpo.'],
+['☎️','Mundo','Quem inventou o telefone?','Alexander Graham Bell patenteou o telefone em 1876, mas o italiano Antonio Meucci já testava um aparelho parecido antes. Em 2002, o Congresso dos EUA reconheceu o trabalho de Meucci.'],
+['💡','Mundo','Foi Edison quem inventou a lâmpada?','Não sozinho. Vários inventores trabalharam nisso. Edison, nos Estados Unidos, e Joseph Swan, na Inglaterra, deram os passos decisivos por volta de 1879.'],
+['🚦','Mundo','De onde veio o semáforo?','O primeiro foi instalado em Londres, em 1868, perto do Parlamento, e funcionava a gás. As cores vieram das ferrovias.'],
+['😀','Mundo','Quem criou os emojis?','Shigetaka Kurita, no Japão, em 1999, desenhando pequenos símbolos de 12 por 12 pontos para um celular. A palavra vem do japonês: "e" é imagem e "moji" é letra.'],
+['⌨️','Mundo','Por que as letras do teclado estão fora de ordem?','O formato QWERTY vem das máquinas de escrever dos anos 1870. A explicação mais contada é evitar que as teclas emperrassem, mas os historiadores ainda debatem.'],
+['🎂','Mundo','De onde vem o "Parabéns pra você"?','A melodia nasceu em 1893 numa canção infantil americana chamada "Good Morning to All", criada pelas irmãs Hill. A música foi ganhando letras em vários idiomas.'],
+['👰','Mundo','Por que a noiva usa vestido branco?','O costume ganhou força depois que a rainha Vitória se casou de branco, em 1840. Antes disso, as noivas casavam com a melhor roupa que tinham.'],
+['🎅','Mundo','Foi a Coca-Cola que inventou o Papai Noel de vermelho?','Não. O Papai Noel já aparecia de vermelho antes. A Coca-Cola ajudou a espalhar essa imagem com propagandas dos anos 1930.'],
+['🎄','Mundo','De onde veio a árvore de Natal?','Ela vem de costumes da Alemanha, por volta do século XVI, onde se enfeitavam árvores em casa e nas praças no inverno.'],
+['💍','Mundo','Por que a aliança vai no dedo anelar?','Uma crença antiga dizia que dali saía uma veia ligada diretamente ao coração. Hoje se sabe que não é verdade, mas o costume ficou.'],
+['🤝','Mundo','Por que apertamos as mãos para cumprimentar?','Ninguém sabe ao certo. Uma ideia popular é que mostrava que você não estava com arma na mão. Já se vê o gesto na arte da Grécia antiga.'],
+['🥂','Mundo','Por que batemos os copos num brinde?','Existem várias teorias, mas nenhuma é certa. Uma delas diz que o barulho espantava maus espíritos. Outra, que os copos batiam tão forte que as bebidas se misturavam, para provar que não tinha veneno.'],
+['🍴','Mesa','Por que o garfo demorou tanto a ser aceito?','Ele já era usado em Bizâncio e na Itália medieval. No resto da Europa, muita gente achava o garfo estranho e só passou a usá-lo mais séculos depois.'],
+['🥄','Mesa','Qual talher é o mais antigo?','A colher. Pessoas já comiam com conchas e pedaços de madeira ou osso na pré-história.'],
+['🍿','Mesa','A pipoca é antiga?','Muito. Já se acharam espigas de milho estouradas com mais de 5 mil anos, nas Américas. Povos originários comiam pipoca bem antes dos europeus chegarem.'],
+['🍫','Mesa','O chocolate sempre foi doce?','Não. Na Mesoamérica, o cacau era uma bebida amarga e espumante, às vezes com pimenta. O açúcar foi colocado depois, na Europa.'],
+['☕','Mesa','De onde veio o café?','Da Etiópia. A lenda conta que um pastor chamado Kaldi viu as cabras ficarem agitadas depois de comer os frutinhos do cafeeiro.'],
+['🍵','Mesa','De onde veio o chá?','Da China. Uma lenda diz que, há quase 5 mil anos, folhas caíram numa água quente que o imperador Shennong estava bebendo.'],
+['🍺','Mesa','A cerveja é muito antiga?','É uma das bebidas mais antigas do mundo. Povos da Mesopotâmia e do Egito já faziam cerveja há mais de 5 mil anos.'],
+['🥤','Mesa','Quem inventou o canudo?','Os sumérios, na Mesopotâmia, já bebiam com tubos de metal e de cana há milhares de anos, para passar pela sujeira da cerveja.'],
+['🍕','Mesa','A pizza Margherita foi feita para uma rainha?','A tradição diz que sim, em Nápoles, em 1889, com tomate, queijo e manjericão, nas cores da bandeira da Itália. Mas pizzas já existiam antes.'],
+['🍝','Mesa','Marco Polo trouxe o macarrão da China?','É uma lenda. Massas já existiam na Itália antes da viagem dele. E os chineses também já comiam macarrão há muito tempo, então os dois povos criaram o seu.'],
+['🍔','Mesa','Por que hambúrguer se chama assim?','Por causa de Hamburgo, cidade da Alemanha. Mas o sanduíche, como o conhecemos, nasceu nos Estados Unidos, e várias cidades disputam quem fez o primeiro.'],
+['🍦','Mesa','De onde veio o sorvete?','Ninguém tem certeza. Há relatos de gelo e neve com frutas e doces na China, na Pérsia e no Império Romano, séculos antes dos sorvetes cremosos.'],
+['🧂','Mesa','Salário tem a ver com sal?','Muita gente explica que sim, porque o sal era valioso na Roma antiga. Mas os especialistas discutem se foi isso mesmo que deu origem à palavra.'],
+['🥖','Mesa','Qual é a comida mais antiga?','O pão é um dos mais antigos. Vestígios de pão de mais de 14 mil anos foram achados na Jordânia.'],
+['🍯','Mesa','O mel estraga?','Quase nunca. Ele tem pouca água e muito açúcar, e quase nada consegue se desenvolver nele. Por isso o mel bem guardado dura anos e anos.'],
+['🧼','Casa','Quem inventou o sabão?','Os babilônios já faziam uma espécie de sabão há cerca de 4.800 anos, misturando gordura e cinzas.'],
+['🪞','Casa','Qual foi o primeiro espelho?','Pedras polidas de obsidiana, um vidro vulcânico, usadas na atual Turquia há cerca de 8 mil anos.'],
+['🛏️','Casa','O travesseiro é antigo?','É uma das invenções mais velhas de casa. Os primeiros eram feitos de pedra ou madeira, na Mesopotâmia e no Egito, para proteger da sujeira e dos bichos.'],
+['🔐','Casa','Quem inventou a fechadura?','Ninguém sabe, mas já havia fechaduras de madeira no Egito antigo, há mais de 4 mil anos.'],
+['☂️','Casa','Guarda-chuva nasceu para a chuva?','Não. Ele surgiu na China e em outros lugares para dar sombra e proteger do sol. Só depois virou proteção contra a chuva.'],
+['🪥','Casa','Quando surgiu a escova de dentes?','A escova de cerdas como a de hoje apareceu na China, por volta de 1498. Antes, as pessoas usavam gravetos mastigados e panos.'],
+['🦷','Casa','Os egípcios já usavam pasta de dente?','Sim, de um jeito bem diferente. Tinham pós para limpar os dentes feitos de ingredientes como sal e pimenta, segundo registros antigos.'],
+['🧻','Casa','Quando se inventou o papel higiênico?','Na China, por volta do século VI, já se escrevia sobre o uso de papel para higiene. O rolo moderno só veio muito depois.'],
+['🧵','Casa','Quem inventou o zíper?','Whitcomb Judson mostrou um fecho parecido em 1893. A versão que funciona como o zíper atual é de Gideon Sundback, nos anos 1910.'],
+['🔘','Casa','Qual é a idade do botão?','Já existiam botões há mais de 4 mil anos, mas serviam de enfeite. As casas para fechar a roupa só apareceram no século XIII, na Alemanha.'],
+['👖','Casa','Por que a calça jeans se chama assim?','A palavra vem de "Gênes", Gênova, na Itália, onde se fazia um tecido forte. O "denim" lembra a cidade francesa de Nîmes. O jeans com rebites foi patenteado em 1873 por Levi Strauss e Jacob Davis.'],
+['👠','Casa','O salto alto era roupa de homem?','Sim. Cavaleiros persas usavam salto para firmar o pé nos estribos. Depois a moda foi parar nas cortes europeias.'],
+['🔥','Casa','Quem inventou o fósforo?','O inglês John Walker, em 1826, ao raspar uma pontinha com química num pedaço de madeira e ver que pegava fogo.'],
+['🍲','Casa','Quem inventou a panela de pressão?','O francês Denis Papin, em 1679. Ele chamou sua máquina de "digestor" e queria cozinhar ossos até ficarem macios.'],
+['📡','Casa','O micro-ondas nasceu de um chocolate derretido?','Foi o que aconteceu com Percy Spencer, em 1945: ele trabalhava com radar e o chocolate no seu bolso derreteu. Dali veio a ideia de esquentar comida com micro-ondas.'],
+['🟨','Casa','O Post-it foi um erro?','De certo modo. Em 1968, o cientista Spencer Silver tentou fazer uma cola forte e acabou criando uma fraquinha. Anos depois, um colega, Art Fry, a usou para marcar páginas.'],
+['🌿','Casa','O velcro veio de uma planta?','Sim. O suíço George de Mestral voltou de um passeio com carrapichos grudados na roupa, olhou de perto e copiou os ganchinhos, em 1941.'],
+['⌚','Casa','Quem fez o primeiro relógio de pulso moderno?','A joalheria Cartier fez um relógio de pulso para o aviador brasileiro Alberto Santos-Dumont, em 1904, para ele olhar a hora sem tirar as mãos dos comandos.'],
+['💬','Palavras','De onde vem o "OK"?','Surgiu em Boston, em 1839, como piada: era uma forma errada de escrever "all correct" (tudo certo). A moda pegou e virou palavra do mundo todo.'],
+['📞','Palavras','Por que se atende ao telefone dizendo "alô"?','Quando o telefone chegou, houve disputa sobre como atender. Edison sugeriu "hello", e em português o som virou "alô".'],
+['👋','Palavras','De onde vem o "tchau"?','Do italiano "ciao", que veio de uma expressão do dialeto de Veneza que queria dizer algo como "sou seu servo". O que era um cumprimento de respeito virou despedida.'],
+['@','Palavras','Por que o @ se chama arroba?','Porque "arroba" é uma antiga unidade de peso, de origem árabe. Comerciantes de Portugal e da Espanha usavam o símbolo nas contas, e o nome ficou para o sinal.'],
+['🙏','Palavras','Por que dizemos "saúde" quando alguém espirra?','Ninguém sabe a origem exata. Uma ideia é que se achava que o espirro era perigoso para a pessoa, e o desejo de "saúde" protegia.'],
+['🥱','Palavras','Por que o bocejo é contagioso?','Os cientistas ainda não sabem ao certo. Pode ter a ver com empatia e com a sincronia do grupo, mas é um dos mistérios do corpo.'],
+['🤭','Palavras','Por que sentimos cócegas?','É outro mistério. Pode ser uma defesa do corpo e uma forma de criar laços na infância. E é bem difícil fazer cócegas em si mesmo!'],
+['💤','Palavras','Por que a gente sonha?','Ninguém tem certeza. Uma ideia é que o cérebro arruma as memórias da noite. Outra, que ensaia situações. Os cientistas ainda estudam.'],
+['😮‍💨','Palavras','Por que a gente tem soluço?','Também não se sabe direito. O soluço é um espasmo do diafragma, e talvez seja um resquício de quando éramos bebês e até antes de nascer.'],
+['🌈','Palavras','Por que dizemos "vermelho", "azul"... se cada língua tem o seu jeito?','Nem todas as línguas separam as cores igual. Algumas não têm palavras para "laranja" ou distinguem tons de azul que a gente chama de um só.'],
+['🔟','Palavras','Por que contamos de 10 em 10?','Provavelmente por causa dos 10 dedos das mãos. Mas outros povos contaram de 5 em 5, de 12 em 12 e até de 20 em 20.'],
+['🕰️','Palavras','Por que o dia tem 24 horas?','Os egípcios dividiam o dia em 12 partes e a noite em outras 12. Os gregos e os babilônios ajudaram a transformar isso nas horas de hoje.'],
+['🅷','Palavras','Por que existe o H se ele não tem som?','Ele vem do latim, onde era pronunciado. Em português parou de soar, mas ficou na escrita de palavras como hoje e homem.'],
+['⏰','Palavras','Quem inventou o despertador?','Em 1787, o americano Levi Hutchins fez um que tocava só às 4 da manhã, a hora em que ele acordava. O despertador que se ajusta para qualquer hora veio décadas depois.'],
+['😴','Palavras','Por que o ser humano dorme?','Esta é uma das grandes perguntas da ciência. Sabemos que o sono ajuda o cérebro e o corpo a se recuperarem, mas ainda não se sabe tudo.'],
+['😢','Palavras','Por que a gente chora de emoção?','Os cientistas ainda discutem. As lágrimas de emoção podem ajudar a acalmar o corpo e a pedir ajuda a quem está por perto.'],
+['🎵','Palavras','Por que a música mexe tanto com a gente?','Ninguém sabe a resposta completa. A música ativa várias partes do cérebro ao mesmo tempo, ligadas à emoção, à memória e ao movimento.'],
+['🧠','Palavras','Por que temos memória de infância fraca?','Os adultos quase não lembram de antes dos 3 ou 4 anos. Isso se chama "amnésia infantil", e os cientistas ainda estudam o porquê.'],
+['🐱','Palavras','Por que o gato ronrona?','Gatos ronronam quando estão felizes, mas também quando estão com medo ou com dor. Os cientistas ainda discutem por que os gatos fazem isso.'],
+['🪁','Mundo','Quem inventou a pipa?','Provavelmente a China, há mais de 2 mil anos. Ela já foi usada para medir distâncias e mandar sinais.'],
+['🧸','Mundo','Quando surgiram os brinquedos?','Há milhares de anos. Bonecas, chocalhos e animais de barro foram achados em sítios arqueológicos de várias partes do mundo.'],
+['🪆','Mundo','Quem inventou o pião?','Piões de barro com mais de 4 mil anos foram achados em várias civilizações antigas. Ninguém sabe quem foi o primeiro a girar um.'],
+['🎈','Mundo','Quando foi feito o primeiro balão de festa?','Em 1824, o cientista inglês Michael Faraday fez balões de borracha para suas experiências com gás. Os balões de festa vieram depois.'],
+['🎡','Mundo','Quem inventou a roda-gigante?','George Ferris, em 1893, para uma feira mundial em Chicago. Ela era uma resposta à Torre Eiffel, que tinha feito sucesso em Paris.'],
+['🎞️','Mundo','Como surgiu o cinema?','Os irmãos Lumière fizeram a primeira exibição pública paga em Paris, em 1895. Antes, já havia máquinas que mostravam imagens em movimento.'],
+['📻','Mundo','Quem inventou o rádio?','Vários inventores contribuíram, como Marconi, na Itália. No Brasil, o padre Roberto Landell de Moura fez testes de voz sem fio em São Paulo por volta de 1900.'],
+['🚲','Mundo','Quem inventou a bicicleta?','A primeira "bicicleta" não tinha pedais: foi feita pelo alemão Karl von Drais, em 1817, e se empurrava com os pés. Os pedais vieram décadas depois.'],
+['🛩️','Mundo','Quem voou primeiro, Santos-Dumont ou os irmãos Wright?','Os irmãos Wright voaram em 1903 usando um trilho de lançamento. O 14-Bis, de Santos-Dumont, decolou sozinho, em Paris, em 1906, diante de uma plateia. A discussão continua até hoje.'],
+['🛗','Mundo','Quem inventou o elevador seguro?','Em 1854, Elisha Otis mostrou, numa feira em Nova York, um elevador com freio de segurança. Ele mandou cortar a corda de propósito, e a plataforma não caiu.'],
+['🪑','Mundo','Por que se usa cadeira?','Cadeiras existem há milhares de anos, mas por muito tempo foram coisa de gente importante. O resto do povo sentava em bancos ou no chão.'],
+['🛁','Mundo','Quando surgiu o banheiro dentro de casa?','Algumas cidades antigas, como as do Vale do Indo, já tinham banheiros e esgoto há mais de 4 mil anos. Mas, na maior parte do mundo, o banheiro em casa só virou comum há cerca de 100 anos.'],
+['🧊','Mundo','Gelo no copo é coisa antiga?','Povos antigos guardavam gelo do inverno em buracos para usar no verão. Os romanos e os persas faziam isso.'],
+['🔔','Mundo','Por que existe sino?','Sinos existem há milhares de anos, na China e em outras civilizações, para avisar e chamar a atenção. O som chega longe e ninguém precisa gritar.'],
+['🌐','Mundo','Quem inventou a internet?','Ninguém sozinho. Ela cresceu de uma rede militar e científica americana, nos anos 1960. A web, as páginas que a gente vê, foi criada por Tim Berners-Lee em 1989.'],
+['🧮','Mundo','Quem inventou a calculadora?','Os ábacos já ajudavam a contar há milhares de anos. As primeiras máquinas de calcular mecânicas surgiram no século XVII, com Pascal e outros.'],
+['🗺️','Mundo','Quem desenhou o primeiro mapa?','Os mapas são muito antigos. Um dos mais velhos conhecidos é uma tábua de barro da Babilônia, de cerca de 2.500 anos.'],
+['🐝','Mundo','As abelhas inventaram o mel antes de nós?','Sim. As abelhas já produziam mel milhões de anos antes dos seres humanos aparecerem.'],
+['🌳','Brasil','Por que o Brasil se chama Brasil?','Por causa do pau-brasil, árvore de madeira vermelha como brasa, muito explorada pelos portugueses logo que chegaram.'],
+['🇧🇷','Brasil','Por que a bandeira tem 27 estrelas?','Cada estrela representa um estado ou o Distrito Federal. Elas mostram o céu do Rio de Janeiro na manhã de 15 de novembro de 1889, dia da Proclamação da República.'],
+['🕐','Brasil','O Brasil tem mais de um horário?','Sim, quatro fusos horários, contando as ilhas oceânicas como Fernando de Noronha. Quando é meio-dia em Brasília, é 11 horas em Manaus e 10 horas no Acre.'],
+['🏙️','Brasil','Por que a cidade se chama Rio de Janeiro se não tem rio?','Os navegadores portugueses chegaram à baía de Guanabara em janeiro de 1502 e acharam que era a foz de um rio grande. Daí "Rio de Janeiro".'],
+['⛪','Brasil','Como surgiu a cidade de São Paulo?','Foi fundada em 25 de janeiro de 1554, por padres jesuítas, num colégio no alto de uma colina entre dois rios.'],
+['🏛️','Brasil','Brasília foi construída do zero?','Quase. A cidade foi planejada pelo urbanista Lúcio Costa, com prédios do arquiteto Oscar Niemeyer, e inaugurada em 21 de abril de 1960.'],
+['⛰️','Brasil','Quando foi inaugurado o Cristo Redentor?','Em 12 de outubro de 1931, depois de cinco anos de obras. Ele fica no alto do Corcovado, no Rio de Janeiro.'],
+['🥃','Brasil','De onde veio a cachaça?','Da cana-de-açúcar dos engenhos coloniais, no século XVI. É uma bebida que nasceu aqui, e antes disso não existia.'],
+['🍬','Brasil','Quem inventou o brigadeiro?','O doce surgiu nos anos 1940, durante a campanha do brigadeiro Eduardo Gomes à presidência. O leite condensado era moda na época.'],
+['🥥','Brasil','Qual é a origem do guaraná?','O povo Sateré-Mawé, da Amazônia, foi o primeiro a cultivar o guaraná e a usá-lo como energético natural. O refrigerante veio muito depois.'],
+['🧉','Brasil','O chimarrão é do Brasil?','A erva-mate já era usada pelos povos indígenas guaranis muito antes da chegada dos europeus. O hábito se espalhou pelo sul do continente.'],
+['🍠','Brasil','Mandioca, aipim ou macaxeira?','São a mesma planta, que os povos indígenas já cultivavam. Cada região do Brasil tem o seu nome, e a farinha e a tapioca vêm dela.'],
+['🍊','Brasil','Tangerina, mexerica ou bergamota?','Em geral, é a mesma fruta com nomes diferentes. O nome muda de estado para estado, e cada um acha que o seu é o certo.'],
+['🍇','Brasil','A jabuticaba nasce no tronco?','Sim! Os frutos nascem direto no tronco e nos galhos da árvore. É uma fruta típica do Brasil.'],
+['🛏️','Brasil','A rede de dormir é invenção brasileira?','Povos indígenas das Américas já dormiam em redes antes de os europeus chegarem. Os portugueses adotaram o costume, que virou símbolo do Brasil.'],
+['🛁','Brasil','Os indígenas tomavam muito banho?','Sim. Muitos cronistas europeus escreveram, com surpresa, que os povos indígenas se banhavam todos os dias, em rios, num tempo em que os europeus tomavam banho bem menos.'],
+['🏺','Brasil','Que palavras do português vieram dos povos indígenas?','Muitas, do tupi: abacaxi, mandioca, tatu, jabuticaba e pipoca, que vem de um termo que dá a ideia de "pele que estoura".'],
+['🗣️','Brasil','E as palavras que vieram da África?','Também são muitas. Caçula, moleque, cafuné e samba têm raízes em línguas africanas, como o quimbundo e o quicongo, trazidas por pessoas escravizadas.'],
+['💛','Brasil','Saudade existe em outras línguas?','Outras línguas têm palavras parecidas, mas muita gente diz que nenhuma traduz tudo o que a saudade quer dizer.'],
+['🎭','Brasil','De onde veio o Carnaval do Brasil?','Veio do entrudo, uma brincadeira de origem portuguesa em que as pessoas se molhavam. No século XIX vieram os bailes de máscaras, e depois os blocos e as escolas de samba.'],
+['🥁','Brasil','Qual foi o primeiro samba?','Muita gente cita "Pelo Telefone", registrado em 1916. Mas o samba já existia nas rodas, e os pesquisadores discutem qual foi o primeiro.'],
+['🎸','Brasil','Quando nasceu a bossa nova?','Costuma-se marcar o começo em 1958, com o disco de João Gilberto que tinha "Chega de Saudade". O estilo ficou famoso no mundo todo.'],
+['🤸','Brasil','De onde vem a capoeira?','Foi criada no Brasil por pessoas escravizadas de origem africana, misturando luta, dança e música. Em 2014, a Roda de Capoeira virou Patrimônio Cultural da Humanidade pela Unesco.'],
+['🎪','Brasil','O frevo é patrimônio da humanidade?','Sim. O frevo, de Pernambuco, foi reconhecido pela Unesco em 2012. O nome vem de "ferver", como a multidão dançando.'],
+['⚽','Brasil','Quem trouxe o futebol para o Brasil?','Charles Miller, nascido em São Paulo, voltou da Inglaterra em 1894 com bolas e livro de regras. Foi ele que organizou os primeiros jogos.'],
+['🏆','Brasil','O Brasil ganhou quantas Copas?','Cinco: 1958, 1962, 1970, 1994 e 2002. É o único país que jogou todas as Copas do Mundo.'],
+['💰','Brasil','Quando surgiu o real?','Em 1º de julho de 1994, com o Plano Real. Ele trocou o cruzeiro real e ajudou a controlar a inflação.'],
+['🗳️','Brasil','Desde quando a mulher vota no Brasil?','Desde 1932, quando o Código Eleitoral permitiu o voto feminino. Era uma conquista das mulheres que lutaram por esse direito.'],
+['📱','Brasil','Quando o Brasil passou a votar em urna eletrônica?','Em 1996, em parte das cidades. Em 2000, todo o país já votava nas urnas eletrônicas.'],
+['💸','Brasil','Quando começou o Pix?','Em novembro de 2020. Ele deixou transferências instantâneas, de graça para as pessoas, e hoje é um dos meios de pagamento mais usados do país.'],
+['🏝️','Brasil','O Brasil é o único país das Américas que fala português?','Sim, como língua oficial. É o maior país de língua portuguesa do mundo, com mais de 200 milhões de habitantes.'],
+['☕','Brasil','O Brasil é o maior produtor de café?','Sim, há mais de 150 anos. O café chegou ao Brasil no século XVIII e se espalhou pelo Vale do Paraíba, por São Paulo e por Minas Gerais.'],
+['🌲','Brasil','Quanto da Amazônia é brasileira?','Cerca de 60% da Floresta Amazônica fica no Brasil. O resto está em outros países, como Peru e Colômbia.'],
+['🐊','Brasil','O Pantanal é o maior do mundo?','É a maior planície alagável tropical do planeta, espalhada por Mato Grosso, Mato Grosso do Sul e países vizinhos. Lá vivem onças, jacarés e capivaras.'],
+['🌊','Brasil','O que é a pororoca?','É quando a maré do oceano empurra a água do rio contra a corrente, formando ondas enormes. Acontece no Rio Amazonas e em outros rios do norte do Brasil, e o nome vem do tupi.'],
+['🔥','Brasil','Por que a Festa Junina é em junho?','Ela celebra santos católicos, como Santo Antônio, São João e São Pedro. A festa veio de Portugal e ganhou o jeito do Brasil, com milho, quadrilha e fogueira.']
+];
+const SBG={Escola:'Escola',Casa:'Em casa',Mesa:'Na mesa',Palavras:'Palavras e corpo',Mundo:'Mundo',Brasil:'Brasil'};
+let sb={deck:[],i:0,sabia:0,nova:0};
+const sbBack=()=>{const k=el('button','Voltar às curiosidades');k.onclick=sbHome;return k};
+function sbShare(c,btn){const text=c[2]+' '+c[3]+' (Zoop!)';
+ const fb=()=>{try{navigator.clipboard.writeText(text+' '+URL_ZOOP).then(()=>btn.textContent='Copiado!')}catch(x){btn.textContent='Não consegui copiar'}};
+ if(navigator.share)navigator.share({title:'Você sabia?',text,url:URL_ZOOP}).catch(x=>{if(x.name!=='AbortError')fb()});else fb()}
+function sbHome(){const b=$('sbBox');b.replaceChildren();const g=el('div',undefined,'cats');
+ for(const[t,s,f]of[['Sortear uma curiosidade','tente adivinhar antes',sbStart],['Ver todas',SB.length+' curiosidades',sbList]]){const bt=el('button');bt.append(el('strong',t),el('small',s));bt.onclick=f;g.append(bt)}
+ const e=el('div','💡','sbem sbbig');e.setAttribute('aria-hidden','true');
+ b.append(e,el('h2','Você sabia?'),el('p','Coisas que a gente usa, fala e faz todo dia, mas quase nunca para pra pensar de onde vieram. São '+SB.length+' curiosidades do Brasil e do mundo. Algumas têm origem incerta, e isso também faz parte da graça.'),g)}
+function sbStart(){sb={deck:sh(SB.slice()),i:0,sabia:0,nova:0};sbCard()}
+function sbCard(){const b=$('sbBox');b.replaceChildren();if(sb.i>=sb.deck.length){sb.i=0;sb.deck=sh(SB.slice())}
+ const c=sb.deck[sb.i],e=el('div',c[0],'sbem sbbig');e.setAttribute('aria-hidden','true');
+ const ans=el('div',undefined,'out');ans.setAttribute('aria-live','polite');
+ const show=el('button','Ver a resposta','big'),
+ top=el('p',(SBG[c[1]]||c[1])+' · você viu '+(sb.i)+' nesta rodada','lead');
+ show.onclick=()=>{show.remove();
+  const a=el('button','Já sabia'),n=el('button','Nunca tinha pensado nisso!'),row=el('div',undefined,'cats'),nx=()=>{sb.i++;sbCard()};
+  a.onclick=()=>{sb.sabia++;nx()};n.onclick=()=>{sb.nova++;nx()};row.append(a,n);
+  const sd=el('button','Contar para um amigo');sd.onclick=()=>sbShare(c,sd);
+  ans.replaceChildren(el('p',c[3]),el('p','Você sabia disso?','lead'),row,sd);n.focus()};
+ b.append(top,e,el('h2',c[2]),show,ans,el('small','Sabia: '+sb.sabia+' · Nunca tinha pensado: '+sb.nova),sbBack());show.focus()}
+function sbList(){const b=$('sbBox');b.replaceChildren();let f='',q='';
+ const inp=el('input');inp.type='search';inp.placeholder='Procurar uma curiosidade';inp.setAttribute('aria-label','Procurar uma curiosidade');
+ const tabs=el('div',undefined,'tabs'),list=el('div'),cnt=el('p',undefined,'lead');list.style.cssText='display:flex;flex-direction:column;gap:8px';cnt.setAttribute('aria-live','polite');
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const draw=()=>{list.replaceChildren();const r=SB.filter(c=>(!f||c[1]===f)&&(!q||norm(c[2]+' '+c[3]).includes(norm(q))));
+  for(const c of r){const d=el('details',undefined,'card ct'),s=el('summary');s.append(el('span',c[0],'sbem'),document.createTextNode(' '+c[2]));const sd=el('button','Contar para um amigo');sd.onclick=()=>sbShare(c,sd);d.append(s,el('p',c[3]),sd);list.append(d)}
+  cnt.textContent=r.length?r.length+' de '+SB.length+' curiosidades':'Nada encontrado. Tente outra palavra.';
+  [...tabs.children].forEach(x=>x.setAttribute('aria-pressed',(x.dataset.k||'')===f))};
+ for(const[k,n]of[['','Todas'],...Object.entries(SBG)]){const bt=el('button',n);bt.dataset.k=k;bt.onclick=()=>{f=k;draw()};tabs.append(bt)}
+ inp.oninput=()=>{q=inp.value.trim();draw()};draw();
+ b.append(el('h2','Todas as curiosidades'),el('p','Toque em uma para ver a resposta.'),inp,tabs,cnt,list,sbBack())}
+$('goSab').onclick=()=>{sbHome();tab('sabia')};sbHome();
 $('goSing').onclick=()=>{sHome();tab('sing')};$('goSing').querySelector('strong').textContent='Cantigas de roda';$('goSing').querySelector('small').textContent=CT.length+' cantigas, quiz e viagem pelo Brasil';sHome();
 </script>
 
