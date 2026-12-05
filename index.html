@@ -139,7 +139,19 @@ main{position:relative;z-index:1}
 .cn.tumble svg{transform-origin:50% 100%;animation:cnTumble .55s ease-out}@keyframes cnTumble{0%{transform:rotate(0)}30%{transform:rotate(-28deg) translateY(-6px)}60%{transform:rotate(12deg)}100%{transform:none}}
 .boing{animation:boing .6s ease-out}@keyframes boing{0%{transform:scaleX(1.18)}25%{transform:scaleX(.9)}50%{transform:scaleX(1.06)}75%{transform:scaleX(.98)}100%{transform:none}}
 .cnl{position:fixed;left:0;top:0;z-index:62;font:900 30px/1 var(--display);-webkit-text-stroke:2px #4a220d;paint-order:stroke fill;pointer-events:none;will-change:transform}.cnl.drop{animation:cnlDrop 2s ease-in forwards}
-@keyframes cnlDrop{0%{transform:translateY(0) rotate(14deg)}35%{transform:translateY(46px) rotate(-8deg)}50%{transform:translateY(34px) rotate(6deg)}65%{transform:translateY(46px) rotate(0)}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}</style>
+@keyframes cnlDrop{0%{transform:translateY(0) rotate(14deg)}35%{transform:translateY(46px) rotate(-8deg)}50%{transform:translateY(34px) rotate(6deg)}65%{transform:translateY(46px) rotate(0)}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.cineSvg{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:14px;background:#1b1022}
+.cineTop{text-align:center;font-weight:900;margin:0}
+.cineOpts{display:grid;gap:8px;max-width:520px;width:100%;margin:0 auto}.cineOpts button{width:100%;border-radius:14px;padding:12px}
+.cineOpts button.ok{background:#2f8f4a;color:#fff;border-color:#1f6a35}.cineOpts button.no{background:#c0432e;color:#fff;border-color:#8f2f1f}
+#cine h3{text-align:center;margin:4px 0}.cineFb{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;align-items:stretch}.cineFb p{margin:0}
+.cinePop{animation:cinePop .35s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes cinePop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#cineHam .hl,#cineHam .hbody{transform-box:fill-box}
+.cineRun .hbody{animation:hBob .24s ease-in-out infinite}@keyframes hBob{50%{transform:translateY(-2px)}}
+.cineRun .hl1{transform-origin:50% 0;animation:hLeg .24s linear infinite}.cineRun .hl2{transform-origin:50% 0;animation:hLeg .24s linear infinite reverse}@keyframes hLeg{0%{transform:rotate(-40deg)}50%{transform:rotate(40deg)}100%{transform:rotate(-40deg)}}
+.cineGal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cineCard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}.cineCard svg{width:100%;border-radius:8px}.cineCard p{margin:0;font-size:.9rem}.cineCard small{opacity:.8}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".8"/></filter></defs></svg>
 <main>
 <nav class="pillars" id="pillars" aria-label="Partes do Zoop" hidden></nav>
@@ -181,6 +193,7 @@ main{position:relative;z-index:1}
 <section id="sug" hidden style="display:flex;flex-direction:column;gap:16px"><h2>Sugira um jogo</h2><p>Qual brincadeira está faltando?</p><form data-subject="Sugestão de jogo para o Zoop"><label for="sn">Seu nome<input id="sn" data-label="Seu nome"></label><label for="sj">Nome do jogo<input id="sj" data-label="Nome do jogo" required></label><label for="sr">Como se joga<textarea id="sr" data-label="Como se joga" rows="4" required></textarea></label><button class="big">Preparar envio</button><div class="out" aria-live="polite"></div></form></section>
 <section id="trad" hidden style="display:flex;flex-direction:column;gap:16px"><div id="trBox" style="display:flex;flex-direction:column;gap:12px"></div></section>
 <section id="sabia" hidden style="display:flex;flex-direction:column;gap:16px"><div id="sbBox" style="display:flex;flex-direction:column;gap:16px;align-items:stretch"></div></section>
+<section id="cine" hidden style="display:flex;flex-direction:column;gap:16px"><div id="cineBox" style="display:flex;flex-direction:column;gap:14px;align-items:stretch"></div></section>
 <section id="sing" hidden style="display:flex;flex-direction:column;gap:16px"><div id="sBox" style="display:flex;flex-direction:column;gap:16px"></div></section>
 <section id="agency" hidden style="display:flex;flex-direction:column;gap:16px"><div id="agBox" style="display:flex;flex-direction:column;gap:16px"></div></section>
 <section id="canela" hidden style="display:flex;flex-direction:column;gap:16px"><div id="cBox" class="cgame"></div></section>
@@ -285,7 +298,7 @@ const cnMax=()=>[Math.max(0,innerWidth-72),Math.max(70,innerHeight-64)];
 const cnPos=()=>{cnEl.style.transform='translate('+Math.round(cn.x)+'px,'+Math.round(cn.y)+'px)'+(cn.sc&&cn.sc!==1?' scale('+cn.sc.toFixed(2)+')':'')};
 const cnSet=m=>{cn.mode=m;cnEl.className='cn '+m+(cn.dir<0?' left':'')};
 const cnApply=()=>{cnEl.hidden=cn.off||cn.hid;$('cnToggle').textContent=cn.off?'Chamar a Chiquinha':'Esconder a Chiquinha'};
-function cnVis(id){cnTugEnd();cn.hid=['chess','color','world','canela'].includes(id);cnApply()}
+function cnVis(id){cnTugEnd();cn.hid=['chess','color','world','canela','cine'].includes(id);cnApply()}
 function cnHole(x,y){const h=el('div',undefined,'hole');h.style.left=(x+13)+'px';h.style.top=(y+50)+'px';document.body.append(h);setTimeout(()=>h.remove(),3300)}
 function cnSay(x,y,t){const b=el('div',t,'bub');b.style.left=Math.max(4,Math.min(innerWidth-56,x+30))+'px';b.style.top=Math.max(4,y-24)+'px';document.body.append(b);setTimeout(()=>b.remove(),950)}
 function cnTap(){if(cn.busy||cn.off)return;cnTugEnd();cn.busy=true;cnHole(cn.x,cn.y);
@@ -862,7 +875,7 @@ function pfDraw(){const box=$('pfBox');box.replaceChildren();const q=PFQ[pf.orde
 pfDeal();pfDraw();
 $('goPf').onclick=()=>tab('pref');
 // três pilares
-const P=[['Brincadeiras',[['home','Jogar'],['chess','Xadrez'],['sing','Cantigas'],['canela','Chiquinha'],['pref','Prefere?']]],['Cultura',[['world','Globo'],['hist','História'],['sabia','Você sabia?'],['trad','Tradutor'],['color','Desenhe e pinte']]],['Resgate',[['mem','Memórias'],['crowd','Galera'],['sug','Sugerir'],['pix','Apoie']]],['Agência',[['agency','Agência Zoop']]]];
+const P=[['Brincadeiras',[['home','Jogar'],['chess','Xadrez'],['sing','Cantigas'],['canela','Chiquinha'],['pref','Prefere?']]],['Cultura',[['world','Globo'],['hist','História'],['sabia','Você sabia?'],['cine','Cinema do mundo'],['trad','Tradutor'],['color','Desenhe e pinte']]],['Resgate',[['mem','Memórias'],['crowd','Galera'],['sug','Sugerir'],['pix','Apoie']]],['Agência',[['agency','Agência Zoop']]]];
 function tab(id){stop();if(id!=='canela'){try{cgStop()}catch(e){}}const all=P.flatMap(p=>p[1].map(t=>t[0])),sec=id==='game'?'home':id;
  ['game',...all].forEach(s=>$(s).hidden=s!==id);const pi=P.findIndex(p=>p[1].some(t=>t[0]===sec));
  [...$('pillars').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));
@@ -1494,7 +1507,282 @@ function sbList(){const b=$('sbBox');b.replaceChildren();let f='',q='';
 $('goSab').onclick=()=>{sbHome();tab('sabia')};sbHome();
 $('goSing').onclick=()=>{sHome();tab('sing')};$('goSing').querySelector('strong').textContent='Cantigas de roda';$('goSing').querySelector('small').textContent=CT.length+' cantigas, quiz e viagem pelo Brasil';sHome();
 
-(()=>{const M=[['♟️','Xadrez','a dois no celular',()=>tab('chess')],['🎵','Cantigas','60 cantigas e quiz',()=>$('goSing').click()],['🐶','Chiquinha na Bike','11 fases de aventura',()=>$('goCan').click()],['🤔','Você prefere?','dilemas para votar',()=>$('goPf').click()],['🕵️','Agência Zoop','30 casos de detetive',()=>$('goAg').click()],['🌎','Globo','gire e conheça países',()=>tab('world')],['📜','História','linha do tempo',()=>tab('hist')],['💡','Você sabia?','154 curiosidades',()=>$('goSab').click()],['🌐','Tradutor','frases em 10 idiomas',()=>$('goTrad').click()],['🎨','Desenhe e pinte','50 desenhos e folha livre',()=>tab('color')],['📚','Memórias','brincadeiras de antigamente',()=>tab('mem')],['📸','A galera','mostre sua turma',()=>tab('crowd')],['✉️','Sugerir','qual jogo falta?',()=>tab('sug')]];
+// 30 imagens em SVG (viewBox 0 0 240 150) — desenhadas em código, estilo simples
+const CINE_ART=(()=>{
+const bg=(a,b)=>`<defs><linearGradient id="@" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="240" height="150" fill="url(#@)"/>`;
+const gr=(c,y=112)=>`<rect y="${y}" width="240" height="${150-y}" fill="${c}"/>`;
+const cloud=(x,y,s=1)=>`<g fill="#fff" opacity=".9" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="18" ry="7"/><ellipse cx="-9" cy="-5" rx="9" ry="6"/><ellipse cx="7" cy="-6" rx="11" ry="7"/></g>`;
+const frame=(c='#c9962b')=>`<rect x="2" y="2" width="236" height="146" fill="none" stroke="${c}" stroke-width="4"/><rect x="6" y="6" width="228" height="138" fill="none" stroke="#00000033" stroke-width="1"/>`;
+const L=[],A=[];
+const add=(arr,n,by,f,d)=>arr.push({n,by,f,d});
+
+// ===== LUGARES =====
+add(L,'Pirâmides de Gizé','','Mais de 4 mil anos! A Grande Pirâmide, no Egito, foi o prédio mais alto do mundo por milhares de anos.',
+ bg('#f9d9a2','#fbeccd')+`<circle cx="190" cy="38" r="17" fill="#f08a24"/>`+gr('#e8b765',104)+
+ `<polygon points="14,108 52,72 90,108" fill="#d7a040"/><polygon points="52,72 90,108 52,108" fill="#b98228"/>`+
+ `<polygon points="70,110 130,34 196,110" fill="#dcac4a"/><polygon points="130,34 196,110 130,110" fill="#bd8830"/>`+
+ `<polygon points="170,110 202,82 232,110" fill="#d7a040"/><polygon points="202,82 232,110 202,110" fill="#b98228"/>`+
+ `<path d="M0,128 Q60,118 120,128 T240,126 V150 H0Z" fill="#d9a959"/>`);
+add(L,'Grande Esfinge','','Tem corpo de leão e rosto de gente, esculpida numa rocha gigante, bem pertinho das pirâmides do Egito.',
+ bg('#fadcae','#fdf0d2')+`<polygon points="150,100 196,52 240,100" fill="#d4a24a" opacity=".7"/>`+gr('#e6b868',108)+
+ `<path d="M56,108 Q50,92 62,86 L150,86 Q196,86 204,108Z" fill="#d6a243"/><rect x="52" y="104" width="52" height="11" rx="5" fill="#c58f33"/>`+
+ `<polygon points="42,66 58,44 78,66 84,98 40,98" fill="#2f6fa8"/><polygon points="46,66 58,50 74,66 78,96 46,96" fill="#e0b050"/>`+
+ `<ellipse cx="60" cy="72" rx="12" ry="15" fill="#d6a243"/><circle cx="55" cy="68" r="1.8" fill="#4a2a10"/><circle cx="65" cy="68" r="1.8" fill="#4a2a10"/><rect x="58" y="72" width="4" height="7" fill="#b9822c"/>`);
+add(L,'Muralha da China','','Foi feita em vários trechos ao longo de séculos e se estende por milhares de quilômetros.',
+ bg('#bfe2f4','#e8f4e6')+cloud(40,28)+cloud(180,22,.8)+
+ `<path d="M0,96 L40,60 L80,92 L130,48 L190,90 L240,56 V150 H0Z" fill="#7bb27a"/><path d="M0,118 L60,86 L120,112 L180,80 L240,104 V150 H0Z" fill="#5f9c63"/>`+
+ `<path d="M-4,136 C40,126 56,92 98,96 S150,70 190,58 S226,46 246,30" fill="none" stroke="#8d7c66" stroke-width="13"/><path d="M-4,136 C40,126 56,92 98,96 S150,70 190,58 S226,46 246,30" fill="none" stroke="#d8cbb2" stroke-width="5" stroke-dasharray="7 5"/>`+
+ `<g fill="#b8a68c" stroke="#7a6a55"><rect x="62" y="84" width="14" height="20"/><rect x="152" y="58" width="14" height="20"/><rect x="206" y="34" width="14" height="18"/></g><g fill="#a0442a"><polygon points="60,84 69,76 78,84"/><polygon points="150,58 159,50 168,58"/><polygon points="204,34 213,27 222,34"/></g>`);
+add(L,'Taj Mahal','','Palácio de mármore branco na Índia, construído há uns 400 anos por amor à imperatriz Mumtaz Mahal.',
+ bg('#fbd2bd','#fdeedd')+gr('#8cc07c',128)+`<rect x="98" y="124" width="44" height="26" fill="#8fd0e4"/>`+
+ `<rect x="86" y="78" width="68" height="46" fill="#fffaf3"/><path d="M110,124 V100 Q120,86 130,100 V124Z" fill="#a9b4c4"/>`+
+ `<path d="M98,80 Q120,28 142,80Z" fill="#fff"/><rect x="119" y="22" width="2" height="14" fill="#d4a53a"/><circle cx="120" cy="21" r="3" fill="#f0c040"/>`+
+ `<circle cx="96" cy="76" r="8" fill="#fff"/><circle cx="144" cy="76" r="8" fill="#fff"/>`+
+ `<g fill="#fffaf3"><rect x="56" y="54" width="9" height="70"/><rect x="175" y="54" width="9" height="70"/></g><g fill="#e9dfd0"><rect x="54" y="52" width="13" height="5"/><rect x="173" y="52" width="13" height="5"/></g><g fill="#fff"><circle cx="60.500" cy="50" r="4.500"/><circle cx="179.500" cy="50" r="4.500"/></g>`);
+add(L,'Coliseu','','Arena de Roma com cerca de 2 mil anos, onde cabiam dezenas de milhares de pessoas.',
+ bg('#a8d4f0','#e9f3f8')+cloud(190,24)+gr('#9ac47a',126)+
+ `<rect x="26" y="46" width="188" height="82" fill="#d6b88a"/>`+
+ [0,1,2].map(r=>[...Array(12)].map((_,i)=>`<path d="M${32+i*15.4},${52+r*24} v13 q4.500,-7 9,0 v-13z" fill="#7d6244" transform="translate(0 ${r*0})"/>`.replace('v13 q4.500,-7 9,0 v-13z','v16 h9 v-16 q-4.500,-8 -9,0z')).join('')).join('')+
+ `<polygon points="168,42 218,42 218,80 196,72 184,58" fill="#cfe8f6"/><rect x="26" y="124" width="188" height="6" fill="#b79b6e"/>`);
+add(L,'Partenon','','Templo da deusa Atena, no alto da Acrópole, em Atenas, na Grécia. Tem mais de 2.400 anos!',
+ bg('#9fd3f2','#e6f3fb')+cloud(40,30)+`<path d="M0,116 Q60,96 120,108 T240,100 V150 H0Z" fill="#b6a58a"/>`+
+ `<polygon points="30,52 120,24 210,52" fill="#efe3c9" stroke="#c9b690" stroke-width="2"/><rect x="30" y="52" width="180" height="8" fill="#e6d8b8"/>`+
+ [...Array(8)].map((_,i)=>`<rect x="${36+i*24}" y="60" width="10" height="52" fill="#f3e9d1" stroke="#d6c7a2"/>`).join('')+
+ `<rect x="24" y="112" width="192" height="6" fill="#e6d8b8"/><rect x="18" y="118" width="204" height="7" fill="#d9c9a2"/><rect x="12" y="125" width="216" height="25" fill="#c2b08a"/>`);
+add(L,'Torre Eiffel','','Inaugurada em Paris em 1889, é feita de ferro e é um dos lugares mais visitados do mundo.',
+ bg('#c4e4f6','#f3e3ee')+cloud(50,36)+cloud(196,52,.8)+gr('#8fc47e',128)+
+ `<polygon points="120,10 126,52 134,84 150,134 134,134 128,112 112,112 106,134 90,134 106,84 114,52" fill="#6b5844"/>`+
+ `<path d="M110,134 Q120,96 130,134Z" fill="#c4e4f6"/><rect x="106" y="82" width="28" height="5" fill="#4d3d2e"/><rect x="112" y="50" width="16" height="4" fill="#4d3d2e"/>`+
+ `<g stroke="#4d3d2e" stroke-width="1.200"><line x1="114" y1="52" x2="132" y2="84"/><line x1="126" y1="52" x2="108" y2="84"/><line x1="108" y1="87" x2="134" y2="112"/><line x1="132" y1="87" x2="106" y2="112"/></g>`);
+add(L,'Big Ben','','Big Ben é o nome do sino gigante. A torre do relógio fica em Londres, ao lado do Parlamento.',
+ bg('#b9c8d8','#e4e9ee')+cloud(50,30)+`<rect y="124" width="240" height="26" fill="#5d8fb8"/>`+
+ `<rect x="20" y="96" width="70" height="30" fill="#c9b27a"/><g fill="#a68f57">${[...Array(6)].map((_,i)=>`<rect x="${26+i*11}" y="102" width="5" height="14"/>`).join('')}</g>`+
+ `<rect x="104" y="44" width="34" height="82" fill="#d0b36a"/><polygon points="102,44 121,6 140,44" fill="#7b6a4a"/><rect x="104" y="40" width="34" height="6" fill="#a68f57"/>`+
+ `<circle cx="121" cy="62" r="12" fill="#fffdf2" stroke="#7b6a4a" stroke-width="2"/><line x1="121" y1="62" x2="121" y2="54" stroke="#333" stroke-width="2"/><line x1="121" y1="62" x2="127" y2="65" stroke="#333" stroke-width="2"/>`+
+ `<g fill="#a68f57"><rect x="112" y="84" width="5" height="14"/><rect x="125" y="84" width="5" height="14"/><rect x="112" y="104" width="5" height="14"/><rect x="125" y="104" width="5" height="14"/></g>`);
+add(L,'Torre de Pisa','','A torre, na Itália, começou a entortar ainda durante a obra, porque o chão era mole.',
+ bg('#a9d6f2','#eaf5fb')+cloud(190,26)+gr('#86bf6e',122)+
+ `<g transform="rotate(8 120 128)"><rect x="98" y="34" width="44" height="94" fill="#f1ead8" stroke="#cbbf9f" stroke-width="2"/>`+
+ [0,1,2,3,4,5].map(i=>`<rect x="98" y="${36+i*15}" width="44" height="3" fill="#cbbf9f"/>`+[...Array(5)].map((_,k)=>`<rect x="${102+k*8}" y="${41+i*15}" width="4" height="9" rx="2" fill="#8d8268"/>`).join('')).join('')+
+ `<rect x="106" y="20" width="28" height="16" fill="#e8dfc6" stroke="#cbbf9f" stroke-width="2"/><polygon points="106,20 120,10 134,20" fill="#b9a982"/></g>`);
+add(L,'Estátua da Liberdade','','Presente da França para os Estados Unidos, inaugurada em 1886 na entrada de Nova York.',
+ bg('#b6e0ee','#e7f6f2')+cloud(40,30)+`<rect y="122" width="240" height="28" fill="#4f9bc2"/>`+
+ `<rect x="98" y="96" width="44" height="28" fill="#b9b3a6"/><rect x="104" y="88" width="32" height="10" fill="#cfc9bc"/>`+
+ `<polygon points="106,90 110,56 130,56 134,90" fill="#6cb9a2"/><circle cx="120" cy="46" r="8" fill="#76c2aa"/>`+
+ `<g stroke="#76c2aa" stroke-width="3"><line x1="120" y1="38" x2="120" y2="28"/><line x1="113" y1="40" x2="106" y2="32"/><line x1="127" y1="40" x2="134" y2="32"/><line x1="110" y1="44" x2="102" y2="40"/><line x1="130" y1="44" x2="138" y2="40"/></g>`+
+ `<line x1="130" y1="60" x2="146" y2="24" stroke="#6cb9a2" stroke-width="6" stroke-linecap="round"/><ellipse cx="147" cy="17" rx="5" ry="8" fill="#f8c93c"/><rect x="100" y="66" width="10" height="14" rx="2" fill="#5aa690" transform="rotate(-12 105 73)"/>`);
+add(L,'Ópera de Sydney','','Na Austrália, o teto da Ópera lembra velas de barco ou conchas gigantes.',
+ bg('#ffd7a8','#fdeedb')+`<rect y="118" width="240" height="32" fill="#4b99c4"/>`+`<g fill="#ffffff55"><rect x="20" y="130" width="60" height="2"/><rect x="120" y="138" width="90" height="2"/></g>`+
+ `<rect x="26" y="112" width="190" height="10" fill="#c8c1b5"/>`+
+ `<path d="M34,112 Q36,54 84,60 Q70,86 72,112Z" fill="#fff" stroke="#e1dccf" stroke-width="2"/><path d="M62,112 Q66,40 118,48 Q100,80 102,112Z" fill="#fff" stroke="#e1dccf" stroke-width="2"/>`+
+ `<path d="M96,112 Q100,34 152,42 Q134,76 136,112Z" fill="#fff" stroke="#e1dccf" stroke-width="2"/><path d="M146,112 Q150,60 196,66 Q184,88 186,112Z" fill="#fff" stroke="#e1dccf" stroke-width="2"/><path d="M170,112 Q176,80 210,84 Q202,98 204,112Z" fill="#fff" stroke="#e1dccf" stroke-width="2"/>`);
+add(L,'Cristo Redentor','','No alto do Corcovado, no Rio de Janeiro, o Cristo foi inaugurado em 1931. É uma das Sete Maravilhas do Mundo Moderno!',
+ bg('#8fd0ee','#dff2f6')+cloud(36,40)+cloud(196,30,.9)+`<path d="M0,150 V104 Q40,92 80,100 Q120,80 160,96 Q200,92 240,110 V150Z" fill="#3f8f4f"/>`+
+ `<polygon points="70,150 120,64 170,150" fill="#4aa05a"/><path d="M96,150 L120,92 L144,150Z" fill="#3b8a49"/>`+
+ `<rect x="108" y="82" width="24" height="12" fill="#e8e6e0"/><polygon points="114,82 116,52 124,52 126,82" fill="#f6f4ee"/><rect x="88" y="52" width="64" height="7" rx="3" fill="#f6f4ee"/><circle cx="120" cy="46" r="6" fill="#f6f4ee"/>`+cloud(70,92,.9)+cloud(172,88,.9));
+add(L,'Pão de Açúcar','','Morro do Rio de Janeiro, com um bondinho famoso que liga um pico ao outro.',
+ bg('#ffcf9a','#ffe9cc')+`<circle cx="190" cy="40" r="16" fill="#ff9a3c"/>`+`<rect y="118" width="240" height="32" fill="#3f8fbf"/>`+
+ `<path d="M20,122 Q24,48 80,40 Q128,40 134,122Z" fill="#7a8f8a"/><path d="M60,122 Q64,54 90,52 Q116,60 118,122Z" fill="#6c817c"/>`+
+ `<path d="M130,122 Q132,86 170,80 Q206,84 214,122Z" fill="#5f8a68"/><path d="M26,98 Q40,84 70,90" stroke="#4f9a58" stroke-width="8" fill="none"/>`+
+ `<line x1="168" y1="82" x2="86" y2="44" stroke="#333" stroke-width="1.500"/><rect x="118" y="56" width="12" height="9" rx="2" fill="#e04a3a"/><line x1="124" y1="58" x2="124" y2="52" stroke="#333"/>`);
+add(L,'Cataratas do Iguaçu','','Quedas d’água entre o Brasil e a Argentina, com mais de 250 saltos. A Garganta do Diabo é a mais famosa.',
+ bg('#a7dcf0','#d9f0f4')+cloud(190,22)+`<rect y="0" width="240" height="40" fill="#2f7d4a" opacity=".0"/>`+
+ `<path d="M0,44 H240 V30 Q200,20 160,32 Q110,18 60,30 Q30,24 0,34Z" fill="#2f7d4a"/><rect y="40" width="240" height="8" fill="#3d8f58"/>`+
+ [...Array(14)].map((_,i)=>`<rect x="${8+i*16.5}" y="${44+(i%3)*3}" width="${9+(i%4)*2}" height="${58-(i%3)*3}" fill="#fff" opacity="${.85-(i%3)*.12}"/>`).join('')+
+ `<ellipse cx="60" cy="106" rx="50" ry="12" fill="#fff" opacity=".8"/><ellipse cx="170" cy="108" rx="60" ry="13" fill="#fff" opacity=".8"/><rect y="108" width="240" height="42" fill="#5aa9c9"/>`+
+ `<path d="M60,104 Q110,44 160,104" fill="none" stroke="#f26b5b" stroke-width="3" opacity=".7"/><path d="M64,104 Q110,50 156,104" fill="none" stroke="#f6d34c" stroke-width="3" opacity=".7"/><path d="M68,104 Q110,56 152,104" fill="none" stroke="#6bc67a" stroke-width="3" opacity=".7"/>`);
+add(L,'Machu Picchu','','Cidade dos incas no alto dos Andes, no Peru, construída há mais de 500 anos.',
+ bg('#a6d6ee','#e6f1ef')+cloud(44,24)+cloud(190,34,.9)+
+ `<polygon points="120,14 168,110 72,110" fill="#5b8a5c"/><polygon points="120,14 168,110 130,110" fill="#4a7a4e"/>`+
+ `<polygon points="0,150 0,86 60,98 100,120 140,116 190,92 240,80 240,150" fill="#79a65c"/>`+
+ [0,1,2,3].map(i=>`<path d="M${10+i*10},${140-i*10} Q120,${132-i*14} ${230-i*10},${138-i*10}" stroke="#9bbd78" stroke-width="5" fill="none"/>`).join('')+
+ `<g fill="#cdbd9c"><rect x="96" y="104" width="14" height="10"/><rect x="116" y="100" width="16" height="11"/><rect x="138" y="106" width="13" height="9"/><rect x="80" y="112" width="12" height="9"/></g><g fill="#c0a56a"><polygon points="94,104 103,97 112,104"/><polygon points="114,100 124,93 134,100"/><polygon points="136,106 144.500,99 153,106"/></g>`+
+ `<g fill="#f5efe2"><ellipse cx="198" cy="118" rx="8" ry="5"/><rect x="204" y="106" width="3" height="14"/><circle cx="206" cy="105" r="3"/></g>`);
+add(L,'Chichén Itzá','','Cidade do povo maia, no México. A pirâmide El Castillo tem escadas nos quatro lados.',
+ bg('#9ad7ee','#dcf1e6')+cloud(40,26)+`<rect y="116" width="240" height="34" fill="#3f8a4c"/>`+
+ [0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${52+i*6}" y="${108-i*8}" width="${136-i*12}" height="8" fill="${i%2?'#cbbd9a':'#d9cca8'}"/>`).join('')+
+ `<rect x="108" y="36" width="24" height="24" fill="#d9cca8"/><rect x="116" y="42" width="8" height="18" fill="#6b5a40"/><rect x="104" y="32" width="32" height="5" fill="#c4b48c"/>`+
+ `<rect x="108" y="36" width="24" height="80" fill="#e8dfc4" opacity=".0"/><polygon points="110,60 130,60 134,116 106,116" fill="#e9e0c6"/>`+
+ `<g fill="#2f7a40"><circle cx="30" cy="112" r="16"/><circle cx="214" cy="110" r="18"/><circle cx="48" cy="120" r="12"/></g>`);
+add(L,'Stonehenge','','Círculo de pedras gigantes na Inglaterra, com mais de 4 mil anos. Ninguém sabe ao certo para que serviu.',
+ bg('#7d6aa8','#f4b38a')+`<circle cx="120" cy="96" r="20" fill="#ffd27a"/>`+gr('#4f7a45',106)+
+ `<g fill="#59575c"><rect x="30" y="64" width="16" height="48"/><rect x="62" y="64" width="16" height="48"/><rect x="26" y="56" width="56" height="11"/>`+
+ `<rect x="102" y="58" width="16" height="54"/><rect x="134" y="58" width="16" height="54"/><rect x="98" y="50" width="56" height="11"/>`+
+ `<rect x="178" y="68" width="16" height="44"/><rect x="206" y="68" width="16" height="44"/><rect x="174" y="60" width="52" height="11"/></g>`+
+ `<g fill="#6e6c72"><rect x="86" y="86" width="12" height="32"/><rect x="164" y="92" width="10" height="26"/><rect x="12" y="92" width="12" height="26"/></g>`);
+add(L,'Moai','','Estátuas gigantes de pedra da Ilha de Páscoa, no Chile, feitas pelo povo rapa nui.',
+ bg('#9fd2ee','#e6f2f2')+cloud(60,24)+`<path d="M0,150 V112 Q60,100 120,110 T240,106 V150Z" fill="#7fae5e"/>`+
+ [[36,64,34,84],[104,44,40,104],[176,60,34,88]].map(([x,y,w,h])=>`<path d="M${x},${y+h} L${x+4},${y+12} Q${x+w/2},${y-6} ${x+w-4},${y+12} L${x+w},${y+h}Z" fill="#8a7b6a"/><rect x="${x+3}" y="${y+h*.28}" width="${w-6}" height="4" fill="#5b4f43"/><rect x="${x+w/2-3}" y="${y+h*.3}" width="6" height="${h*.32}" fill="#776a5a"/><rect x="${x+w*.28}" y="${y+h*.7}" width="${w*.44}" height="3" fill="#5b4f43"/>`).join(''));
+add(L,'Monte Fuji','','Vulcão mais alto do Japão, com 3.776 metros e o topo coberto de neve.',
+ bg('#a3d1f2','#fde7ee')+`<circle cx="190" cy="34" r="14" fill="#ee5a4a"/>`+
+ `<polygon points="20,118 120,26 220,118" fill="#5f7fb0"/><polygon points="94,50 120,26 146,50 134,46 124,56 114,46 104,58" fill="#fff"/>`+
+ `<rect y="116" width="240" height="34" fill="#4e91bd"/><polygon points="46,116 120,32 194,116" fill="#fff" opacity=".0"/>`+
+ `<g stroke="#7a4a2a" stroke-width="3" fill="none"><path d="M0,24 Q40,34 70,16"/></g><g fill="#f6a6c0"><circle cx="14" cy="26" r="4"/><circle cx="28" cy="30" r="4"/><circle cx="42" cy="28" r="4"/><circle cx="56" cy="22" r="4"/><circle cx="64" cy="14" r="3"/></g>`);
+
+// ===== OBRAS DE ARTE (versões simples, no estilo de cada obra) =====
+add(A,'Mona Lisa','Leonardo da Vinci','Pintada há mais de 500 anos por Leonardo da Vinci. Hoje mora no Museu do Louvre, em Paris.',
+ `<rect width="240" height="150" fill="#8b7a4a"/><path d="M0,90 Q40,70 80,86 T160,84 T240,76 V110 H0Z" fill="#7d9a86"/><path d="M0,100 Q60,92 120,100 T240,96 V150 H0Z" fill="#a5895a"/><path d="M150,96 Q160,84 176,92 T210,84" stroke="#c9b27a" stroke-width="3" fill="none"/>`+
+ `<path d="M72,40 Q70,8 120,8 Q170,8 168,40 L176,108 L64,108Z" fill="#2c1d10"/><ellipse cx="120" cy="52" rx="26" ry="32" fill="#e3b98b"/>`+
+ `<path d="M94,40 Q120,18 146,40 Q134,32 120,32 Q106,32 94,40Z" fill="#2c1d10"/><ellipse cx="109" cy="48" rx="4" ry="2" fill="#3a2a1a"/><ellipse cx="131" cy="48" rx="4" ry="2" fill="#3a2a1a"/>`+
+ `<path d="M110,66 Q120,71 131,65" stroke="#8c4a3a" stroke-width="2" fill="none"/><path d="M118,50 L117,60 L122,60" stroke="#c99a6e" fill="none"/>`+
+ `<path d="M56,150 L72,100 Q96,86 120,90 Q144,86 168,100 L184,150Z" fill="#3b3a28"/><path d="M96,92 Q120,108 144,92 L136,100 L104,100Z" fill="#d9ae82"/><ellipse cx="108" cy="130" rx="22" ry="9" fill="#e3b98b"/><ellipse cx="136" cy="132" rx="18" ry="8" fill="#d9ae82"/>`+frame('#b88a2e'));
+add(A,'A Noite Estrelada','Vincent van Gogh','Van Gogh pintou esse céu cheio de redemoinhos em 1889, da janela do seu quarto.',
+ `<rect width="240" height="150" fill="#1d3a78"/>`+
+ `<g fill="none" stroke-linecap="round"><path d="M10,36 Q40,10 70,34 T130,30" stroke="#6fa4e8" stroke-width="5"/><path d="M20,52 Q60,28 96,52 T170,46" stroke="#4f86d6" stroke-width="5"/><path d="M0,70 Q50,50 100,70 T210,64" stroke="#8fc0f0" stroke-width="4"/>`+
+ `<path d="M104,48 Q96,30 112,26 Q130,24 132,40 Q132,54 118,56 Q108,56 108,46" stroke="#f3dc6a" stroke-width="3"/><path d="M114,46 Q112,38 120,36 Q126,36 126,42" stroke="#fff3a0" stroke-width="2.500"/></g>`+
+ `<g><circle cx="200" cy="30" r="12" fill="#f8e27a"/><circle cx="206" cy="27" r="11" fill="#1d3a78"/></g>`+
+ `<g fill="#f8e27a">${[[30,20],[60,14],[160,18],[176,50],[22,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.500"/><circle cx="${x}" cy="${y}" r="7" fill="#f8e27a" opacity=".25"/>`).join('')}</g>`+
+ `<path d="M0,110 Q60,96 120,108 T240,104 V150 H0Z" fill="#2a4a5a"/>`+
+ `<path d="M40,150 Q22,100 36,70 Q44,56 40,44 Q56,64 52,96 Q60,124 56,150Z" fill="#1c3a2a"/><path d="M42,150 Q36,100 40,60" stroke="#2f5c3e" stroke-width="3" fill="none"/>`+
+ `<g fill="#6a5a3a"><rect x="110" y="116" width="14" height="14"/><rect x="132" y="120" width="12" height="12"/><rect x="154" y="114" width="16" height="16"/><rect x="178" y="120" width="12" height="10"/></g><polygon points="146,118 152,98 158,118" fill="#7a6a4a" opacity="0"/><g fill="#f8d84a"><rect x="114" y="120" width="3" height="4"/><rect x="136" y="124" width="3" height="4"/><rect x="159" y="119" width="3" height="4"/></g><polygon points="142,120 148,96 154,120" fill="#6a5a3a"/>`+frame('#d8c070'));
+add(A,'O Grito','Edvard Munch','Obra do norueguês Edvard Munch, de 1893, que mostra a sensação de angústia.',
+ `<rect width="240" height="150" fill="#e86a2a"/><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M0,26 Q60,6 120,28 T240,22" stroke="#f6b84a"/><path d="M0,46 Q60,26 120,48 T240,42" stroke="#d84a24"/><path d="M0,66 Q60,46 120,68 T240,62" stroke="#f3a43c"/></g>`+
+ `<path d="M0,86 Q60,78 120,90 T240,84 V150 H0Z" fill="#2d5a8a"/><path d="M0,100 Q60,92 120,104 T240,98" stroke="#4a7ab0" stroke-width="5" fill="none"/>`+
+ `<polygon points="0,150 0,108 240,80 240,150" fill="#8a4a2a"/><polygon points="0,150 0,120 240,98 240,150" fill="#a45a30" opacity=".0"/><g stroke="#4a2a18" stroke-width="2"><line x1="0" y1="112" x2="240" y2="84"/></g>`+
+ `<g fill="#222"><path d="M30,84 q4,-16 8,0 v14 h-8z"/><path d="M52,80 q4,-16 8,0 v12 h-8z"/></g>`+
+ `<path d="M118,150 Q104,120 112,100 L136,100 Q144,122 134,150Z" fill="#1d2a3a"/><ellipse cx="124" cy="74" rx="14" ry="22" fill="#e8c88a"/><ellipse cx="124" cy="84" rx="4.500" ry="7" fill="#3a1a10"/><circle cx="118" cy="68" r="3" fill="#fff"/><circle cx="130" cy="68" r="3" fill="#fff"/><circle cx="118" cy="68" r="1.300" fill="#222"/><circle cx="130" cy="68" r="1.300" fill="#222"/>`+
+ `<path d="M108,76 Q112,64 112,92" stroke="#e8c88a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M140,76 Q136,64 136,92" stroke="#e8c88a" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+add(A,'A Grande Onda','Hokusai','Estampa do japonês Hokusai, de cerca de 1831. O Monte Fuji aparece pequenininho ao fundo.',
+ `<rect width="240" height="150" fill="#f1e3bd"/><rect width="240" height="150" fill="#e9d4a0" opacity=".0"/>`+
+ `<polygon points="100,98 140,62 180,98" fill="#2e5a86"/><polygon points="130,72 140,62 150,72 144,70 140,76 136,70" fill="#fff"/>`+
+ `<path d="M0,150 V92 Q20,100 50,98 Q90,40 120,30 Q70,50 66,96 Q150,40 190,60 Q230,74 240,90 V150Z" fill="#1f4a7a"/>`+
+ `<path d="M0,110 Q40,100 80,112 T160,108 T240,112 V150 H0Z" fill="#2f6aa0"/><path d="M0,128 Q40,118 80,130 T160,126 T240,130" stroke="#8fb8d8" stroke-width="2" fill="none"/>`+
+ `<path d="M120,30 Q84,36 70,70 Q96,44 124,44Z" fill="#fff"/><g fill="#fff"><circle cx="118" cy="30" r="4"/><circle cx="106" cy="30" r="3.500"/><circle cx="94" cy="36" r="3.500"/><circle cx="84" cy="46" r="3"/><circle cx="78" cy="58" r="3"/><circle cx="126" cy="40" r="3"/><circle cx="72" cy="70" r="2.500"/></g>`+
+ `<path d="M150,98 Q170,92 192,98 L186,106 Q168,102 154,106Z" fill="#c9a050"/><rect x="14" y="10" width="14" height="22" fill="#c8402a"/><rect x="17" y="14" width="8" height="4" fill="#f1e3bd"/><rect x="17" y="22" width="8" height="4" fill="#f1e3bd"/>`+frame('#6b4a2a'));
+add(A,'Moça com Brinco de Pérola','Johannes Vermeer','Pintura do holandês Vermeer, de cerca de 1665, famosa pelo olhar e pelo turbante azul.',
+ `<rect width="240" height="150" fill="#14100f"/><path d="M60,150 Q70,104 120,100 Q172,104 182,150Z" fill="#c68a3e"/><path d="M96,102 Q120,118 144,102 L140,110 Q120,126 100,110Z" fill="#f2eadb"/>`+
+ `<ellipse cx="120" cy="64" rx="26" ry="32" fill="#e8bd96"/>`+
+ `<path d="M94,52 Q96,14 124,14 Q150,18 148,52 Q130,38 112,40 Q102,42 94,52Z" fill="#2f66b8"/><path d="M140,26 Q170,36 168,100 Q160,70 138,48Z" fill="#e8b83a"/><path d="M96,42 Q120,26 148,42" stroke="#3f7ad0" stroke-width="3" fill="none"/>`+
+ `<ellipse cx="108" cy="62" rx="4.500" ry="3" fill="#fff"/><ellipse cx="108" cy="62" rx="2" ry="2.200" fill="#2a1a10"/><ellipse cx="130" cy="62" rx="4.500" ry="3" fill="#fff"/><ellipse cx="130" cy="62" rx="2" ry="2.200" fill="#2a1a10"/>`+
+ `<path d="M112,80 Q120,86 129,79 Q121,76 112,80Z" fill="#c4584a"/><path d="M119,64 L117,74 L122,74" stroke="#cf9d78" fill="none"/>`+
+ `<circle cx="96" cy="82" r="5.500" fill="#f4f0ea"/><circle cx="94.500" cy="80" r="1.800" fill="#fff"/><line x1="96" y1="74" x2="96" y2="77" stroke="#d9b24a"/>`+frame('#7a5a28'));
+add(A,'Os Girassóis','Vincent van Gogh','Van Gogh pintou várias versões de vasos com girassóis, cheias de amarelos fortes.',
+ `<rect width="240" height="150" fill="#e8c84a"/><rect y="108" width="240" height="42" fill="#d6a83a"/>`+
+ `<g stroke="#4a7a2a" stroke-width="4"><line x1="100" y1="60" x2="112" y2="110"/><line x1="120" y1="50" x2="120" y2="110"/><line x1="140" y1="62" x2="128" y2="110"/><line x1="86" y1="84" x2="108" y2="112"/><line x1="156" y1="82" x2="132" y2="112"/></g>`+
+ [[100,52,14],[120,40,16],[142,54,14],[84,80,13],[158,78,13]].map(([x,y,r])=>`<g>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return`<ellipse cx="${(x+Math.cos(a)*r*.95).toFixed(1)}" cy="${(y+Math.sin(a)*r*.95).toFixed(1)}" rx="${r*.38}" ry="${r*.22}" fill="#f6a81c" transform="rotate(${i*30} ${(x+Math.cos(a)*r*.95).toFixed(1)} ${(y+Math.sin(a)*r*.95).toFixed(1)})"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${r*.5}" fill="#6a3a14"/></g>`).join('')+
+ `<path d="M92,108 H148 Q152,146 120,146 Q88,146 92,108Z" fill="#c48a2a"/><rect x="90" y="106" width="60" height="6" rx="3" fill="#a8721e"/>`+frame('#8a5a1a'));
+add(A,'A Criação de Adão','Michelangelo','Afresco de Michelangelo no teto da Capela Sistina, no Vaticano. Os dedos quase se tocam!',
+ `<rect width="240" height="150" fill="#e6d8b8"/><path d="M0,150 V110 Q60,96 120,110 T240,104 V150Z" fill="#7d8a5a"/>`+
+ `<path d="M150,10 Q240,0 240,70 V120 Q190,130 160,100 Q140,60 150,10Z" fill="#c86a7a"/><path d="M170,16 Q226,16 232,70" stroke="#e8a0aa" stroke-width="6" fill="none"/>`+
+ `<path d="M0,86 Q40,76 70,80 L108,78 Q118,80 118,86 Q118,92 108,92 L70,100 Q36,110 0,118Z" fill="#e8b890"/><path d="M0,100 Q30,92 58,98 L0,128Z" fill="#d9a67a"/><ellipse cx="116" cy="84" rx="2" ry="2" fill="#e8b890"/><path d="M110,84 L124,83" stroke="#e8b890" stroke-width="5" stroke-linecap="round"/>`+
+ `<path d="M240,78 Q210,70 180,74 L150,76 Q140,78 140,84 Q140,90 150,90 L180,92 Q210,94 240,100Z" fill="#f0c8a0"/><path d="M140,82 L128,82" stroke="#f0c8a0" stroke-width="5" stroke-linecap="round"/>`+
+ `<path d="M121,78 l-3,-6 M124,78 l1,-7 M127,79 l4,-5" stroke="#f8d84a" stroke-width="1.500"/>`+frame('#a98a4a'));
+add(A,'O Nascimento de Vênus','Sandro Botticelli','Quadro do italiano Botticelli, de cerca de 1485, mostra Vênus chegando à praia em cima de uma concha.',
+ `<rect width="240" height="150" fill="#9fd2c2"/><rect y="86" width="240" height="64" fill="#5fa8a0"/>`+
+ `<g stroke="#e8f6ee" stroke-width="2" fill="none"><path d="M0,100 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0"/><path d="M0,120 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0"/></g>`+
+ `<path d="M70,120 Q120,70 170,120 Q170,140 120,142 Q70,140 70,120Z" fill="#f6e0d2"/>`+[...Array(7)].map((_,i)=>`<path d="M120,138 L${74+i*16},118" stroke="#e2b8a2" stroke-width="2"/>`).join('')+
+ `<path d="M108,112 Q106,76 118,60 Q132,76 130,112Z" fill="#f2cfae"/><circle cx="120" cy="52" r="9" fill="#f2cfae"/>`+
+ `<path d="M110,50 Q100,60 102,90 Q96,110 108,124 Q104,96 112,66Z" fill="#e0902a"/><path d="M130,50 Q146,64 146,96 Q150,114 138,126 Q140,96 128,66Z" fill="#e0902a"/>`+
+ `<g fill="#f48ba0"><circle cx="200" cy="40" r="4"/><circle cx="186" cy="58" r="4"/><circle cx="206" cy="74" r="4"/><circle cx="40" cy="60" r="4"/></g>`+
+ `<g stroke="#fff" stroke-width="2" fill="none" opacity=".8"><path d="M6,30 q14,-8 28,0 t28,0"/><path d="M12,44 q14,-8 28,0 t28,0"/></g>`+frame('#c9a24a'));
+add(A,'Composição de Mondrian','Piet Mondrian','Piet Mondrian usava linhas pretas e blocos de vermelho, amarelo e azul, sempre bem retinhos.',
+ `<rect width="240" height="150" fill="#f6f4ec"/><rect x="0" y="0" width="150" height="90" fill="#d83a2a"/><rect x="190" y="104" width="50" height="46" fill="#2a4aa0"/><rect x="0" y="118" width="44" height="32" fill="#f4cf2a"/><rect x="204" y="0" width="36" height="24" fill="#f4cf2a" opacity="0"/>`+
+ `<g fill="#111"><rect x="150" y="0" width="8" height="150"/><rect x="0" y="90" width="240" height="8"/><rect x="44" y="90" width="8" height="60"/><rect x="190" y="98" width="8" height="52"/><rect x="150" y="30" width="90" height="8"/><rect x="0" y="116" width="150" height="8"/></g>`);
+add(A,'Impressão, Nascer do Sol','Claude Monet','Quadro de Monet, de 1872. O nome dele deu origem ao movimento chamado Impressionismo.',
+ `<rect width="240" height="150" fill="#b6c8c8"/><rect y="0" width="240" height="70" fill="#c9d4d0"/><rect y="70" width="240" height="80" fill="#6f8fa0"/>`+
+ `<g fill="#9ab0b4" opacity=".7"><rect x="10" y="40" width="30" height="40"/><rect x="150" y="30" width="6" height="40"/><rect x="170" y="36" width="5" height="34"/><rect x="200" y="44" width="26" height="26"/></g>`+
+ `<circle cx="140" cy="48" r="13" fill="#f0792a"/>`+
+ `<g stroke="#f0792a" stroke-width="3" stroke-linecap="round"><line x1="126" y1="82" x2="154" y2="82"/><line x1="130" y1="92" x2="150" y2="92"/><line x1="122" y1="102" x2="158" y2="102"/><line x1="132" y1="112" x2="150" y2="112"/><line x1="128" y1="122" x2="152" y2="122"/></g>`+
+ `<g stroke="#9ec0cc" stroke-width="2"><line x1="20" y1="84" x2="70" y2="84"/><line x1="190" y1="90" x2="230" y2="90"/><line x1="40" y1="110" x2="100" y2="110"/><line x1="170" y1="130" x2="220" y2="130"/></g>`+
+ `<g fill="#2f4a58"><path d="M30,100 q20,10 44,0 l-6,8 h-34z"/><path d="M178,112 q14,8 30,0 l-4,6 h-22z"/><path d="M92,124 q24,10 48,0 l-6,8 h-36z"/></g><rect x="52" y="82" width="2" height="18" fill="#2f4a58"/><rect x="190" y="98" width="2" height="14" fill="#2f4a58"/>`);
+add(A,'A Última Ceia','Leonardo da Vinci','Leonardo da Vinci pintou na parede de um convento, em Milão. Mostra Jesus à mesa com os apóstolos.',
+ `<rect width="240" height="150" fill="#6a5238"/><polygon points="0,0 60,26 180,26 240,0" fill="#4a3624"/><rect x="60" y="26" width="120" height="70" fill="#8a7050"/>`+
+ `<g fill="#a5d0e0"><rect x="76" y="34" width="22" height="34"/><rect x="109" y="30" width="22" height="38"/><rect x="142" y="34" width="22" height="34"/></g><rect x="112" y="30" width="16" height="38" fill="#dff0f4" opacity=".0"/>`+
+ `<rect x="12" y="92" width="216" height="18" fill="#f2ece0"/><rect x="12" y="108" width="216" height="6" fill="#d8d0c0"/>`+
+ [...Array(13)].map((_,i)=>{const x=24+i*16.5,c=['#a8442a','#2f5a8a','#6a8a3a','#c8963a','#7a3a6a','#3a7a7a'][i%6];return i===6?'':`<path d="M${x-8},96 Q${x-6},68 ${x},66 Q${x+6},68 ${x+8},96Z" fill="${c}"/><circle cx="${x}" cy="58" r="6" fill="#e0b890"/><path d="M${x-6},58 Q${x},48 ${x+6},58" fill="#3a2a1a"/>`}).join('')+
+ `<path d="M106,96 L110,68 Q120,62 130,68 L134,96Z" fill="#c8402a"/><path d="M110,70 L96,92 M130,70 L144,92" stroke="#e0b890" stroke-width="4" stroke-linecap="round"/><path d="M112,70 Q120,64 128,70 L130,76 Q120,82 110,76Z" fill="#2f5aa0"/><circle cx="120" cy="56" r="7" fill="#e0b890"/><path d="M112,56 Q112,46 120,46 Q128,46 128,56 Q124,52 120,52 Q116,52 112,56Z" fill="#4a2a18"/><circle cx="120" cy="56" r="11" fill="#f6e08a" opacity=".35"/>`+frame('#8a6a3a'));
+return {L,A,all:[...L.map(x=>({...x,t:'l'})),...A.map(x=>({...x,t:'a'}))]}})();
+
+// ===== Cinema do mundo =====
+(()=>{
+const ART=CINE_ART.all,box=$('cineBox'),W=280,H=175,PITCH=294,N=10;
+let g=null,raf=0,uid=0;
+const svgTile=(it,i)=>`<svg x="${i*PITCH}" y="0" width="${W}" height="${H}" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice">${it.d.replace(/@/g,'q'+(uid++))}</svg>`;
+const scene=()=>`<svg class="cineSvg" viewBox="0 0 360 440" role="img" aria-label="Cinema: a Estrela, a Chiquinha e a Lua sentadas de costas, olhando o telão. No canto, um hamster corre na roda.">
+<defs><clipPath id="cineClip"><rect x="40" y="24" width="${W}" height="${H}" rx="4"/></clipPath>
+<radialGradient id="cineVg" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<linearGradient id="cineBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="360" height="440" fill="#1b1022"/>
+<path d="M0,0 H40 Q30,100 36,210 Q20,120 0,110Z" fill="#8c2a35"/><path d="M360,0 H320 Q330,100 324,210 Q340,120 360,110Z" fill="#8c2a35"/><rect x="0" y="0" width="360" height="14" fill="#6a1f2a"/>
+<rect x="34" y="18" width="292" height="187" rx="8" fill="#e8e0d0"/><rect x="40" y="24" width="${W}" height="${H}" rx="4" fill="#111"/>
+<g clip-path="url(#cineClip)"><g id="cineBelt"></g><rect x="40" y="24" width="${W}" height="${H}" fill="url(#cineVg)"/></g>
+<polygon points="40,205 320,205 360,330 0,330" fill="url(#cineBeam)"/>
+<rect y="330" width="360" height="110" fill="#26142c"/>
+<g fill="#33203a"><path d="M0,330 H360 V344 H0Z"/></g>
+<!-- Estrela (maior) -->
+<g id="cineE"><path d="M30,440 Q34,376 92,368 Q150,376 154,440Z" fill="#0d0710"/><ellipse cx="92" cy="332" rx="37" ry="34" fill="#0d0710"/><path d="M62,312 Q54,282 70,284 Q80,296 82,310Z" fill="#0d0710"/><path d="M122,312 Q130,282 114,284 Q104,296 102,310Z" fill="#0d0710"/><path d="M60,332 Q62,300 92,296 Q122,300 124,332" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M92,298 Q80,300 76,316" fill="#ffffff22" stroke="#ffffff55" stroke-width="2"/></g>
+<!-- Chiquinha (no meio) -->
+<g id="cineC"><path d="M150,440 Q154,392 185,386 Q216,392 220,440Z" fill="#0d0710"/><ellipse cx="185" cy="352" rx="29" ry="27" fill="#0d0710"/><path d="M160,336 Q146,356 156,376 Q168,372 168,346Z" fill="#0d0710"/><path d="M210,336 Q224,356 214,376 Q202,372 202,346Z" fill="#0d0710"/><path d="M164,338 Q170,322 185,322 Q200,322 206,338" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M170,386 L185,398 L200,386Z" fill="#2f6a44"/></g>
+<!-- Lua (pequena) -->
+<g id="cineL"><path d="M236,440 Q238,404 258,400 Q278,404 280,440Z" fill="#0d0710"/><ellipse cx="258" cy="376" rx="20" ry="19" fill="#0d0710"/><path d="M243,366 L240,344 L254,358Z" fill="#0d0710"/><path d="M273,366 L276,344 L262,358Z" fill="#0d0710"/><path d="M243,372 Q246,358 258,357 Q270,358 273,372" fill="none" stroke="#ffffff40" stroke-width="2"/></g>
+<!-- balão da Chiquinha -->
+<g id="cineBub" visibility="hidden"><g class="cinePop"><rect x="150" y="262" width="70" height="40" rx="14" fill="#fff"/><path d="M176,300 L184,318 L194,300Z" fill="#fff"/><text id="cineBubT" x="185" y="291" text-anchor="middle" font-size="26" font-weight="900" fill="#4a220d" font-family="Nunito Sans,sans-serif">?</text></g></g>
+<!-- hamster na roda -->
+<rect x="316" y="410" width="12" height="30" fill="#4a3a52"/><rect x="296" y="432" width="52" height="8" rx="4" fill="#4a3a52"/>
+<g id="cineWheel"><circle cx="322" cy="380" r="34" fill="none" stroke="#c9b6d8" stroke-width="3"/><circle cx="322" cy="380" r="4" fill="#c9b6d8"/><g stroke="#c9b6d8" stroke-width="1.600">${[0,1,2,3,4,5].map(i=>`<line x1="322" y1="380" x2="${322+34*Math.cos(i*Math.PI/3)}" y2="${380+34*Math.sin(i*Math.PI/3)}"/>`).join('')}</g></g>
+<g id="cineHam"><g class="hbody"><ellipse cx="322" cy="404" rx="12" ry="8.500" fill="#e8b878"/><ellipse cx="324" cy="408" rx="8" ry="4.500" fill="#fff4e0"/><circle cx="312" cy="400" r="6.500" fill="#e8b878"/><circle cx="314" cy="394.500" r="3" fill="#d89a58"/><circle cx="309" cy="399" r="1.300" fill="#222"/><circle cx="305.500" cy="402" r="1.400" fill="#e05a6a"/></g>
+<g stroke="#c98a48" stroke-width="3" stroke-linecap="round"><line class="hl hl1" x1="318" y1="410" x2="318" y2="414"/><line class="hl hl2" x1="326" y1="410" x2="326" y2="414"/></g></g>
+</svg>`;
+const bar=()=>{const t=el('p',undefined,'cineTop');t.id='cineTop';return t};
+const stopAnim=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
+const ease=u=>1-Math.pow(1-u,3);
+function home(){stopAnim();g=null;box.replaceChildren();
+ const e=el('div','🎬','sbem sbbig');e.setAttribute('aria-hidden','true');
+ const row=el('div',undefined,'cats');
+ const b1=el('button');b1.append(el('strong','Começar o filme'),el('small','10 imagens para adivinhar'));b1.onclick=start;
+ const b2=el('button');b2.append(el('strong','Ver as 30 imagens'),el('small','conheça cada uma'));b2.onclick=gallery;
+ row.append(b1,b2);
+ box.append(e,el('h2','Cinema do mundo'),el('p','A Estrela, a Chiquinha e a Lua foram ao cinema! No telão passam lugares e obras de arte famosos do mundo, enquanto o hamster corre na roda e faz o filme rodar. Quando ele parar, escolha o nome certo entre as três opções. São 30 imagens: maravilhas do mundo, monumentos e pinturas famosas.'),row)}
+function gallery(){stopAnim();box.replaceChildren();const t=el('h2','As 30 imagens');const lst=el('div',undefined,'cineGal');
+ ART.forEach((it,i)=>{const c=el('div',undefined,'cineCard');c.innerHTML=`<svg viewBox="0 0 240 150" aria-hidden="true">${it.d.replace(/@/g,'z'+i)}</svg>`;c.append(el('strong',it.n),el('small',it.by||'Lugar famoso'),el('p',it.f));lst.append(c)});
+ const bk=el('button','Voltar');bk.onclick=home;box.append(t,lst,bk)}
+function start(){const deck=sh(ART.slice()).slice(0,N);g={deck,i:0,score:0,cur:null,busy:false};round()}
+function round(){stopAnim();const tgt=g.deck[g.i];
+ if(!g.cur)g.cur=sh(ART.filter(x=>x!==tgt))[0];
+ const mid=[];let last=g.cur;for(let k=0;k<7;k++){const c=sh(ART.filter(x=>x!==tgt&&x!==last))[0];mid.push(c);last=c}
+ const tiles=[g.cur,...mid,tgt];g.tiles=tiles;g.off=0;g.answered=false;
+ box.replaceChildren();const top=bar();const wrap=el('div');wrap.innerHTML=scene();const sv=wrap.firstChild;
+ const q=el('h3',tgt.t==='l'?'Que lugar é esse?':'Que obra é essa?');q.id='cineQ';q.hidden=true;
+ const opts=el('div',undefined,'cineOpts');opts.id='cineOpts';opts.hidden=true;
+ const fb=el('div',undefined,'cineFb');fb.setAttribute('aria-live','polite');fb.id='cineFb';
+ box.append(top,sv,q,opts,fb);
+ $('cineBelt').innerHTML=tiles.map((it,i)=>svgTile(it,i)).join('');setBelt(0);
+ updTop();
+ $('cineHam').classList.add('cineRun');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=rm?1200:5200,total=(tiles.length-1)*PITCH,t0=performance.now();
+ const step=t=>{if($('cine').hidden||!$('cineBelt')){raf=0;return}
+  const u=Math.min(1,(t-t0)/dur),o=total*ease(u);setBelt(o);
+  if(u<1)raf=requestAnimationFrame(step);else{raf=0;arrive(tgt)}};
+ raf=requestAnimationFrame(step)}
+function setBelt(o){g.off=o;const b=$('cineBelt');if(!b)return;b.setAttribute('transform','translate('+(40-o)+' 24)');
+ $('cineWheel').setAttribute('transform','rotate('+(-o*.9)+' 322 380)')}
+function updTop(){$('cineTop').textContent='Imagem '+(g.i+1)+' de '+N+'  ·  Acertos: '+g.score}
+function arrive(tgt){const h=$('cineHam');h.classList.remove('cineRun');
+ $('cineBub').setAttribute('visibility','visible');
+ const others=sh(ART.filter(x=>x.t===tgt.t&&x!==tgt)).slice(0,2),all=sh([tgt,...others]);
+ $('cineQ').hidden=false;const o=$('cineOpts');o.hidden=false;o.replaceChildren();
+ all.forEach(it=>{const b=el('button',it.n);b.type='button';b.onclick=()=>answer(it,tgt,all,o);o.append(b)});
+ o.firstChild.focus({preventScroll:true})}
+function answer(pick,tgt,all,o){if(g.answered)return;g.answered=true;const ok=pick===tgt;if(ok)g.score++;updTop();
+ [...o.children].forEach((b,i)=>{b.disabled=true;if(all[i]===tgt)b.classList.add('ok');else if(all[i]===pick)b.classList.add('no')});
+ $('cineBubT').textContent=ok?'😍':'🤔';$('cineBubT').setAttribute('font-size','22');
+ const fb=$('cineFb');fb.replaceChildren();
+ fb.append(el('strong',(ok?'Isso mesmo! ':'Quase! ')+'Era: '+tgt.n+(tgt.by?' ('+tgt.by+')':'')),el('p',tgt.f));
+ const last=g.i>=N-1,nx=el('button',last?'Ver resultado':'Próxima imagem');nx.onclick=()=>{g.cur=tgt;g.i++;last?result():round()};fb.append(nx);nx.focus({preventScroll:true})}
+function result(){stopAnim();box.replaceChildren();const s=g.score;
+ const msg=s>=9?'Você é craque em cultura geral!':s>=6?'Mandou muito bem!':s>=3?'Bom começo! Assista de novo para aprender mais.':'O filme está só começando. Tente de novo!';
+ const e=el('div','🎬','sbem sbbig');e.setAttribute('aria-hidden','true');
+ const row=el('div',undefined,'cats');
+ const a=el('button','Jogar de novo');a.onclick=start;
+ const c=el('button','Compartilhar');c.onclick=()=>{const text='Acertei '+s+' de '+N+' no Cinema do Mundo do Zoop! 🎬 Jogos, desafios, cultura e curiosidades pra você e sua turma.';
+  const fb=()=>{try{navigator.clipboard.writeText(text+' '+URL_ZOOP).then(()=>c.textContent='Copiado!')}catch(x){c.textContent='Não consegui copiar'}};
+  if(navigator.share)navigator.share({title:'Zoop! Cinema do mundo',text,url:URL_ZOOP}).catch(x=>{if(x.name!=='AbortError')fb()});else fb()};
+ row.append(a,c);const bk=el('button','Voltar ao Cinema');bk.onclick=home;
+ box.append(e,el('h2','Você acertou '+s+' de '+N+'!'),el('p',msg),row,bk)}
+window.zCine=home;home();
+})();
+
+(()=>{const M=[['♟️','Xadrez','a dois no celular',()=>tab('chess')],['🎵','Cantigas','60 cantigas e quiz',()=>$('goSing').click()],['🐶','Chiquinha na Bike','11 fases de aventura',()=>$('goCan').click()],['🤔','Você prefere?','dilemas para votar',()=>$('goPf').click()],['🕵️','Agência Zoop','30 casos de detetive',()=>$('goAg').click()],['🌎','Globo','gire e conheça países',()=>tab('world')],['📜','História','linha do tempo',()=>tab('hist')],['💡','Você sabia?','154 curiosidades',()=>$('goSab').click()],['🎬','Cinema do mundo','adivinhe 30 obras e lugares',()=>{zCine();tab('cine')}],['🌐','Tradutor','frases em 10 idiomas',()=>$('goTrad').click()],['🎨','Desenhe e pinte','50 desenhos e folha livre',()=>tab('color')],['📚','Memórias','brincadeiras de antigamente',()=>tab('mem')],['📸','A galera','mostre sua turma',()=>tab('crowd')],['✉️','Sugerir','qual jogo falta?',()=>tab('sug')]];
  for(const[e,t,sub,f]of M){const b=el('button');b.type='button';b.append(el('span',e,'sbem'),el('span'));b.lastChild.append(el('strong',t),el('small',sub));b.onclick=f;$('menu').append(b)}})();
 // Tradutor: frases e cultura do Brasil em 10 idiomas (textos escritos por IA; revisão por falantes nativos é recomendada)
 const TL=[['en','English','en-US'],['es','Español','es-ES'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['de','Deutsch','de-DE'],['ja','日本語','ja-JP'],['zh','中文','zh-CN'],['ko','한국어','ko-KR'],['ru','Русский','ru-RU'],['ar','العربية','ar-SA']];
@@ -1587,11 +1875,12 @@ const TH={
  world:{b:94,r:220,s:'dor',pg:[0,3,6,3],st:'calm',d:1,w:'bell'},
  hist:{b:68,r:196,s:'min',pg:[0,5,3,6],st:'calm',d:0,w:'pia'},
  sabia:{b:108,r:233.1,s:'lyd',pg:[0,1,0,4],st:'bounce',d:1,w:'bell'},
+ cine:{b:92,r:196,s:'maj',pg:[0,5,3,4],st:'calm',d:1,w:'pia'},
  trad:{b:110,r:220,s:'maj',pg:[0,4,5,3],st:'bounce',d:1,w:'pluck'},
  color:{b:84,r:174.6,s:'maj',pg:[0,2,5,4],st:'calm',d:1,w:'pia'},
  agency:{b:98,r:164.8,s:'phr',pg:[0,5,0,1],st:'mystery',d:1,w:'bell'},
  rest:{b:78,r:196,s:'pen',pg:[0,2,4,1],st:'calm',d:0,w:'bell'}};
-const MAP={home:'home',game:'home',chess:'chess',sing:'sing',canela:null,pref:'pref',world:'world',hist:'hist',sabia:'sabia',trad:'trad',color:'color',agency:'agency',mem:'rest',crowd:'rest',sug:'rest',pix:'rest'};
+const MAP={home:'home',game:'home',chess:'chess',sing:'sing',canela:null,pref:'pref',world:'world',hist:'hist',sabia:'sabia',trad:'trad',cine:'cine',color:'color',agency:'agency',mem:'rest',crowd:'rest',sug:'rest',pix:'rest'};
 const deg=(T,d)=>{const n=SC[T.s].length,o=Math.floor(d/n),i=((d%n)+n)%n;return T.r*Math.pow(2,(SC[T.s][i]+12*o)/12)};
 const seed=s=>{let h=1779033703;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
 function mk(T,id){const rnd=seed(id),n=SC[T.s].length,mel=[];let prev=n+2;
