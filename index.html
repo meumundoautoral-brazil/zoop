@@ -151,6 +151,11 @@ main{position:relative;z-index:1}
 .cineRun .hl1{transform-origin:50% 0;animation:hLeg .24s linear infinite}.cineRun .hl2{transform-origin:50% 0;animation:hLeg .24s linear infinite reverse}@keyframes hLeg{0%{transform:rotate(-40deg)}50%{transform:rotate(40deg)}100%{transform:rotate(-40deg)}}
 .cineGal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .cineCard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}.cineCard svg{width:100%;border-radius:8px}.cineCard p{margin:0;font-size:.9rem}.cineCard small{opacity:.8}
+
+#cineE,#cineC,#cineL{transform-box:fill-box;transform-origin:50% 100%}
+.cineYay{animation:cineYay .7s ease-out}@keyframes cineYay{0%{transform:translateY(0)}30%{transform:translateY(-14px) scale(1.05)}55%{transform:translateY(0)}75%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.cineHmm{animation:cineHmm .8s ease-in-out}@keyframes cineHmm{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.cineYay,.cineHmm{animation:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".8"/></filter></defs></svg>
 <main>
@@ -1816,11 +1821,302 @@ add(A,'O Homem Vitruviano','Leonardo da Vinci','Desenho de Leonardo da Vinci, de
  `<path d="M112,46 L64,44 M128,46 L176,44" stroke-width="3"/><path d="M112,46 L66,70 M128,46 L174,70" stroke-width="3"/></g>`+
  `<g stroke="#5a3a1a" stroke-width="1.500" fill="none"><path d="M200,22 q6,-4 12,0"/><path d="M16,120 h30 M16,126 h24 M16,132 h28"/></g>`+frame('#7a5a2a'));
 
+// ===== VERSÕES MAIS REALISTAS (substituem as anteriores) =====
+const ov=(n,d)=>{const x=A.find(a=>a.n===n);if(!x)throw new Error('sem '+n);x.d=d+weave};
+const lg=(id,x2,y2,stops)=>`<linearGradient id="@${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const rg=(id,cx,cy,r,stops)=>`<radialGradient id="@${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const spi=(cx,cy,r,turns,col,w)=>{let p='';for(let i=0;i<=turns*24;i++){const a=i/24*Math.PI*2,rr=r*(i/(turns*24));p+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr*.8).toFixed(1)}return`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`};
+
+ov('Mona Lisa',
+ `<defs>${lg('bg',1,1,[[0,'#6c7a4a'],[1,'#b9a566']])}${rg('sk',.42,.38,.7,[[0,'#f6dab0'],[.55,'#e2b987'],[1,'#a77848']])}${lg('sh',1,0,[[0,'#4a2a14',.6],[.55,'#4a2a14',0]])}${lg('hz',0,1,[[0,'#cfe0dc',.0],[1,'#cfe0dc',.55]])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M0,72 L22,54 L42,66 L64,44 L88,64 L104,58 V94 H0Z" fill="#7d9a98"/><path d="M136,64 L168,40 L196,60 L220,46 L240,62 V94 H136Z" fill="#8aa6a4"/><rect y="56" width="240" height="40" fill="url(#@hz)"/>`+
+ `<path d="M0,90 Q40,74 80,88 T160,84 T240,88 V116 H0Z" fill="#8a9a68"/>`+
+ `<path d="M150,90 Q164,98 150,104 Q176,108 196,100 Q214,94 236,100" stroke="#bccbb2" stroke-width="4" fill="none"/><g fill="#6a5a3a"><rect x="190" y="96" width="22" height="3"/><path d="M192,99 q3,-5 6,0 M198,99 q3,-5 6,0 M204,99 q3,-5 6,0" stroke="#6a5a3a" fill="none"/></g>`+
+ `<path d="M0,112 Q60,104 120,114 T240,110 V150 H0Z" fill="#6a5a30"/><path d="M0,128 Q30,118 60,130 L60,150 H0Z" fill="#4a3c20"/><path d="M180,126 Q210,116 240,126 V150 H180Z" fill="#4a3c20"/>`+
+ `<path d="M76,64 Q68,16 120,12 Q172,16 164,64 L176,118 L64,118Z" fill="#2a1a10"/><path d="M84,70 Q80,40 100,26" stroke="#4a3220" stroke-width="2" fill="none" opacity=".7"/>`+
+ `<path d="M48,150 Q56,110 92,102 L120,114 L148,102 Q184,110 192,150Z" fill="#26231a"/><path d="M48,150 Q50,128 70,120 L96,130 L84,150Z" fill="#7a5628"/><path d="M192,150 Q190,128 170,120 L144,130 L156,150Z" fill="#6a4a22"/>`+
+ `<path d="M104,86 L104,102 Q120,112 136,102 L136,86Z" fill="url(#@sk)"/><path d="M92,102 Q120,126 148,102 L140,98 Q120,112 100,98Z" fill="url(#@sk)"/><path d="M96,100 Q120,124 144,100" stroke="#a8884a" stroke-width="2" fill="none"/><path d="M99,104 Q120,128 141,104" stroke="#a8884a" stroke-width="1" fill="none" opacity=".7"/>`+
+ `<ellipse cx="120" cy="56" rx="24" ry="30" fill="url(#@sk)"/><ellipse cx="120" cy="56" rx="24" ry="30" fill="url(#@sh)"/>`+
+ `<path d="M95,52 Q120,24 145,52 Q134,38 120,38 Q106,38 95,52Z" fill="#2a1a10"/><path d="M96,52 Q94,76 100,84 M144,52 Q146,76 140,84" stroke="#2a1a10" stroke-width="3" fill="none"/>`+
+ `<path d="M104,54 Q110,49 117,54 Q110,57 104,54Z" fill="#f4e6d0"/><circle cx="110.500" cy="53.500" r="2.200" fill="#3a2a18"/><path d="M103,53 Q110,48 118,53" stroke="#6a4630" stroke-width="1.200" fill="none"/>`+
+ `<path d="M123,54 Q130,49 137,54 Q130,57 123,54Z" fill="#f4e6d0"/><circle cx="130" cy="53.500" r="2.200" fill="#3a2a18"/><path d="M122,53 Q130,48 138,53" stroke="#6a4630" stroke-width="1.200" fill="none"/>`+
+ `<path d="M104,46 Q110,43 117,46 M123,46 Q130,43 137,46" stroke="#6a4a2a" stroke-width="1" fill="none" opacity=".4"/>`+
+ `<path d="M120,55 L118,66 Q121,69 125,66" stroke="#a87c54" stroke-width="1.500" fill="none"/>`+
+ `<path d="M109,74 Q120,79 131,73" stroke="#8a4a3a" stroke-width="1.800" fill="none"/><path d="M110,74 Q120,71 130,73 Q120,78 110,74Z" fill="#c88a72" opacity=".7"/><path d="M108,73 q-2,-2 -3,-3 M132,72 q2,-2 3,-3" stroke="#a87c54" stroke-width="1" fill="none"/>`+
+ `<ellipse cx="102" cy="70" rx="5" ry="8" fill="#c88a62" opacity=".25"/>`+
+ `<ellipse cx="104" cy="138" rx="22" ry="9" fill="url(#@sk)"/><ellipse cx="130" cy="134" rx="26" ry="9" fill="url(#@sk)"/><g stroke="#a87c54" stroke-width="1" fill="none"><path d="M114,132 q4,3 8,2"/><path d="M120,129 q4,3 8,2"/><path d="M127,127 q4,3 8,2"/><path d="M134,127 q4,3 8,3"/></g>`+frame('#b88a2e'));
+
+ov('Moça com Brinco de Pérola',
+ `<defs>${rg('bg',.45,.4,.8,[[0,'#2c241a'],[1,'#0a0806']])}${rg('sk',.35,.4,.8,[[0,'#f8e0c4'],[.6,'#e0b48c'],[1,'#a5714c']])}${lg('tu',1,1,[[0,'#4a82e0'],[1,'#17348a']])}${lg('ye',0,1,[[0,'#f6d060'],[1,'#b87f22']])}${lg('jk',1,1,[[0,'#e0aa48'],[1,'#7a4a14']])}${rg('pe',.35,.3,.8,[[0,'#fff'],[.5,'#e8eef4'],[1,'#8a96a8']])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M44,150 Q54,104 100,98 L150,100 Q188,108 194,150Z" fill="url(#@jk)"/><path d="M60,150 Q70,116 100,112" stroke="#f0c668" stroke-width="2" fill="none" opacity=".5"/>`+
+ `<path d="M94,100 Q120,118 146,100 L142,110 Q120,128 98,110Z" fill="#f2ecdc"/><path d="M98,106 Q120,122 142,106" stroke="#d8d0be" stroke-width="1.500" fill="none"/>`+
+ `<path d="M108,86 L110,104 Q122,112 134,102 L132,86Z" fill="url(#@sk)"/>`+
+ `<path d="M130,16 Q176,22 172,98 Q170,114 162,120 Q168,76 140,44Z" fill="url(#@ye)"/><path d="M142,30 Q166,44 164,100" stroke="#f8e08a" stroke-width="2" fill="none" opacity=".6"/>`+
+ `<ellipse cx="118" cy="30" rx="28" ry="24" fill="url(#@tu)"/><path d="M92,34 Q118,50 146,34 M94,26 Q118,42 144,26 M100,18 Q120,30 140,18" stroke="#6a9af0" stroke-width="3" fill="none" opacity=".8"/><path d="M92,34 Q94,50 100,58 L136,56 Q144,48 146,34 Q118,46 92,34Z" fill="url(#@tu)"/>`+
+ `<ellipse cx="118" cy="66" rx="24" ry="31" fill="url(#@sk)"/><path d="M118,36 Q142,40 142,70 Q140,90 126,96 Q146,84 144,62Z" fill="#8a5a3a" opacity=".25"/>`+
+ `<path d="M98,60 Q104,55 111,59 Q104,63 98,60Z" fill="#fff"/><circle cx="104.500" cy="59.500" r="3" fill="#3a2418"/><circle cx="105.500" cy="58.500" r="1" fill="#fff"/><path d="M96,57 Q104,51 112,57" stroke="#6a4630" stroke-width="1.300" fill="none"/>`+
+ `<path d="M124,59 Q131,54 138,59 Q131,63 124,59Z" fill="#fff"/><circle cx="130.500" cy="59.500" r="3" fill="#3a2418"/><circle cx="131.500" cy="58.500" r="1" fill="#fff"/><path d="M122,57 Q130,51 139,57" stroke="#6a4630" stroke-width="1.300" fill="none"/>`+
+ `<path d="M98,52 Q104,49 111,52 M124,52 Q131,48 138,52" stroke="#7a5236" stroke-width="1" fill="none" opacity=".5"/>`+
+ `<path d="M119,62 L116,76 Q120,79 125,76" stroke="#b88a64" stroke-width="1.500" fill="none"/>`+
+ `<path d="M110,86 Q118,84 128,86 Q119,92 110,86Z" fill="#c4584a"/><path d="M110,86 Q119,88 128,86" stroke="#8a3a30" stroke-width="1" fill="none"/><ellipse cx="118" cy="86.500" rx="3" ry="1" fill="#f0a0a0" opacity=".7"/>`+
+ `<circle cx="95" cy="86" r="7" fill="url(#@pe)"/><circle cx="92.500" cy="83.500" r="2" fill="#fff"/><path d="M95,77 L95,80" stroke="#c9a24a" stroke-width="1.500"/>`+frame('#7a5a28'));
+
+ov('A Criação de Adão',
+ `<defs>${lg('sk',1,1,[[0,'#f6d6b2'],[1,'#c48e66']])}${lg('cl',1,1,[[0,'#d8788a'],[1,'#7a2a48']])}${lg('bg',0,1,[[0,'#d6cdb4'],[1,'#e8dcc2']])}${lg('gr',1,1,[[0,'#7c8a5a'],[1,'#4e5a38']])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M0,112 Q40,96 80,102 Q110,108 120,120 L120,150 H0Z" fill="url(#@gr)"/>`+
+ `<path d="M122,10 Q196,-8 238,26 L240,128 Q196,138 160,116 Q130,86 122,10Z" fill="url(#@cl)"/><path d="M150,22 Q200,14 232,50" stroke="#f0a8b4" stroke-width="5" fill="none" opacity=".7"/><path d="M146,70 Q190,76 228,110" stroke="#5a1a34" stroke-width="4" fill="none" opacity=".5"/>`+
+ `<g fill="url(#@sk)"><circle cx="170" cy="36" r="8"/><circle cx="196" cy="28" r="7"/><circle cx="186" cy="52" r="7"/><circle cx="212" cy="46" r="7"/></g><g fill="#6a3a24" opacity=".7"><path d="M162,34 q6,-10 14,-2 q-6,0 -14,2Z"/><path d="M189,26 q6,-9 13,-2 q-6,0 -13,2Z"/></g>`+
+ `<path d="M142,56 Q146,40 160,40 Q172,42 170,58 Q166,72 154,72 Q144,70 142,56Z" fill="url(#@sk)"/><path d="M146,50 Q144,66 150,76 Q140,92 150,98 Q158,84 162,70 Q150,62 152,52Z" fill="#f2efe8"/><path d="M142,52 Q140,44 150,38 Q160,34 168,42" stroke="#f2efe8" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="159" cy="50" r="1.300" fill="#3a2418"/>`+
+ `<path d="M168,66 Q150,84 142,86 L120,84" stroke="url(#@sk)" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M142,86 Q130,86 122,84" stroke="url(#@sk)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M122,84 L110,85" stroke="url(#@sk)" stroke-width="4" stroke-linecap="round" fill="none"/>`+
+ `<path d="M164,82 Q192,96 210,116 Q180,124 160,108Z" fill="#a8b0b8" opacity=".7"/>`+
+ `<path d="M0,84 Q16,74 34,78 Q40,66 52,70 Q62,72 62,84 Q64,98 52,102 L30,106 Q10,108 0,112Z" fill="url(#@sk)"/><path d="M30,82 Q44,74 56,80 L58,92 Q46,90 34,92Z" fill="#c9966c" opacity=".5"/><circle cx="54" cy="72" r="9" fill="url(#@sk)"/><path d="M45,70 Q48,60 58,62 Q64,66 62,72 Q56,66 49,72Z" fill="#3a2418"/>`+
+ `<path d="M60,90 Q84,88 100,86" stroke="url(#@sk)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M98,86 L112,86" stroke="url(#@sk)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M100,86 q4,6 8,5" stroke="url(#@sk)" stroke-width="3" stroke-linecap="round" fill="none"/>`+
+ `<path d="M10,118 Q40,106 70,112 Q90,118 96,130 L96,150 H10Z" fill="url(#@sk)" opacity=".0"/>`+
+ `<path d="M0,110 Q20,100 48,104 Q60,108 62,116 Q50,120 40,128 L0,134Z" fill="url(#@sk)"/><path d="M62,104 Q74,112 82,126" stroke="url(#@sk)" stroke-width="12" stroke-linecap="round" fill="none"/>`+
+ `<path d="M114,86 l-1,-5 M117,85 l2,-5" stroke="#f8e070" stroke-width="1.300"/>`+frame('#a98a4a'));
+
+ov('O Nascimento de Vênus',
+ `<defs>${lg('sea',0,1,[[0,'#bcd8d0'],[.4,'#7fb8a8'],[1,'#3f8a84']])}${lg('sk',1,1,[[0,'#f8e2cc'],[1,'#d8a884']])}${lg('sh',1,1,[[0,'#fbeee2'],[1,'#d8a8a0']])}${lg('ha',0,1,[[0,'#f0b84a'],[1,'#b8721e']])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@sea)"/><rect y="0" width="240" height="44" fill="#d8e8dc"/><path d="M0,46 H240" stroke="#e8f0e4" stroke-width="2"/>`+
+ `<g stroke="#e8f6ee" stroke-width="1.500" fill="none" opacity=".8">${[...Array(7)].map((_,i)=>`<path d="M0,${58+i*13} q8,-5 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0"/>`).join('')}</g>`+
+ `<path d="M196,46 Q204,70 214,100 L240,100 V46Z" fill="#6a9a5a"/><g fill="#2f6a3a"><circle cx="216" cy="62" r="12"/><circle cx="228" cy="76" r="14"/><circle cx="208" cy="82" r="10"/></g><g fill="#f0a030"><circle cx="214" cy="60" r="2"/><circle cx="226" cy="74" r="2"/><circle cx="208" cy="82" r="2"/></g><path d="M170,100 Q210,92 240,100 V150 H170Z" fill="#c8b890" opacity=".0"/>`+
+ `<path d="M176,50 Q196,80 190,126 L206,126 Q214,90 196,52Z" fill="#c4607a" opacity=".85"/><circle cx="190" cy="54" r="7" fill="url(#@sk)"/><path d="M184,52 Q186,44 194,46 Q198,50 196,56 Q190,50 184,52Z" fill="#7a4a28"/><path d="M176,64 Q164,74 148,72" stroke="#c4607a" stroke-width="8" fill="none" stroke-linecap="round"/>`+
+ `<g><circle cx="48" cy="36" r="8" fill="url(#@sk)"/><path d="M40,34 Q44,26 52,30 Q56,36 54,40 Q50,34 42,38Z" fill="#6a4a3a"/><path d="M52,42 Q70,48 78,60 Q68,60 60,56 Q50,52 46,44Z" fill="#8aa0b8"/><path d="M40,48 Q24,50 12,44" stroke="#8aa0b8" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60,44 Q86,40 100,48 Q88,52 68,52Z" fill="#9ab0c8" opacity=".8"/></g>`+
+ `<g><circle cx="86" cy="58" r="7" fill="url(#@sk)"/><path d="M80,56 Q82,48 90,50 Q94,54 92,58 Q88,52 82,58Z" fill="#6a4a3a"/><path d="M80,64 Q70,74 60,80 Q76,82 86,72Z" fill="#a8bad0"/></g>`+
+ `<g fill="#f48ba0">${[[30,82],[58,104],[100,40],[130,34],[70,24],[150,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/><circle cx="${x+1}" cy="${y-1}" r="1.200" fill="#fff" opacity=".6"/>`).join('')}</g>`+
+ `<path d="M82,132 Q122,70 162,132 Q164,146 122,148 Q80,146 82,132Z" fill="url(#@sh)"/><g stroke="#d4a498" stroke-width="1.600">${[...Array(9)].map((_,i)=>`<path d="M122,146 L${86+i*9},${126-Math.abs(i-4)*3}"/>`).join('')}</g><path d="M82,132 Q122,142 162,132" stroke="#c89888" stroke-width="2" fill="none"/>`+
+ `<path d="M108,126 Q104,100 110,84 Q104,74 112,62 Q122,56 132,62 Q140,76 134,84 Q138,102 132,126Z" fill="url(#@sk)"/><path d="M112,72 Q118,92 114,110" stroke="#d4a080" stroke-width="2" fill="none" opacity=".6"/><circle cx="120" cy="50" r="9" fill="url(#@sk)"/><path d="M118,60 q2,6 5,0" fill="#e0b090"/>`+
+ `<path d="M110,44 Q106,52 108,66 Q98,86 104,110 Q94,124 106,138 Q104,110 112,84 Q108,66 114,52Z" fill="url(#@ha)"/><path d="M130,44 Q136,56 134,70 Q146,92 140,112 Q150,126 138,140 Q142,112 130,88 Q134,70 128,54Z" fill="url(#@ha)"/><path d="M110,44 Q120,36 130,44 Q124,42 120,42 Q114,42 110,44Z" fill="#c8842a"/>`+
+ `<path d="M118,50 q1,0 2,0 M123,50 q1,0 2,0" stroke="#3a2418" stroke-width="1"/>`+frame('#c9a24a'));
+
+ov('A Última Ceia',
+ `<defs>${lg('wall',0,1,[[0,'#7a6040'],[1,'#a88a62']])}${lg('cl',0,1,[[0,'#fbf8f0'],[1,'#d6cebc']])}${rg('lt',.5,.5,.6,[[0,'#fff6c0',.9],[1,'#fff6c0',0]])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@wall)"/>`+
+ `<polygon points="0,0 240,0 184,30 56,30" fill="#4a3624"/><g stroke="#2a1c10" stroke-width="1.200" fill="none"><line x1="56" y1="30" x2="184" y2="30"/><line x1="0" y1="0" x2="56" y2="30"/><line x1="240" y1="0" x2="184" y2="30"/><line x1="40" y1="0" x2="82" y2="30"/><line x1="86" y1="0" x2="106" y2="30"/><line x1="132" y1="0" x2="134" y2="30"/><line x1="180" y1="0" x2="162" y2="30"/><line x1="214" y1="0" x2="188" y2="30"/></g>`+
+ `<polygon points="0,0 56,30 56,96 0,128" fill="#5a4630"/><polygon points="240,0 184,30 184,96 240,128" fill="#5a4630"/><g fill="#8a6a4a" opacity=".7"><polygon points="8,14 40,32 40,84 8,102"/><polygon points="232,14 200,32 200,84 232,102"/></g>`+
+ `<rect x="56" y="30" width="128" height="66" fill="#9a7e5a"/><g><rect x="74" y="36" width="26" height="40" fill="#9ac4e0"/><rect x="107" y="32" width="26" height="44" fill="#bfe0ee"/><rect x="140" y="36" width="26" height="40" fill="#9ac4e0"/><g fill="#6a9a58"><path d="M74,70 L100,60 V76 H74Z"/><path d="M107,66 L133,56 V76 H107Z"/><path d="M140,70 L166,60 V76 H140Z"/></g></g><ellipse cx="120" cy="60" rx="46" ry="40" fill="url(#@lt)"/>`+
+ `<rect x="0" y="94" width="240" height="56" fill="#6a4e32"/><rect x="10" y="96" width="220" height="22" fill="url(#@cl)"/><rect x="10" y="116" width="220" height="30" fill="#e6dfce"/><path d="M10,116 H230" stroke="#c8bfa8" stroke-width="2"/>`+
+ (()=>{const col=['#a8442a','#2f5a8a','#6a8a3a','#c8963a','#7a3a6a','#3a7a7a','#8a4a2a','#4a6aa0','#a07a2a','#6a3a3a','#4a7a4a','#9a5a8a'];let o='';const xs=[22,40,58,76,94,146,164,182,200,218,134,106];const grp=[0,1,2,3,4,5,6,7,8,9];
+  for(let i=0;i<12;i++){if(i>=10)continue;const x=i<5?24+i*17:146+(i-5)*17,y=82+((i*7)%3)*3,c=col[i];
+   o+=`<path d="M${x-9},100 Q${x-8},${y-8} ${x},${y-10} Q${x+8},${y-8} ${x+9},100Z" fill="${c}"/><path d="M${x-9},100 Q${x-8},${y-8} ${x-2},${y-10} Q${x-5},${y+8} ${x-5},100Z" fill="#000" opacity=".18"/>`+
+   `<circle cx="${x}" cy="${y-17}" r="6.500" fill="#e2b48a"/><circle cx="${x+2}" cy="${y-16}" r="5" fill="#f0c8a2" opacity=".6"/><path d="M${x-7},${y-19} Q${x},${y-30} ${x+7},${y-19} Q${x},${y-24} ${x-7},${y-19}Z" fill="${['#3a2a1a','#6a4a2a','#9a9a9a','#2a1a10'][i%4]}"/>`+
+   (i%3===0?`<path d="M${x-8},${y-4} L${x-16},${y-18}" stroke="#e2b48a" stroke-width="3" stroke-linecap="round"/>`:'')+
+   `<ellipse cx="${x+(i%2?5:-5)}" cy="109" rx="5" ry="2.500" fill="#e2b48a"/>`}
+  return o})()+
+ `<path d="M98,100 Q98,70 106,62 Q120,56 134,62 Q142,70 142,100Z" fill="#b83a2a"/><path d="M106,64 Q120,58 134,64 L138,86 Q120,96 102,86Z" fill="#2c4ea0"/><path d="M104,66 L88,98 M136,66 L152,98" stroke="#e2b48a" stroke-width="5" stroke-linecap="round"/><ellipse cx="88" cy="104" rx="5" ry="2.500" fill="#e2b48a"/><ellipse cx="152" cy="104" rx="5" ry="2.500" fill="#e2b48a"/>`+
+ `<ellipse cx="120" cy="52" rx="7.500" ry="9" fill="#e8bc92"/><path d="M112,50 Q112,38 120,38 Q128,38 128,50 Q126,46 120,46 Q114,46 112,50 L111,62 Q112,66 114,68 L126,68 Q128,66 129,62 L128,50Z" fill="#4a2a18"/><ellipse cx="120" cy="54" rx="5.500" ry="7" fill="#e8bc92"/><circle cx="120" cy="52" r="15" fill="#fff6c0" opacity=".28"/>`+
+ `<g fill="#f0e6d0"><ellipse cx="46" cy="118" rx="8" ry="2.500"/><ellipse cx="190" cy="120" rx="8" ry="2.500"/><ellipse cx="120" cy="124" rx="9" ry="2.800"/></g><g fill="#d8a85a"><ellipse cx="74" cy="124" rx="6" ry="2.200"/><ellipse cx="164" cy="126" rx="6" ry="2.200"/></g><g fill="#a8302a"><circle cx="100" cy="122" r="3"/><circle cx="142" cy="122" r="3"/></g>`+frame('#8a6a3a'));
+
+ov('A Noite Estrelada',
+ `<defs>${lg('sk',0,1,[[0,'#10265e'],[.5,'#1e4a9a'],[1,'#3a6ab8']])}${rg('mo',.5,.5,.5,[[0,'#fff3a0'],[1,'#f6c830']])}</defs><rect width="240" height="150" fill="url(#@sk)"/>`+
+ [[14,40,'#5b8ee0'],[22,52,'#7aa8ec'],[10,66,'#3f78d0'],[30,30,'#8fb8f0']].map(([x,y,c],i)=>`<path d="M${x},${y} Q${x+40},${y-24} ${x+84},${y-4} T${x+170},${y-6}" fill="none" stroke="${c}" stroke-width="${5+i%2*2}" stroke-linecap="round"/>`).join('')+
+ `<path d="M0,84 Q60,66 120,80 T240,72" fill="none" stroke="#6a9ae8" stroke-width="6" stroke-linecap="round"/><path d="M0,94 Q60,78 120,90 T240,82" fill="none" stroke="#2f5cb8" stroke-width="5" stroke-linecap="round"/>`+
+ spi(112,46,26,2.4,'#7ab0f0',4)+spi(112,46,18,2.4,'#f3dc6a',2.5)+spi(112,46,9,2,'#fff3a0',2)+spi(150,30,12,2,'#8fc0f8',2.500)+
+ `<g><circle cx="204" cy="28" r="13" fill="url(#@mo)"/><circle cx="210" cy="24" r="12" fill="#1e4a9a"/></g><circle cx="204" cy="28" r="20" fill="#f8e27a" opacity=".18"/>`+
+ [[30,22],[60,14],[176,16],[186,56],[24,62],[84,24],[222,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#f8e27a" opacity=".22"/><circle cx="${x}" cy="${y}" r="5" fill="#f8e27a" opacity=".45"/><circle cx="${x}" cy="${y}" r="3" fill="#fffbd0"/>`).join('')+
+ `<path d="M0,112 L30,98 L66,108 L110,96 L160,106 L200,96 L240,104 V150 H0Z" fill="#2a4a6a"/><path d="M0,124 Q60,110 120,122 T240,116 V150 H0Z" fill="#26404a"/>`+
+ `<g fill="#6a5a3a">${[[108,122,14,14],[126,126,12,12],[146,120,16,16],[170,126,12,10],[192,124,14,12]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g><g fill="#f8d84a">${[[111,126],[129,130],[150,124],[154,130],[174,129],[196,128]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="4"/>`).join('')}</g><polygon points="140,122 148,88 156,122" fill="#7a6a4a"/><polygon points="148,80 152,90 144,90" fill="#7a6a4a"/><g fill="#3a3220">${[[112,126],[130,130]].map(([x,y])=>`<polygon points="${x-2},${y} ${x+7},${y-6} ${x+16},${y}"/>`).join('')}</g>`+
+ `<path d="M44,150 Q20,112 32,76 Q36,56 30,40 Q50,62 48,90 Q60,120 58,150Z" fill="#14281c"/><path d="M40,150 Q30,104 36,60 M48,150 Q50,106 44,66 M52,140 Q58,110 48,80" stroke="#2f5c3e" stroke-width="3" fill="none"/><path d="M34,100 Q24,96 22,84 M50,110 Q60,104 62,92" stroke="#1f4a2e" stroke-width="3" fill="none"/>`+frame('#d8c070'));
+
+ov('Os Girassóis',
+ `<defs>${lg('bg',0,1,[[0,'#e8c64a'],[1,'#caa032']])}${lg('va',1,0,[[0,'#8a5a14'],[.4,'#e0a838'],[1,'#a8721e']])}${rg('ce',.4,.4,.7,[[0,'#8a5a22'],[1,'#3a1e08']])}</defs><rect width="240" height="150" fill="url(#@bg)"/><rect y="112" width="240" height="38" fill="#b88a28"/><path d="M0,112 H240" stroke="#8a6418" stroke-width="2"/>`+
+ `<g stroke="#4a7a2a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M98,64 Q104,90 112,114"/><path d="M122,48 Q122,84 121,114"/><path d="M144,66 Q138,92 130,114"/><path d="M80,92 Q96,106 110,116"/><path d="M160,90 Q144,106 132,116"/><path d="M64,60 Q84,90 108,116"/></g>`+
+ `<g fill="#5a9a34"><path d="M96,96 q-24,-6 -30,14 q22,4 30,-14Z"/><path d="M146,98 q24,-8 32,12 q-24,6 -32,-12Z"/><path d="M118,100 q-8,-16 -22,-14 q4,16 22,14Z"/></g>`+
+ [[98,56,14,0],[122,40,16,1],[146,58,14,0],[80,86,13,1],[162,84,13,0],[64,58,11,1]].map(([x,y,r,w])=>{let p='';for(let k=0;k<2;k++)for(let i=0;i<14;i++){const a=i*Math.PI/7+k*.22,rr=r*(k?.82:1.05);p+=`<ellipse cx="${(x+Math.cos(a)*rr).toFixed(1)}" cy="${(y+Math.sin(a)*rr).toFixed(1)}" rx="${r*.4}" ry="${r*.2}" fill="${k?'#f6b81c':'#e89a10'}" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${(x+Math.cos(a)*rr).toFixed(1)} ${(y+Math.sin(a)*rr).toFixed(1)})"/>`}return`<g>${p}<circle cx="${x}" cy="${y}" r="${r*.52}" fill="url(#@ce)"/>${[...Array(10)].map((_,i)=>`<circle cx="${(x+Math.cos(i*2.4)*r*.3).toFixed(1)}" cy="${(y+Math.sin(i*2.4)*r*.3).toFixed(1)}" r="1" fill="#c88a3a" opacity=".7"/>`).join('')}</g>`}).join('')+
+ `<path d="M88,112 H152 Q158,150 120,150 Q82,150 88,112Z" fill="url(#@va)"/><rect x="86" y="108" width="68" height="7" rx="3" fill="#b8801e"/><path d="M96,120 Q100,138 108,146" stroke="#f0c868" stroke-width="2" fill="none" opacity=".6"/>`+frame('#8a5a1a'));
+
+ov('O Grito',
+ `<defs>${lg('s1',1,0,[[0,'#e84a1c'],[1,'#f6b04a']])}</defs><rect width="240" height="150" fill="url(#@s1)"/>`+
+ `<g fill="none" stroke-linecap="round" stroke-width="10">${[[16,'#f6b84a'],[34,'#d8421e'],[52,'#f08a2c'],[70,'#c8321a']].map(([y,c],i)=>`<path d="M-4,${y} Q40,${y-16} 80,${y+4} T${160},${y-2} T244,${y+4}" stroke="${c}"/>`).join('')}</g>`+
+ `<path d="M0,88 Q50,80 100,92 T240,86 V150 H0Z" fill="#274c78"/><path d="M0,100 Q60,92 120,104 T240,98" stroke="#5a8ac0" stroke-width="5" fill="none"/><path d="M0,112 Q60,104 120,116 T240,110" stroke="#1a3050" stroke-width="5" fill="none"/>`+
+ `<polygon points="0,150 0,114 240,76 240,150" fill="#8a4426"/><polygon points="0,150 0,126 240,92 240,150" fill="#6a3018"/><path d="M0,114 L240,76" stroke="#3a1a0c" stroke-width="3"/>`+
+ `<g stroke="#3a1a0c" stroke-width="3">${[30,70,110,150,190,230].map((x,i)=>`<line x1="${x}" y1="${112-i*6.3}" x2="${x}" y2="${140-i*6.3}"/>`).join('')}</g>`+
+ `<g fill="#1a1a2a"><path d="M30,96 q3,-14 7,0 v16 h-7z"/><circle cx="33.500" cy="82" r="3"/><path d="M52,92 q3,-14 7,0 v14 h-7z"/><circle cx="55.500" cy="78" r="3"/></g>`+
+ `<path d="M116,150 Q100,124 108,100 L142,100 Q150,124 136,150Z" fill="#1c2a44"/><path d="M122,150 Q116,124 120,102" stroke="#3a4a6a" stroke-width="2" fill="none"/>`+
+ `<ellipse cx="125" cy="72" rx="15" ry="24" fill="#e0c07a"/><ellipse cx="119" cy="66" rx="4.500" ry="5" fill="#1a0a06"/><ellipse cx="131" cy="66" rx="4.500" ry="5" fill="#1a0a06"/><circle cx="119" cy="66" r="2.200" fill="#fff"/><circle cx="131" cy="66" r="2.200" fill="#fff"/><path d="M125,70 L123,78 L127,78" stroke="#8a6a3a" stroke-width="1.500" fill="none"/><ellipse cx="125" cy="86" rx="4.500" ry="8" fill="#2a0a06"/><path d="M110,56 Q112,46 120,44 M140,56 Q138,46 130,44" stroke="#8a6a3a" stroke-width="2" fill="none"/>`+
+ `<path d="M108,76 Q100,70 110,60 L112,64 Q106,70 112,78Z" fill="#e0c07a"/><path d="M142,76 Q150,70 140,60 L138,64 Q144,70 138,78Z" fill="#e0c07a"/><ellipse cx="111" cy="66" rx="5" ry="8" fill="#d8b46a"/><ellipse cx="139" cy="66" rx="5" ry="8" fill="#d8b46a"/>`);
+
+ov('Vênus de Milo',
+ `<defs>${lg('mb',1,0,[[0,'#fbf7ee'],[.5,'#e0d8c6'],[1,'#8e8472']])}${rg('bg',.5,.4,.8,[[0,'#8a3a46'],[1,'#3e131c']])}</defs>`+
+ `<rect width="240" height="150" fill="url(#@bg)"/><path d="M62,150 V44 Q120,-10 178,44 V150Z" fill="#2a0c12" opacity=".55"/><rect x="50" y="138" width="140" height="12" fill="#cfc8b8"/><rect x="50" y="138" width="140" height="3" fill="#f4eee0"/>`+
+ `<path d="M120,14 Q106,14 107,32 Q108,44 114,48 L114,56 Q96,60 94,70 Q92,86 98,96 Q104,106 106,112 L92,136 L158,136 L142,112 Q146,100 148,90 Q152,72 146,64 Q144,58 128,56 L128,48 Q134,44 134,32 Q134,14 120,14Z" fill="url(#@mb)"/>`+
+ `<path d="M98,62 Q88,70 90,86 L98,92 Q96,80 102,68Z" fill="#cfc6b2"/><path d="M146,62 Q156,70 154,84 L146,90 Q148,78 144,68Z" fill="#cfc6b2"/>`+
+ `<path d="M100,108 Q122,98 148,110 L158,138 L90,138Z" fill="url(#@mb)"/><path d="M100,108 Q122,98 148,110" stroke="#b8ae9a" stroke-width="2" fill="none"/><g stroke="#b8ae9a" stroke-width="2" fill="none"><path d="M104,112 Q110,126 100,138"/><path d="M114,108 Q120,126 114,138"/><path d="M126,108 Q134,124 130,138"/><path d="M138,110 Q146,124 144,138"/></g>`+
+ `<ellipse cx="116" cy="74" rx="6" ry="7" fill="#d8cfbc" opacity=".6"/><ellipse cx="132" cy="74" rx="6" ry="7" fill="#d8cfbc" opacity=".6"/><path d="M120,84 Q122,96 120,104" stroke="#d0c6b0" stroke-width="2" fill="none"/>`+
+ `<path d="M110,26 Q112,12 122,14 Q132,14 134,26 Q128,18 120,18 Q114,18 110,26Z" fill="#cfc6b2"/><circle cx="120" cy="14" r="4" fill="#d8cfbc"/>`+frame('#7a4a2a'));
+
+ov('Davi',
+ `<defs>${lg('mb',1,0,[[0,'#fbf7ee'],[.55,'#e2dac8'],[1,'#968c78']])}${lg('bg',0,1,[[0,'#cfc2a8'],[1,'#e2d6bc']])}</defs><rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M10,150 V40 Q50,-14 90,40 V150Z" fill="#bcb096"/><path d="M150,150 V40 Q190,-14 230,40 V150Z" fill="#bcb096"/><rect y="136" width="240" height="14" fill="#a89c82"/><rect x="82" y="128" width="76" height="12" fill="#c8bca0"/>`+
+ `<g fill="url(#@mb)"><ellipse cx="120" cy="18" rx="10" ry="12"/><path d="M110,12 Q104,6 112,4 Q120,0 128,4 Q136,6 130,12Z"/><circle cx="108" cy="14" r="4"/><circle cx="132" cy="14" r="4"/><rect x="114" y="28" width="12" height="12"/>`+
+ `<path d="M102,38 Q120,32 140,38 L144,62 Q142,76 138,90 L102,90 Q98,76 98,62Z"/><path d="M104,40 Q90,56 92,82 Q92,94 96,102 L104,100 Q100,88 102,72 Q104,58 110,46Z"/><ellipse cx="98" cy="104" rx="6" ry="7"/>`+
+ `<path d="M138,40 Q152,46 150,64 Q148,52 138,48Z"/><path d="M148,60 Q152,48 146,40" stroke="#d8cfba" stroke-width="3" fill="none"/>`+
+ `<path d="M104,88 L100,130 L114,130 L120,92Z"/><path d="M126,92 Q142,112 136,130 L124,130 Q128,110 118,94Z"/><rect x="134" y="106" width="16" height="26" rx="4" fill="#cfc6b2"/></g>`+
+ `<g stroke="#c4baa4" stroke-width="2" fill="none"><path d="M120,42 V82"/><path d="M106,52 Q120,58 134,52"/><path d="M108,64 Q120,70 132,64"/><path d="M108,76 Q120,82 132,76"/></g><path d="M100,42 Q96,60 98,80" stroke="#aaa088" stroke-width="3" fill="none" opacity=".5"/><path d="M146,42 Q140,40 128,30" stroke="#8a7a5a" stroke-width="2" fill="none"/>`+
+ `<circle cx="116" cy="17" r="1.200" fill="#8a7e68"/><circle cx="124" cy="17" r="1.200" fill="#8a7e68"/>`+frame('#8a7a5a'));
+
+ov('O Pensador',
+ `<defs>${lg('br',1,0,[[0,'#d9a468'],[.5,'#946036'],[1,'#3e2512']])}${lg('bg',0,1,[[0,'#cbc3b0'],[1,'#a8a090']])}${lg('st',0,1,[[0,'#a89f8c'],[1,'#7a7262']])}</defs><rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M0,0 V84 Q22,40 44,84 V0Z" fill="#b8b09c"/><path d="M196,0 V84 Q218,40 240,84 V0Z" fill="#b8b09c"/><rect y="132" width="240" height="18" fill="#948c7a"/>`+
+ `<path d="M66,138 L178,138 L170,114 L74,114Z" fill="url(#@st)"/><rect x="62" y="134" width="120" height="8" fill="#867e6c"/>`+
+ `<g stroke="url(#@br)" stroke-linecap="round" stroke-linejoin="round" fill="none">`+
+ `<path d="M118,62 Q146,66 156,96" stroke-width="30"/><path d="M152,104 L104,110" stroke-width="22"/><path d="M104,110 L108,134" stroke-width="15"/>`+
+ `<path d="M156,100 L132,112" stroke-width="18"/><path d="M130,112 L134,134" stroke-width="13"/>`+
+ `<path d="M126,70 Q150,84 140,106" stroke-width="10"/>`+
+ `<path d="M116,70 L106,100" stroke-width="10"/><path d="M106,100 L96,66" stroke-width="9"/></g>`+
+ `<circle cx="100" cy="52" r="11" fill="url(#@br)"/><path d="M90,50 Q92,40 102,40 Q112,42 110,52 Q104,46 96,50Z" fill="#3e2512"/><ellipse cx="97" cy="64" rx="6" ry="5" fill="#946036"/>`+
+ `<g stroke="#f0c888" stroke-width="2" fill="none" opacity=".55"><path d="M122,56 Q146,60 156,84"/><path d="M100,44 Q108,44 110,50"/></g><g stroke="#2a1608" stroke-width="2" fill="none" opacity=".6"><path d="M124,76 Q140,90 150,98"/><path d="M110,108 L146,104"/></g>`+frame('#6a5a3a'));
+
+// ===== MAIS 10 LUGARES =====
+add(L,'Arco do Triunfo','','Monumento de Paris, na França, mandado construir por Napoleão. Fica no meio de uma grande rotatória.',
+ bg('#a9d2ee','#f3e8dc')+cloud(48,28)+cloud(196,40,.8)+gr('#b4aea2',128)+
+ `<rect x="62" y="30" width="116" height="100" fill="#d6c7a6"/><rect x="62" y="30" width="116" height="10" fill="#c4b48f"/><rect x="62" y="44" width="116" height="14" fill="#c9b994"/><g fill="#b3a27e">${[...Array(12)].map((_,i)=>`<rect x="${68+i*9.200}" y="46" width="4" height="10"/>`).join('')}</g>`+
+ `<path d="M96,130 V86 Q120,60 144,86 V130Z" fill="#8a7a5e"/><path d="M100,130 V90 Q120,68 140,90 V130Z" fill="#cfe3f0"/><path d="M78,130 V104 Q82,98 86,104 V130Z" fill="#b3a27e"/><path d="M154,130 V104 Q158,98 162,104 V130Z" fill="#b3a27e"/><rect x="62" y="30" width="116" height="100" fill="#000" opacity=".06"/>`+
+ `<g fill="#6a8a58"><circle cx="40" cy="120" r="12"/><circle cx="206" cy="118" r="14"/></g><rect x="30" y="126" width="180" height="4" fill="#9a9488"/>`);
+add(L,'Portão de Brandemburgo','','Portão famoso de Berlim, na Alemanha. Em cima dele há uma carruagem puxada por quatro cavalos.',
+ bg('#b8d4ea','#efe6da')+cloud(40,30)+gr('#9fa896',126)+
+ `<rect x="40" y="48" width="160" height="12" fill="#d8ccb0"/><rect x="40" y="38" width="160" height="10" fill="#e4d9bf"/><rect x="36" y="124" width="168" height="6" fill="#c9bd9f"/>`+
+ [...Array(6)].map((_,i)=>`<rect x="${46+i*28}" y="60" width="12" height="64" fill="#ddd2b6"/><rect x="${44+i*28}" y="58" width="16" height="4" fill="#cfc3a6"/><rect x="${44+i*28}" y="122" width="16" height="4" fill="#cfc3a6"/>`).join('')+
+ `<g fill="#6a8a62"><rect x="100" y="14" width="40" height="24" rx="3"/></g><g fill="#5f7d58"><circle cx="106" cy="18" r="6"/><circle cx="118" cy="14" r="6"/><circle cx="130" cy="14" r="6"/><circle cx="140" cy="18" r="6"/></g><rect x="114" y="6" width="3" height="10" fill="#6a8a62"/><path d="M110,6 L128,2 L126,12Z" fill="#6a8a62"/>`+
+ `<g fill="#7a9a72"><path d="M104,38 L136,38 L132,24 L108,24Z"/></g>`);
+add(L,'Pavilhão Dourado','','Templo coberto de folhas de ouro, em Quioto, no Japão, refletido num lago. Chama-se Kinkaku-ji.',
+ bg('#a8d4ee','#e6f4f0')+cloud(190,24)+
+ `<path d="M0,70 Q40,40 80,66 Q110,30 150,60 Q190,36 240,68 V110 H0Z" fill="#3f7a4a"/><g fill="#2f5f3a"><circle cx="20" cy="70" r="16"/><circle cx="210" cy="64" r="18"/></g>`+
+ `<rect y="106" width="240" height="44" fill="#3f86a8"/>`+
+ `<g><rect x="70" y="84" width="100" height="22" fill="#f2d070"/><rect x="82" y="62" width="76" height="22" fill="#f6dc86"/><rect x="94" y="42" width="52" height="20" fill="#f2d070"/>`+
+ `<path d="M62,84 L120,76 L178,84 L170,88 H70Z" fill="#3a2a22"/><path d="M76,62 L120,54 L164,62 L158,66 H82Z" fill="#3a2a22"/><path d="M88,42 L120,26 L152,42 L146,46 H94Z" fill="#3a2a22"/><rect x="118" y="14" width="4" height="14" fill="#d8a82a"/><circle cx="120" cy="12" r="4" fill="#e8c040"/>`+
+ `<g fill="#6a4a22"><rect x="82" y="90" width="12" height="14"/><rect x="104" y="90" width="12" height="14"/><rect x="126" y="90" width="12" height="14"/><rect x="148" y="90" width="12" height="14"/><rect x="94" y="68" width="10" height="12"/><rect x="130" y="68" width="10" height="12"/></g></g>`+
+ `<g opacity=".5" transform="translate(0 212) scale(1 -1)"><rect x="70" y="84" width="100" height="22" fill="#f2d070"/><rect x="82" y="62" width="76" height="22" fill="#f6dc86"/></g><g stroke="#8ac0d8" stroke-width="2" opacity=".8"><line x1="20" y1="120" x2="70" y2="120"/><line x1="160" y1="128" x2="220" y2="128"/><line x1="90" y1="136" x2="140" y2="136"/></g>`);
+add(L,'Tower Bridge','','Ponte de Londres, na Inglaterra, que abre no meio para os barcos passarem.',
+ bg('#b6c6d8','#e8e4e0')+cloud(40,28)+cloud(190,40,.9)+`<rect y="108" width="240" height="42" fill="#4f7a9a"/>`+
+ `<g fill="#a8a9b4"><rect x="56" y="38" width="36" height="76"/><rect x="148" y="38" width="36" height="76"/></g><g fill="#7a7a8a"><polygon points="52,38 74,14 96,38"/><polygon points="144,38 166,14 188,38"/><polygon points="60,38 66,22 72,38"/><polygon points="76,38 82,22 88,38"/><polygon points="152,38 158,22 164,38"/><polygon points="168,38 174,22 180,38"/></g><g fill="#5a5a6a"><rect x="66" y="52" width="6" height="14"/><rect x="76" y="52" width="6" height="14"/><rect x="158" y="52" width="6" height="14"/><rect x="168" y="52" width="6" height="14"/></g>`+
+ `<rect x="92" y="54" width="56" height="6" fill="#2f6ab0"/><rect x="92" y="98" width="56" height="8" fill="#2f6ab0"/><g stroke="#2f6ab0" stroke-width="1.500">${[...Array(10)].map((_,i)=>`<line x1="${96+i*5.500}" y1="60" x2="${96+i*5.500}" y2="98"/>`).join('')}</g><path d="M0,98 H56 M184,98 H240" stroke="#2f6ab0" stroke-width="7"/><path d="M0,98 Q28,70 56,56 M240,98 Q212,70 184,56" stroke="#2f6ab0" stroke-width="3" fill="none"/>`+
+ `<g stroke="#fff" stroke-width="2" opacity=".5"><line x1="20" y1="124" x2="80" y2="124"/><line x1="150" y1="132" x2="220" y2="132"/></g>`);
+add(L,'Mont-Saint-Michel','','Abadia sobre uma ilha rochosa, na França. Quando a maré sobe, a água cerca a ilha toda!',
+ bg('#c4a8c8','#fbdcc4')+`<circle cx="190" cy="40" r="14" fill="#ffe0a0"/>`+`<rect y="112" width="240" height="38" fill="#9ab8c4"/><rect y="112" width="240" height="4" fill="#f0d8c0" opacity=".6"/>`+
+ `<path d="M50,118 Q60,70 120,56 Q180,70 190,118Z" fill="#8a7a6a"/><path d="M70,118 Q80,84 120,74 Q160,84 170,118Z" fill="#a89a88"/>`+
+ `<g fill="#b8a898"><rect x="84" y="86" width="72" height="22"/><rect x="96" y="70" width="48" height="18"/></g><g fill="#6a5a50">${[...Array(8)].map((_,i)=>`<rect x="${88+i*9}" y="94" width="4" height="9"/>`).join('')}<polygon points="92,70 120,52 148,70"/><rect x="114" y="22" width="12" height="36"/><polygon points="112,24 120,2 128,24"/></g><g fill="#d8c8b4"><polygon points="94,86 104,74 114,86"/><polygon points="126,86 136,74 146,86"/></g><rect x="119" y="0" width="2" height="8" fill="#d8b040"/>`+
+ `<g fill="#6a5a50" opacity=".4" transform="translate(0 236) scale(1 -1)"><path d="M50,118 Q60,70 120,56 Q180,70 190,118Z"/></g><g stroke="#fff" stroke-width="2" opacity=".5"><line x1="20" y1="126" x2="90" y2="126"/><line x1="150" y1="134" x2="220" y2="134"/></g>`);
+add(L,'Monte Everest','','A montanha mais alta do mundo, no Himalaia, com cerca de 8.849 metros de altura.',
+ bg('#6aa4dc','#d8ecfa')+
+ `<polygon points="0,150 0,86 40,60 80,84 110,40 140,76 176,34 214,74 240,60 240,150" fill="#7a8aa8"/><polygon points="110,40 140,76 124,84 108,70 96,86 80,84" fill="#e8f0fa"/><polygon points="176,34 214,74 196,82 180,64 164,84 140,76" fill="#f4f8fc"/><polygon points="176,34 214,74 196,82 190,60" fill="#c8d4e4"/>`+
+ `<polygon points="0,150 40,100 90,124 130,98 180,120 240,96 240,150" fill="#5a6a86"/><polygon points="0,150 60,126 120,140 180,128 240,142 240,150" fill="#e8eff8"/>`+
+ `<g stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"><path d="M176,34 q14,-6 30,-2"/><path d="M180,40 q18,-4 40,2"/></g>`+
+ `<g fill="#d8402a"><polygon points="40,138 46,126 52,138"/><polygon points="52,140 57,130 62,140" fill="#f0a020"/></g>`);
+add(L,'Pelourinho','','Centro histórico de Salvador, na Bahia, com casas coloridas de mais de 300 anos e ladeiras de pedra.',
+ bg('#9ad2f0','#e8f4f8')+cloud(180,22)+
+ `<polygon points="0,150 0,120 240,100 240,150" fill="#b8a48a"/>`+
+ [[8,'#e84a3a'],[56,'#f0b020'],[104,'#3a9ad8'],[152,'#58b858'],[200,'#e86aa0']].map(([x,c],i)=>`<rect x="${x}" y="${46+i%2*10}" width="44" height="${74-i%2*10-i*4}" fill="${c}"/><rect x="${x}" y="${46+i%2*10}" width="44" height="6" fill="#fff" opacity=".4"/><path d="M${x-3},${46+i%2*10} L${x+22},${34+i%2*10} L${x+47},${46+i%2*10}Z" fill="#a8502a"/><rect x="${x+6}" y="${64+i%2*10}" width="9" height="14" fill="#fff"/><rect x="${x+28}" y="${64+i%2*10}" width="9" height="14" fill="#fff"/><rect x="${x+18}" y="${96-i*4}" width="10" height="${24+i*4}" fill="#5a3a22"/>`).join('')+
+ `<g fill="#8a7a62" opacity=".5">${[...Array(8)].map((_,i)=>`<rect x="${10+i*30}" y="${126-i*2.500}" width="20" height="3"/>`).join('')}</g>`+
+ `<path d="M104,34 L120,18 L136,34 V46 H104Z" fill="#f4f0e0" stroke="#d8d0b8"/><rect x="116" y="26" width="8" height="10" fill="#3a9ad8"/>`);
+add(L,'Pantanal','','Maior planície alagável do mundo, no Brasil. Lá vivem jacarés, onças e o tuiuiú, ave símbolo da região.',
+ bg('#ffcf8c','#fff0d0')+`<circle cx="60" cy="52" r="18" fill="#ff9a3c"/>`+
+ `<rect y="96" width="240" height="54" fill="#5a9ab0"/><path d="M0,96 H240" stroke="#e8c88a" stroke-width="3"/><g fill="#6aa8bc"><path d="M0,112 Q60,106 120,114 T240,110 V122 H0Z"/></g><g fill="#3f7a4a"><path d="M0,96 L6,76 L12,96Z"/><path d="M200,96 L208,70 L216,96Z"/><path d="M216,96 L222,78 L230,96Z"/></g>`+
+ `<g stroke="#4a7a3a" stroke-width="2" fill="none">${[...Array(10)].map((_,i)=>`<path d="M${14+i*24},118 q2,-14 6,-18 M${18+i*24},118 q4,-10 8,-12"/>`).join('')}</g>`+
+ `<g><path d="M168,64 Q176,40 186,36 Q196,34 198,40 L214,44 L198,46 Q196,52 190,60 Q196,84 180,94 L174,96 L172,90 Q166,84 168,64Z" fill="#fff"/><path d="M186,36 Q194,32 198,40 L214,44 L198,46Z" fill="#2a2a2a"/><path d="M188,46 Q194,44 197,48 Q195,56 190,58Z" fill="#d8302a"/><circle cx="192" cy="38" r="1.300" fill="#111"/><path d="M172,92 L170,118 M178,94 L178,118" stroke="#2a2a2a" stroke-width="3"/><path d="M168,66 Q176,80 172,90 Q178,84 176,66Z" fill="#2a2a2a" opacity=".5"/></g>`+
+ `<g opacity=".6" transform="translate(0 214) scale(1 -1)"><path d="M168,64 Q176,40 186,36 L198,46 Q196,84 180,94Z" fill="#fff"/></g>`+
+ `<g><path d="M30,126 Q44,120 66,124 L84,122 L80,128 L66,129 Q44,134 30,130Z" fill="#4a6a3a"/><circle cx="82" cy="124" r="1.500" fill="#222"/></g>`);
+add(L,'Fernando de Noronha','','Arquipélago de Pernambuco, no Brasil, com praias de água cristalina e o Morro Dois Irmãos.',
+ bg('#7ec8f2','#e6f6fa')+cloud(40,28)+cloud(190,36,.9)+
+ `<rect y="86" width="240" height="64" fill="#2ab4d0"/><path d="M0,100 Q60,92 120,102 T240,98 V150 H0Z" fill="#40c8d8"/><path d="M0,124 Q60,116 120,126 T240,122 V150 H0Z" fill="#8ae0e8"/>`+
+ `<path d="M70,98 Q76,40 96,46 Q106,56 108,98Z" fill="#5a7a52"/><path d="M96,98 Q104,56 124,50 Q144,56 150,98Z" fill="#6a8a5a"/><path d="M82,98 Q90,60 98,52 Q96,70 96,98Z" fill="#3a5a3a" opacity=".5"/><g fill="#f4ecd0"><path d="M0,138 Q50,128 100,140 L100,150 H0Z"/><path d="M160,142 Q200,132 240,138 V150 H160Z"/></g>`+
+ `<g stroke="#fff" stroke-width="2" opacity=".7"><path d="M50,112 q10,-4 20,0 t20,0"/><path d="M150,118 q10,-4 20,0 t20,0"/></g><g fill="#3a6a3a"><rect x="14" y="116" width="3" height="22"/><path d="M15,114 q-14,-2 -18,8 M15,114 q14,-2 18,8 M15,114 q-4,-10 -14,-8 M15,114 q4,-10 14,-8" stroke="#3a6a3a" stroke-width="3" fill="none"/></g>`);
+
+// ===== MAIS 10 OBRAS =====
+add(A,'Café, Terraço à Noite','Vincent van Gogh','Van Gogh pintou esse café de Arles, na França, em 1888, usando amarelo forte contra o céu azul da noite.',
+ `<defs>${lg('sk',0,1,[[0,'#10265e'],[1,'#2a52a0']])}${rg('lt',.5,.5,.6,[[0,'#ffe27a',.7],[1,'#ffe27a',0]])}</defs><rect width="240" height="150" fill="url(#@sk)"/>`+
+ [[30,16],[70,10],[120,18],[166,10],[206,22],[96,36],[186,40],[48,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#f8e27a" opacity=".25"/><circle cx="${x}" cy="${y}" r="3.200" fill="#fff6b0"/>`).join('')+
+ `<path d="M0,86 L110,70 L110,110 L0,120Z" fill="#e8b030"/><path d="M0,86 L110,70 L110,76 L0,92Z" fill="#c8402a"/><path d="M0,92 L110,76 L110,84 L0,100Z" fill="#f4d870"/><ellipse cx="60" cy="90" rx="80" ry="40" fill="url(#@lt)"/>`+
+ `<g fill="#8a5a22">${[14,50,86].map(x=>`<rect x="${x}" y="100" width="4" height="${40}"/>`).join('')}</g><path d="M0,140 H110 V150 H0Z" fill="#d8a838"/>`+
+ `<g><circle cx="40" cy="104" r="3.500" fill="#f0c8a0"/><rect x="37" y="107" width="7" height="14" fill="#2a3a6a"/><circle cx="68" cy="104" r="3.500" fill="#f0c8a0"/><rect x="65" y="107" width="7" height="14" fill="#c8402a"/></g><g fill="#c8602a"><rect x="30" y="122" width="22" height="3"/><rect x="60" y="124" width="22" height="3"/></g>`+
+ `<path d="M110,150 Q150,126 180,112 Q210,102 240,106 V150Z" fill="#8a8aa0"/><g fill="#a8a8bc">${[...Array(16)].map((_,i)=>`<ellipse cx="${120+i*8}" cy="${142-i*2.200}" rx="7" ry="3"/>`).join('')}</g>`+
+ `<g fill="#3a3a50"><rect x="150" y="62" width="30" height="40"/><rect x="190" y="70" width="40" height="34"/></g><g fill="#f8d84a"><rect x="156" y="70" width="6" height="8"/><rect x="168" y="70" width="6" height="8"/><rect x="198" y="78" width="6" height="8"/><rect x="212" y="78" width="6" height="8"/></g><g fill="#142a3a"><path d="M130,100 q4,-30 8,0z"/><path d="M142,100 q4,-24 8,0z"/></g>`+frame('#d8c070'));
+add(A,'Bailarinas','Edgar Degas','Degas adorava pintar bailarinas. Esta pintura mostra as meninas se preparando nos bastidores, por volta de 1880.',
+ `<defs>${lg('fl',0,1,[[0,'#b08a58'],[1,'#7a5a34']])}${lg('tu',0,1,[[0,'#fff'],[1,'#f0d8e0']])}</defs><rect width="240" height="150" fill="#d0c0a0"/><rect y="104" width="240" height="46" fill="url(#@fl)"/><g stroke="#8a6a40" stroke-width="1.500">${[...Array(7)].map((_,i)=>`<line x1="0" y1="${108+i*7}" x2="240" y2="${108+i*7}"/>`).join('')}</g>`+
+ `<g fill="#98a878" opacity=".6"><rect x="0" y="0" width="240" height="40"/></g><g fill="#7a8a5a" opacity=".5"><rect x="20" y="0" width="30" height="104"/><rect x="190" y="0" width="30" height="104"/></g>`+
+ [[56,74,0],[104,70,1],[154,76,0],[200,82,1]].map(([x,y,f])=>`<g><ellipse cx="${x}" cy="${y+22}" rx="26" ry="10" fill="url(#@tu)"/><path d="M${x-22},${y+20} Q${x-26},${y+30} ${x-18},${y+32} Q${x},${y+38} ${x+18},${y+32} Q${x+26},${y+30} ${x+22},${y+20}Z" fill="#fff" opacity=".8"/><path d="M${x-8},${y+8} Q${x},${y} ${x+8},${y+8} L${x+10},${y+22} L${x-10},${y+22}Z" fill="${f?'#f4a0b8':'#8aa8e0'}"/><circle cx="${x}" cy="${y-2}" r="6.500" fill="#f0c8a0"/><path d="M${x-7},${y-4} Q${x},${y-14} ${x+7},${y-4} Q${x+2},${y-8} ${x-7},${y-4}Z" fill="#5a3a22"/><path d="M${x-8},${y+8} L${x-(f?18:12)},${y+(f?22:4)}" stroke="#f0c8a0" stroke-width="3" stroke-linecap="round"/><path d="M${x+8},${y+8} L${x+(f?12:18)},${y+(f?4:22)}" stroke="#f0c8a0" stroke-width="3" stroke-linecap="round"/><path d="M${x-6},${y+32} L${x-7},${y+46} M${x+6},${y+32} L${x+7},${y+46}" stroke="#f0c8a0" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="${x-7}" cy="${y+48}" rx="5" ry="2" fill="#f4a0b8"/><ellipse cx="${x+8}" cy="${y+48}" rx="5" ry="2" fill="#f4a0b8"/></g>`).join('')+frame('#8a6a3a'));
+add(A,'A Liberdade Guiando o Povo','Eugène Delacroix','Quadro de Delacroix, de 1830, sobre a Revolução Francesa. A Liberdade ergue a bandeira da França.',
+ `<defs>${lg('sk',0,1,[[0,'#8a8a8a'],[1,'#d8c8a8']])}</defs><rect width="240" height="150" fill="url(#@sk)"/><path d="M0,0 Q60,40 120,20 T240,30 V80 H0Z" fill="#6a6a70" opacity=".6"/><g fill="#8a7a6a" opacity=".6"><rect x="10" y="40" width="30" height="50"/><rect x="190" y="30" width="36" height="60"/><polygon points="80,30 96,14 112,30 112,60 80,60"/></g>`+
+ `<path d="M0,104 Q60,96 120,108 T240,100 V150 H0Z" fill="#5a4a3a"/>`+
+ `<g><path d="M96,110 Q92,70 108,56 L128,56 Q140,70 138,110Z" fill="#e8c860"/><path d="M104,60 Q118,50 132,62 L128,80 Q118,72 108,78Z" fill="#f4ecd8"/><circle cx="118" cy="46" r="8" fill="#f0c8a0"/><path d="M108,44 Q116,32 130,42 L128,40 Q118,34 110,48Z" fill="#c8402a"/><path d="M104,66 L88,36" stroke="#f0c8a0" stroke-width="5" stroke-linecap="round"/><rect x="87" y="2" width="3" height="40" fill="#5a3a22"/><path d="M90,6 L128,10 L124,22 L90,22Z" fill="#fff"/><path d="M90,6 L102,7 L102,22 L90,22Z" fill="#2a3a9a"/><path d="M114,8 L128,10 L124,22 L114,22Z" fill="#c8302a"/><path d="M138,70 L146,72 L128,110" stroke="#4a4a4a" stroke-width="3" fill="none"/></g>`+
+ `<g fill="#3a3a4a"><rect x="40" y="86" width="14" height="30" rx="4"/><rect x="170" y="88" width="14" height="30" rx="4"/><rect x="146" y="96" width="14" height="28" rx="4"/></g><g fill="#f0c8a0"><circle cx="47" cy="80" r="6"/><circle cx="177" cy="82" r="6"/><circle cx="153" cy="90" r="6"/></g><g fill="#2a2a3a"><path d="M40,76 q7,-10 14,0z"/><path d="M170,78 q7,-10 14,0z"/></g>`+
+ `<g fill="#8a2a22"><rect x="60" y="116" width="40" height="8" rx="3" transform="rotate(-6 60 116)"/></g><g fill="#e8e0d0" opacity=".5"><ellipse cx="30" cy="30" rx="30" ry="12"/><ellipse cx="200" cy="20" rx="34" ry="12"/></g>`+frame('#8a6a3a'));
+add(A,'Máscara de Tutancâmon','Egito Antigo','Máscara funerária de ouro do faraó Tutancâmon, feita há mais de 3.300 anos. Foi achada em 1922.',
+ `<defs>${lg('go',1,0,[[0,'#f8dc6a'],[.5,'#e0b030'],[1,'#a87a14']])}</defs><rect width="240" height="150" fill="#1a1428"/><ellipse cx="120" cy="76" rx="90" ry="76" fill="#3a2a50" opacity=".6"/>`+
+ `<path d="M60,150 L50,80 Q44,30 120,14 Q196,30 190,80 L180,150Z" fill="#2a58b8"/>`+
+ `<g fill="#2a58b8" stroke="#f0d050" stroke-width="3">${[0,1,2,3,4,5,6].map(i=>`<line x1="${54+i*0}" y1="${48+i*14}" x2="${72-i*1}" y2="${44+i*14}"/><line x1="${186-i*0}" y1="${48+i*14}" x2="${168+i*1}" y2="${44+i*14}"/>`).join('')}</g>`+
+ `<path d="M80,24 Q120,4 160,24 L152,36 Q120,22 88,36Z" fill="url(#@go)"/><path d="M84,30 Q120,10 156,30" stroke="#2a58b8" stroke-width="4" fill="none"/><path d="M92,40 Q120,28 148,40 L146,52 Q120,40 94,52Z" fill="#2a58b8"/>`+
+ `<path d="M120,10 Q112,2 108,8 Q114,12 120,10Z M120,10 Q128,2 132,8 Q126,12 120,10Z" fill="url(#@go)"/>`+
+ `<path d="M86,52 Q84,100 96,116 Q108,126 120,126 Q132,126 144,116 Q156,100 154,52 Q120,40 86,52Z" fill="url(#@go)"/><path d="M92,58 Q90,90 98,106" stroke="#fff3b0" stroke-width="4" fill="none" opacity=".5"/>`+
+ `<g><path d="M96,70 Q106,64 114,70 Q106,76 96,70Z" fill="#fff"/><path d="M126,70 Q134,64 144,70 Q134,76 126,70Z" fill="#fff"/><circle cx="105" cy="70" r="3.500" fill="#1a1428"/><circle cx="135" cy="70" r="3.500" fill="#1a1428"/><path d="M92,66 Q104,58 116,66 M124,66 Q136,58 148,66 M92,72 L84,78 M148,72 L156,78" stroke="#2a58b8" stroke-width="3.500" fill="none"/></g>`+
+ `<path d="M120,72 L116,92 Q120,96 124,92Z" fill="#c8981e"/><path d="M108,106 Q120,112 132,106 Q120,118 108,106Z" fill="#b8681e"/>`+
+ `<path d="M104,122 L100,150 L140,150 L136,122Z" fill="#2a58b8"/><path d="M110,126 Q120,134 130,126 L132,138 Q120,146 108,138Z" fill="url(#@go)"/><path d="M118,128 V146" stroke="#2a58b8" stroke-width="2"/>`+
+ `<path d="M120,126 L120,150" stroke="#e8c840" stroke-width="3"/><path d="M116,140 L124,140" stroke="#2a58b8" stroke-width="2"/>`);
+
+add(L,'Teatro Amazonas','','Teatro de Manaus, no meio da floresta, inaugurado em 1896, com uma cúpula coberta de azulejos nas cores do Brasil.',
+ bg('#9ad4f0','#e8f6ee')+cloud(40,26)+cloud(196,34,.9)+`<g fill="#2f7a40"><circle cx="14" cy="92" r="26"/><circle cx="226" cy="90" r="28"/><circle cx="40" cy="104" r="20"/></g>`+gr('#c8a888',128)+
+ `<rect x="48" y="70" width="144" height="58" fill="#f0d0a8"/><rect x="48" y="66" width="144" height="6" fill="#d8b488"/><rect x="48" y="122" width="144" height="8" fill="#c8a070"/>`+
+ [...Array(8)].map((_,i)=>`<rect x="${56+i*17.500}" y="78" width="7" height="44" fill="#fbe8cc"/><path d="M${54+i*17.500},124 v-8 h11 v8z" fill="#d8b488"/>`).join('')+
+ `<g fill="#b87a5a">${[...Array(7)].map((_,i)=>`<path d="M${63+i*17.500},78 q5,-9 10,0z"/>`).join('')}</g>`+
+ `<path d="M76,66 Q80,30 120,24 Q160,30 164,66Z" fill="#2a8a4a"/><path d="M76,66 Q80,30 120,24" fill="none"/><g clip-path="inset(0)"><path d="M92,66 Q96,36 120,26 L120,66Z" fill="#f0c820"/><path d="M104,66 Q108,40 120,26 L120,66Z" fill="#2a58b8"/><path d="M148,66 Q144,36 120,26 L120,66Z" fill="#2a8a4a"/><path d="M136,66 Q132,40 120,26 L120,66Z" fill="#f0c820"/></g><path d="M76,66 Q80,30 120,24 Q160,30 164,66" fill="none" stroke="#e8d890" stroke-width="2"/><rect x="118" y="12" width="4" height="14" fill="#d8a82a"/><circle cx="120" cy="11" r="3" fill="#e8c040"/>`+
+ `<path d="M108,128 V104 Q120,92 132,104 V128Z" fill="#7a4a30"/>`);
+add(A,'Guerreiros de Terracota','China Antiga','Exército de milhares de soldados de argila, enterrado há mais de 2.200 anos para proteger o primeiro imperador da China.',
+ `<defs>${lg('bg',0,1,[[0,'#3a2c20'],[1,'#6a5440']])}${lg('cl',1,0,[[0,'#c88a5c'],[1,'#8a5a38']])}</defs><rect width="240" height="150" fill="url(#@bg)"/><g fill="#20160e" opacity=".5"><rect x="0" y="0" width="240" height="22"/></g><g stroke="#2a1c12" stroke-width="3">${[30,90,150,210].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="22"/>`).join('')}</g>`+
+ [[24,0],[66,6],[108,0],[150,6],[192,0]].map(([x,o])=>`<g transform="translate(${x} ${o})"><rect x="0" y="38" width="30" height="94" rx="6" fill="url(#@cl)"/><path d="M-2,62 Q15,74 32,62 L32,90 Q15,100 -2,90Z" fill="#a06a40"/><rect x="2" y="84" width="26" height="6" fill="#7a4a2a"/><rect x="2" y="104" width="26" height="22" fill="#9a6440"/><ellipse cx="15" cy="30" rx="10" ry="12" fill="#d09868"/><path d="M5,24 Q15,10 25,24 Q22,18 15,18 Q8,18 5,24Z" fill="#5a3a22"/><circle cx="15" cy="12" r="4" fill="#5a3a22"/><path d="M10,30 q2,-2 4,0 M17,30 q2,-2 4,0 M12,38 q3,2 6,0" stroke="#5a3a22" stroke-width="1.200" fill="none"/><rect x="-6" y="60" width="9" height="24" rx="4" fill="#c08258"/><rect x="27" y="60" width="9" height="24" rx="4" fill="#c08258"/><rect x="2" y="128" width="26" height="8" fill="#8a5a38"/></g>`).join('')+
+ `<rect y="136" width="240" height="14" fill="#4a3a2a"/>`+frame('#6a4a2a'));
+add(A,'Busto de Nefertiti','Egito Antigo','Escultura de uns 3.400 anos da rainha Nefertiti, famosa por sua beleza. Hoje está num museu de Berlim.',
+ `<defs>${lg('sk',1,0,[[0,'#e8c088'],[.5,'#d09a62'],[1,'#7a4a2a']])}${rg('bg',.5,.4,.8,[[0,'#6a5a7a'],[1,'#241c30']])}${lg('cr',0,1,[[0,'#3a8ab8'],[1,'#1a4a78']])}</defs><rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<path d="M82,150 Q76,118 96,108 L144,108 Q164,118 158,150Z" fill="url(#@sk)"/><path d="M96,112 Q120,130 144,112" stroke="#c0402a" stroke-width="5" fill="none"/><path d="M98,120 Q120,140 142,120" stroke="#3a8ab8" stroke-width="4" fill="none"/><path d="M100,128 Q120,148 140,128" stroke="#e8c040" stroke-width="3" fill="none"/>`+
+ `<rect x="108" y="88" width="24" height="24" fill="url(#@sk)"/>`+
+ `<path d="M78,40 Q76,6 120,4 Q164,6 162,40 L156,52 L84,52Z" fill="url(#@cr)"/><path d="M84,52 L156,52 L158,44 L82,44Z" fill="#e8c040"/><path d="M82,44 L158,44" stroke="#c0402a" stroke-width="2"/><path d="M120,4 Q130,10 128,30 M110,6 Q108,20 112,34" stroke="#5aaad8" stroke-width="2" fill="none" opacity=".6"/>`+
+ `<ellipse cx="120" cy="72" rx="26" ry="32" fill="url(#@sk)"/><path d="M96,52 Q120,44 144,52 L142,56 Q120,50 98,56Z" fill="#e8c040"/>`+
+ `<path d="M102,64 Q110,58 118,64 Q110,68 102,64Z" fill="#f4e8d0"/><circle cx="110" cy="64" r="2.800" fill="#1a1010"/><path d="M122,64 Q130,58 138,64 Q130,68 122,64Z" fill="#f4e8d0"/><circle cx="130" cy="64" r="2.800" fill="#1a1010"/><path d="M98,62 Q108,54 120,62 M120,62 Q132,54 142,62" stroke="#1a1010" stroke-width="2.200" fill="none"/>`+
+ `<path d="M120,66 L117,80 Q120,84 125,80" stroke="#a0683e" stroke-width="1.500" fill="none"/><path d="M108,92 Q120,98 132,92 Q120,104 108,92Z" fill="#b8503e"/><path d="M108,92 Q120,95 132,92" stroke="#7a2a22" stroke-width="1" fill="none"/>`+frame('#6a5a7a'));
+add(A,'A Primeira Missa no Brasil','Victor Meirelles','Quadro de Victor Meirelles, de 1861, que mostra a primeira missa rezada no Brasil, em 1500, perto da praia.',
+ `<defs>${lg('sk',0,1,[[0,'#8ac0e8'],[1,'#e8f0f0']])}</defs><rect width="240" height="150" fill="url(#@sk)"/><path d="M0,70 Q40,40 80,66 Q120,36 160,62 Q200,40 240,64 V96 H0Z" fill="#3f8a4a"/><g fill="#2f6a3a"><circle cx="30" cy="60" r="16"/><circle cx="100" cy="56" r="14"/><circle cx="190" cy="58" r="16"/></g>`+
+ `<rect y="96" width="240" height="54" fill="#e0c890"/><path d="M0,100 Q60,96 120,102 T240,98" stroke="#c8a870" stroke-width="2" fill="none"/>`+
+ `<rect x="116" y="24" width="4" height="64" fill="#7a4a22"/><rect x="104" y="36" width="28" height="4" fill="#7a4a22"/><rect x="108" y="86" width="16" height="10" fill="#d8d0c0"/>`+
+ `<g><path d="M102,126 Q100,100 114,96 L126,96 Q138,100 134,126Z" fill="#f4f0e4"/><path d="M110,98 Q118,94 126,98 L124,110 Q118,106 112,110Z" fill="#c8a22a"/><circle cx="118" cy="90" r="5.500" fill="#f0c8a0"/><path d="M112,88 Q118,80 124,88 Q118,84 112,88Z" fill="#5a3a22"/></g>`+
+ `<g fill="#3a2a22">${[20,44,66,150,174,200,222].map((x,i)=>`<rect x="${x}" y="${104+i%2*6}" width="12" height="${26-i%2*4}" rx="4" fill="${['#c8402a','#2a58a8','#8a6a2a','#c8402a','#2a58a8','#8a6a2a','#6a3a3a'][i]}"/><circle cx="${x+6}" cy="${100+i%2*6}" r="5" fill="#e8b890"/>`).join('')}</g>`+
+ `<g fill="#b87a4a">${[10,34,56,164,188,214].map((x,i)=>`<circle cx="${x}" cy="${120+i%3*4}" r="5.500"/><rect x="${x-5}" y="${125+i%3*4}" width="10" height="14" rx="4"/>`).join('')}</g>`+
+ `<g><path d="M20,36 L52,36 L48,50 L24,50Z" fill="#f4f0e4"/><rect x="35" y="14" width="2" height="26" fill="#6a4a2a"/><path d="M37,16 L52,28 L37,32Z" fill="#fff"/><path d="M180,40 L216,40 L212,54 L184,54Z" fill="#f4f0e4"/><rect x="197" y="18" width="2" height="26" fill="#6a4a2a"/><path d="M199,20 L214,32 L199,36Z" fill="#fff"/><path d="M0,54 H240" stroke="#5a98c0" stroke-width="3" opacity=".0"/></g>`+frame('#7a5a28'));
+add(A,'Chuva, Vapor e Velocidade','J. M. W. Turner','Turner pintou, em 1844, um trem a vapor cruzando uma ponte sob a chuva. Tudo parece misturado em névoa e luz.',
+ `<defs>${lg('sk',0,1,[[0,'#8a9aa8'],[.5,'#e8d8a8'],[1,'#c8a870']])}${rg('sn',.7,.45,.5,[[0,'#fff6d0',.9],[1,'#fff6d0',0]])}</defs><rect width="240" height="150" fill="url(#@sk)"/><ellipse cx="170" cy="62" rx="70" ry="40" fill="url(#@sn)"/>`+
+ `<g stroke-linecap="round" fill="none" opacity=".6"><path d="M-4,30 Q60,10 130,34 T244,28" stroke="#6a7a88" stroke-width="12"/><path d="M-4,56 Q60,40 130,60 T244,52" stroke="#b8a888" stroke-width="10"/><path d="M-4,84 Q60,70 130,88 T244,80" stroke="#d8b878" stroke-width="12"/></g>`+
+ `<path d="M0,120 Q60,110 120,122 T240,116 V150 H0Z" fill="#5a6a5a"/><path d="M0,132 Q60,126 120,134 T240,130" stroke="#7a8a7a" stroke-width="6" fill="none"/>`+
+ `<g fill="#3a3a3a"><path d="M0,104 L240,92 L240,98 L0,110Z"/>${[...Array(8)].map((_,i)=>`<path d="M${i*34},${106-i*1.700} q14,26 28,0" stroke="#3a3a3a" stroke-width="4" fill="none"/>`).join('')}</g>`+
+ `<g><rect x="108" y="76" width="44" height="18" rx="3" fill="#1a1a1a" transform="rotate(-4 108 76)"/><rect x="120" y="66" width="10" height="12" fill="#1a1a1a"/><circle cx="148" cy="86" r="7" fill="#ffc640" opacity=".8"/><circle cx="120" cy="96" r="5" fill="#2a2a2a" transform="rotate(-4 120 96)"/><circle cx="136" cy="94" r="5" fill="#2a2a2a"/></g>`+
+ `<g fill="#fff" opacity=".7"><ellipse cx="120" cy="56" rx="20" ry="10"/><ellipse cx="100" cy="48" rx="16" ry="8"/><ellipse cx="82" cy="44" rx="14" ry="7"/></g>`+
+ `<g stroke="#fff" stroke-width="1" opacity=".3">${[...Array(24)].map((_,i)=>`<line x1="${i*11}" y1="0" x2="${i*11-12}" y2="150"/>`).join('')}</g>`+frame('#7a5a28'));
+add(A,'A Escola de Atenas','Rafael','Afresco de Rafael, de cerca de 1510, no Vaticano. Reúne grandes filósofos da Grécia Antiga, como Platão e Aristóteles.',
+ `<defs>${lg('wl',0,1,[[0,'#cdbf9a'],[1,'#e8dcbc']])}${lg('fl',0,1,[[0,'#c8b890'],[1,'#a89870']])}</defs><rect width="240" height="150" fill="url(#@wl)"/>`+
+ `<path d="M40,150 V40 Q120,-14 200,40 V150Z" fill="#9ac4e0"/><path d="M0,0 Q60,-4 90,30 V80 H0Z" fill="#c8b88e"/><path d="M240,0 Q180,-4 150,30 V80 H240Z" fill="#c8b88e"/>`+
+ `<g stroke="#a89870" stroke-width="2" fill="none"><path d="M40,60 Q120,10 200,60"/><path d="M60,70 Q120,34 180,70"/><path d="M84,78 Q120,56 156,78"/></g>`+
+ `<g fill="#b8a880"><rect x="30" y="40" width="18" height="110"/><rect x="192" y="40" width="18" height="110"/><rect x="72" y="70" width="12" height="80"/><rect x="156" y="70" width="12" height="80"/></g>`+
+ `<g fill="#8a7a5a"><rect x="8" y="50" width="22" height="30" rx="3"/><rect x="210" y="50" width="22" height="30" rx="3"/></g>`+
+ `<polygon points="0,150 240,150 220,112 20,112" fill="url(#@fl)"/><g stroke="#8a7a5a" stroke-width="1.500"><line x1="20" y1="112" x2="0" y2="150"/><line x1="220" y1="112" x2="240" y2="150"/><line x1="120" y1="112" x2="120" y2="150"/><line x1="70" y1="112" x2="60" y2="150"/><line x1="170" y1="112" x2="180" y2="150"/></g>`+
+ `<rect x="60" y="96" width="120" height="16" fill="#d8c8a0"/><rect x="50" y="108" width="140" height="6" fill="#c8b888"/>`+
+ `<g><rect x="96" y="66" width="12" height="32" rx="4" fill="#c8402a"/><circle cx="102" cy="60" r="5.500" fill="#f0c8a0"/><path d="M96,58 Q102,48 108,58 Q102,52 96,58Z" fill="#e8e8e8"/><path d="M108,70 L116,58" stroke="#f0c8a0" stroke-width="3.500" stroke-linecap="round"/><rect x="132" y="66" width="12" height="32" rx="4" fill="#2a58a8"/><circle cx="138" cy="60" r="5.500" fill="#f0c8a0"/><path d="M132,58 Q138,50 144,58 Q138,54 132,58Z" fill="#7a5a3a"/><rect x="134" y="76" width="10" height="7" fill="#c8402a"/><path d="M130,70 L122,74" stroke="#f0c8a0" stroke-width="3.500" stroke-linecap="round"/></g>`+
+ [[24,'#a8442a'],[40,'#6a8a3a'],[56,'#c8963a'],[184,'#7a3a6a'],[200,'#3a7a7a'],[216,'#2f5a8a'],[150,'#6a4a2a'],[84,'#8a4a2a']].map(([x,c],i)=>`<rect x="${x-5}" y="${102+i%3*4}" width="10" height="${26-i%3*4}" rx="4" fill="${c}"/><circle cx="${x}" cy="${98+i%3*4}" r="5" fill="#e8b890"/>`).join('')+frame('#8a6a3a'));
+add(A,'Autorretrato de Van Gogh','Vincent van Gogh','Van Gogh fez dezenas de autorretratos. Neste, de 1889, o fundo azul-esverdeado gira em pinceladas ao redor do rosto.',
+ `<defs>${rg('sk',.4,.4,.8,[[0,'#f0d0a0'],[1,'#c89868']])}${lg('bg',0,1,[[0,'#4aa0b0'],[1,'#2a7a90']])}</defs><rect width="240" height="150" fill="url(#@bg)"/>`+
+ `<g stroke-linecap="round" fill="none" stroke-width="5">${[...Array(10)].map((_,i)=>`<path d="M${-10+i*6},${20+i*12} Q60,${4+i*12} 120,${20+i*12} T250,${16+i*12}" stroke="${['#6ac0c8','#2a6a84','#8ad0d0','#3a8a9a'][i%4]}" opacity=".7"/>`).join('')}</g>`+
+ `<path d="M40,150 Q44,112 90,104 L150,104 Q196,112 200,150Z" fill="#3a5aa0"/><path d="M60,150 Q64,122 96,112" stroke="#6a8ad8" stroke-width="3" fill="none"/><path d="M100,104 L120,130 L140,104Z" fill="#f4f0e0"/>`+
+ `<rect x="108" y="88" width="24" height="22" fill="url(#@sk)"/>`+
+ `<ellipse cx="120" cy="64" rx="28" ry="34" fill="url(#@sk)"/><path d="M92,60 Q92,26 120,24 Q148,26 148,60 Q140,42 120,42 Q100,42 92,60Z" fill="#d8641e"/><path d="M92,60 Q88,86 100,98 Q120,112 140,98 Q152,86 148,60 Q146,82 120,92 Q94,82 92,60Z" fill="#d8641e"/><path d="M98,84 Q120,98 142,84 Q120,104 98,84Z" fill="#c8501a"/>`+
+ `<path d="M104,62 Q110,57 117,62 Q110,66 104,62Z" fill="#f4f0d0"/><circle cx="110.500" cy="62" r="2.800" fill="#2a6a60"/><path d="M123,62 Q130,57 137,62 Q130,66 123,62Z" fill="#f4f0d0"/><circle cx="129.500" cy="62" r="2.800" fill="#2a6a60"/><path d="M101,56 Q110,50 118,55 M122,55 Q130,50 139,56" stroke="#c8501a" stroke-width="3" fill="none"/>`+
+ `<path d="M120,64 L116,78 Q120,82 126,78" stroke="#a87048" stroke-width="1.500" fill="none"/><path d="M110,88 Q120,92 130,88" stroke="#7a3a2a" stroke-width="2" fill="none"/>`+
+ `<path d="M84,34 Q120,10 156,34 L152,26 Q120,4 88,26Z" fill="#e8c040"/>`+frame('#8a5a1a'));
+
+
 return {L,A,all:[...L.map(x=>({...x,t:'l'})),...A.map(x=>({...x,t:'a'}))]}})();
 
 // ===== Cinema do mundo =====
 (()=>{
-const ART=CINE_ART.all,box=$('cineBox'),W=280,H=175,PITCH=294,N=10;
+const ART=CINE_ART.all,box=$('cineBox'),W=280,H=175,PITCH=294;
 let g=null,raf=0,uid=0;
 const svgTile=(it,i)=>`<svg x="${i*PITCH}" y="0" width="${W}" height="${H}" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice">${it.d.replace(/@/g,'q'+(uid++))}</svg>`;
 const scene=()=>`<svg class="cineSvg" viewBox="0 0 360 440" role="img" aria-label="Cinema: a Estrela pintadinha, a Chiquinha e a pequena Lua, sentadas de costas, olhando o telão. No canto, um hamster corre na roda.">
@@ -1851,17 +2147,17 @@ const scene=()=>`<svg class="cineSvg" viewBox="0 0 360 440" role="img" aria-labe
 const bar=()=>{const t=el('p',undefined,'cineTop');t.id='cineTop';return t};
 const stopAnim=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
 const ease=u=>1-Math.pow(1-u,3);
+function best(n){try{return +localStorage.getItem('zoop-cine-'+n)||0}catch(e){return 0}}
 function home(){stopAnim();g=null;box.replaceChildren();
  const e=el('div','🎬','sbem sbbig');e.setAttribute('aria-hidden','true');
  const row=el('div',undefined,'cats');
- const b1=el('button');b1.append(el('strong','Começar o filme'),el('small','10 imagens para adivinhar'));b1.onclick=start;
- const b2=el('button');b2.append(el('strong','Ver as '+ART.length+' imagens'),el('small','conheça cada uma'));b2.onclick=gallery;
- row.append(b1,b2);
- box.append(e,el('h2','Cinema do mundo'),el('p','A Chiquinha estava sozinha no app, então convidou duas amigas para irem ao cinema: a Estrela, pintadinha de preto e branco, a maior de todas, e a pequena e branquinha Lua!'),el('p','As três sentaram de frente para o telão, onde vão passando, uma atrás da outra, imagens de lugares e obras de arte famosos do mundo. No canto, o hamster corre na roda e faz o filme girar. Quando ele para, a Chiquinha pergunta: que lugar é esse? Ajude as amigas a descobrir o nome certo entre três opções!'),el('p','São '+ART.length+' imagens: maravilhas do mundo, monumentos, paisagens e pinturas famosas. Mais pra frente, a Estrela e a Lua voltam em outras aventuras.'),row)}
+ for(const[t,s,n]of[['Filme curto','10 imagens',10],['Maratona','20 imagens',20]]){const b=el('button');b.append(el('strong',t),el('small',s+(best(n)?' · recorde '+best(n):'')));b.onclick=()=>start(n);row.append(b)}
+ const b2=el('button');b2.append(el('strong','Ver as '+ART.length+' imagens'),el('small','conheça cada uma'));b2.onclick=gallery;b2.style.gridColumn='span 2';row.append(b2);
+ box.append(e,el('h2','Cinema do mundo'),el('p','Sozinha no app, a Chiquinha chamou duas amigas para o cinema: a Estrela, a grandona malhada, e a pequena Lua! Ajude as três a descobrir que lugar ou obra é essa. Em breve, elas voltam em novas aventuras.'),row)}
 function gallery(){stopAnim();box.replaceChildren();const t=el('h2','As '+ART.length+' imagens');const lst=el('div',undefined,'cineGal');
  ART.forEach((it,i)=>{const c=el('div',undefined,'cineCard');c.innerHTML=`<svg viewBox="0 0 240 150" aria-hidden="true">${it.d.replace(/@/g,'z'+i)}</svg>`;c.append(el('strong',it.n),el('small',it.by||'Lugar famoso'),el('p',it.f));lst.append(c)});
  const bk=el('button','Voltar');bk.onclick=home;box.append(t,lst,bk)}
-function start(){const deck=sh(ART.slice()).slice(0,N);g={deck,i:0,score:0,cur:null,busy:false};round()}
+function start(n){const deck=sh(ART.slice()).slice(0,n);g={N:n,deck,i:0,score:0,streak:0,top:0,cur:null,busy:false};round()}
 function round(){stopAnim();const tgt=g.deck[g.i];
  if(!g.cur)g.cur=sh(ART.filter(x=>x!==tgt))[0];
  const mid=[];let last=g.cur;for(let k=0;k<7;k++){const c=sh(ART.filter(x=>x!==tgt&&x!==last))[0];mid.push(c);last=c}
@@ -1881,34 +2177,37 @@ function round(){stopAnim();const tgt=g.deck[g.i];
  raf=requestAnimationFrame(step)}
 function setBelt(o){g.off=o;const b=$('cineBelt');if(!b)return;b.setAttribute('transform','translate('+(40-o)+' 24)');
  $('cineWheel').setAttribute('transform','rotate('+(-o*.9)+' 322 380)')}
-function updTop(){$('cineTop').textContent='Imagem '+(g.i+1)+' de '+N+'  ·  Acertos: '+g.score}
+function updTop(){$('cineTop').textContent='Imagem '+(g.i+1)+' de '+g.N+'  ·  Acertos: '+g.score+(g.streak>=2?'  ·  🔥 '+g.streak+' seguidos':'')}
 function arrive(tgt){const h=$('cineHam');h.classList.remove('cineRun');
  $('cineBub').setAttribute('visibility','visible');
  const others=sh(ART.filter(x=>x.t===tgt.t&&x!==tgt)).slice(0,2),all=sh([tgt,...others]);
  $('cineQ').hidden=false;const o=$('cineOpts');o.hidden=false;o.replaceChildren();
  all.forEach(it=>{const b=el('button',it.n);b.type='button';b.onclick=()=>answer(it,tgt,all,o);o.append(b)});
  o.firstChild.focus({preventScroll:true})}
-function answer(pick,tgt,all,o){if(g.answered)return;g.answered=true;const ok=pick===tgt;if(ok)g.score++;updTop();
+function answer(pick,tgt,all,o){if(g.answered)return;g.answered=true;const ok=pick===tgt;if(ok){g.score++;g.streak++;g.top=Math.max(g.top,g.streak)}else g.streak=0;updTop();[$('cineE'),$('cineC'),$('cineL')].forEach((n,k)=>{n.setAttribute('class',ok?'cineYay':'cineHmm');n.style.animationDelay=(k*.08)+'s'});
  [...o.children].forEach((b,i)=>{b.disabled=true;if(all[i]===tgt)b.classList.add('ok');else if(all[i]===pick)b.classList.add('no')});
  $('cineBubT').textContent=ok?'😍':'🤔';$('cineBubT').setAttribute('font-size','22');
  const fb=$('cineFb');fb.replaceChildren();
  fb.append(el('strong',(ok?'Isso mesmo! ':'Quase! ')+'Era: '+tgt.n+(tgt.by?' ('+tgt.by+')':'')),el('p',tgt.f));
- const last=g.i>=N-1,nx=el('button',last?'Ver resultado':'Próxima imagem');nx.onclick=()=>{g.cur=tgt;g.i++;last?result():round()};fb.append(nx);nx.focus({preventScroll:true})}
-function result(){stopAnim();box.replaceChildren();const s=g.score;
- const msg=s>=9?'Você é craque em cultura geral!':s>=6?'Mandou muito bem!':s>=3?'Bom começo! Assista de novo para aprender mais.':'O filme está só começando. Tente de novo!';
- const e=el('div','🎬','sbem sbbig');e.setAttribute('aria-hidden','true');
+ const last=g.i>=g.N-1,nx=el('button',last?'Ver resultado':'Próxima imagem');nx.onclick=()=>{g.cur=tgt;g.i++;last?result():round()};fb.append(nx);nx.focus({preventScroll:true})}
+function result(){stopAnim();box.replaceChildren();const s=g.score,N=g.N,old=best(N),nova=s>old;if(nova){try{localStorage.setItem('zoop-cine-'+N,s)}catch(e){}}
+ const r=s/N,stars=r>=.9?3:r>=.6?2:r>=.3?1:0;
+ const msg=r>=.9?'Você é craque em cultura geral!':r>=.6?'Mandou muito bem!':r>=.3?'Bom começo! Assista de novo para aprender mais.':'O filme está só começando. Tente de novo!';
+ const e=el('div','⭐'.repeat(stars)+'☆'.repeat(3-stars),'sbem sbbig');e.setAttribute('aria-label',stars+' de 3 estrelas');
  const row=el('div',undefined,'cats');
- const a=el('button','Jogar de novo');a.onclick=start;
+ const a=el('button','Jogar de novo');a.onclick=()=>start(N);
  const c=el('button','Compartilhar');c.onclick=()=>{const text='Acertei '+s+' de '+N+' no Cinema do Mundo do Zoop! 🎬 Jogos, desafios, cultura e curiosidades pra você e sua turma.';
   const fb=()=>{try{navigator.clipboard.writeText(text+' '+URL_ZOOP).then(()=>c.textContent='Copiado!')}catch(x){c.textContent='Não consegui copiar'}};
   if(navigator.share)navigator.share({title:'Zoop! Cinema do mundo',text,url:URL_ZOOP}).catch(x=>{if(x.name!=='AbortError')fb()});else fb()};
  row.append(a,c);const bk=el('button','Voltar ao Cinema');bk.onclick=home;
- box.append(e,el('h2','Você acertou '+s+' de '+N+'!'),el('p',msg),row,bk)}
+ box.append(e,el('h2','Você acertou '+s+' de '+N+'!'),el('p',msg+(nova&&s>0?' Novo recorde! 🏆':'')+(g.top>=3?' Sua melhor sequência: '+g.top+'.':'')),row,bk)}
 window.zCine=home;home();
 })();
 
 
-(()=>{const M=[['♟️','Xadrez','a dois no celular',()=>tab('chess')],['🎵','Cantigas','60 cantigas e quiz',()=>$('goSing').click()],['🐶','Chiquinha na Bike','11 fases de aventura',()=>$('goCan').click()],['🤔','Você prefere?','dilemas para votar',()=>$('goPf').click()],['🕵️','Agência Zoop','30 casos de detetive',()=>$('goAg').click()],['🌎','Globo','gire e conheça países',()=>tab('world')],['📜','História','linha do tempo',()=>tab('hist')],['💡','Você sabia?','154 curiosidades',()=>$('goSab').click()],['🎬','Cinema do mundo','adivinhe 50 obras e lugares',()=>{zCine();tab('cine')}],['🌐','Tradutor','frases em 10 idiomas',()=>$('goTrad').click()],['🎨','Desenhe e pinte','50 desenhos e folha livre',()=>tab('color')],['📚','Memórias','brincadeiras de antigamente',()=>tab('mem')],['📸','A galera','mostre sua turma',()=>tab('crowd')],['✉️','Sugerir','qual jogo falta?',()=>tab('sug')]];
+
+
+(()=>{const M=[['♟️','Xadrez','a dois no celular',()=>tab('chess')],['🎵','Cantigas','60 cantigas e quiz',()=>$('goSing').click()],['🐶','Chiquinha na Bike','11 fases de aventura',()=>$('goCan').click()],['🤔','Você prefere?','dilemas para votar',()=>$('goPf').click()],['🕵️','Agência Zoop','30 casos de detetive',()=>$('goAg').click()],['🌎','Globo','gire e conheça países',()=>tab('world')],['📜','História','linha do tempo',()=>tab('hist')],['💡','Você sabia?','154 curiosidades',()=>$('goSab').click()],['🎬','Cinema do mundo','adivinhe 70 obras e lugares',()=>{zCine();tab('cine')}],['🌐','Tradutor','frases em 10 idiomas',()=>$('goTrad').click()],['🎨','Desenhe e pinte','50 desenhos e folha livre',()=>tab('color')],['📚','Memórias','brincadeiras de antigamente',()=>tab('mem')],['📸','A galera','mostre sua turma',()=>tab('crowd')],['✉️','Sugerir','qual jogo falta?',()=>tab('sug')]];
  for(const[e,t,sub,f]of M){const b=el('button');b.type='button';b.append(el('span',e,'sbem'),el('span'));b.lastChild.append(el('strong',t),el('small',sub));b.onclick=f;$('menu').append(b)}})();
 // Tradutor: frases e cultura do Brasil em 10 idiomas (textos escritos por IA; revisão por falantes nativos é recomendada)
 const TL=[['en','English','en-US'],['es','Español','es-ES'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['de','Deutsch','de-DE'],['ja','日本語','ja-JP'],['zh','中文','zh-CN'],['ko','한국어','ko-KR'],['ru','Русский','ru-RU'],['ar','العربية','ar-SA']];
