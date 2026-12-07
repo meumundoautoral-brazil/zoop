@@ -25,6 +25,7 @@
 .dz.hit .dzs{animation:dzHit .3s ease-out}@keyframes dzHit{0%{transform:rotate(12deg) scale(1)}45%{transform:rotate(6deg) scale(.82)}100%{transform:rotate(12deg) scale(1)}}
 .hint{text-align:center;font-weight:900;font-size:.9rem;color:var(--brown);margin:2px 0 -6px}
 @media (prefers-reduced-motion:reduce){.dz.hit .dzs{animation:none}}
+.cnx.cnxon{display:inline-block}
 </style></head><body>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:wght@400;700;900&display=swap">
@@ -404,9 +405,17 @@ let cnLt=null;const CLT=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e2
 function cnLetter(){if(!cn.carry){if(cnLt){cnLt.remove();cnLt=null}return}
  if(!cnLt){cnLt=el('span',cn.carry.ch,'cnl');cnLt.style.color=cn.carry.c;document.body.append(cnLt)}
  const mx=cn.dir>0?cn.x+58:cn.x-8;cnLt.style.transform='translate('+Math.round(mx)+'px,'+Math.round(cn.y+10+Math.sin(performance.now()/120)*2)+'px) rotate('+(cn.dir>0?14:-14)+'deg)'}
-function cnDrop(){if(!cn.carry)return;const d=el('span',cn.carry.ch,'cnl drop');d.style.color=cn.carry.c;d.style.left=(cn.dir>0?cn.x+58:cn.x-8)+'px';d.style.top=(cn.y+10)+'px';document.body.append(d);setTimeout(()=>d.remove(),2200);cn.carry=null;cnLetter()}
-function cnCarryStart(t){cn.carry={ch:'ZOOP!ABCDEFGHILMNRSTUV'[Math.random()*22|0],c:CLT[Math.random()*6|0],until:t+6500+Math.random()*3000};cn.until=cn.carry.until+800;cnSay(cn.x,cn.y,'Hmm!')}
-function cnTugEnd(){const pl=cn.plan;if(pl&&pl.el){pl.el.classList.remove('boing');pl.el.style.transform='';pl.el.style.transformOrigin=''}cn.plan=null;cn.sc=1;if(cn.carry){cn.carry=null;cnLetter()}cnEl.style.zIndex=60;cnEl.style.overflow='';cnSet('walk')}
+function cnDrop(){if(!cn.carry)return;const d=el('span',cn.carry.ch,'cnl drop');d.style.color=cn.carry.c;d.style.left=(cn.dir>0?cn.x+58:cn.x-8)+'px';d.style.top=(cn.y+10)+'px';document.body.append(d);const src=cn.carry.src;setTimeout(()=>{d.remove();cnUnbite(src)},2200);cn.carry=null;cnLetter()}
+function cnUnbite(sp){if(!sp||!sp.isConnected)return;const p=sp.parentNode,t=document.createTextNode(sp.textContent);sp.replaceWith(t);p.normalize()}
+function cnPickLetter(){const sel='#home h1,#home .hint,.dz strong,.dz small,#menu button strong,#filters button span,#cats button b,h2,.lead,.card strong';
+ const els=[...document.querySelectorAll(sel)].filter(e=>{const q=e.getBoundingClientRect();return q.width>20&&q.height>8&&q.top>12&&q.bottom<innerHeight-90&&q.left>=0&&q.right<=innerWidth&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden'});
+ for(let k=0;k<8&&els.length;k++){const e=els[Math.random()*els.length|0],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())if(/[A-Za-zÀ-ÿ]{3}/.test(n.nodeValue))ns.push(n);
+  if(!ns.length)continue;const nd=ns[Math.random()*ns.length|0],v=nd.nodeValue,ix=[];for(let i=0;i<v.length;i++)if(/[A-Za-zÀ-ÿ]/.test(v[i]))ix.push(i);
+  const i=ix[Math.random()*ix.length|0],r=document.createRange();r.setStart(nd,i);r.setEnd(nd,i+1);const q=r.getBoundingClientRect();if(q.width<4||q.height<8)continue;
+  const sp=document.createElement('span');sp.className='cnx';sp.textContent=v[i];r.deleteContents();r.insertNode(sp);return{sp,q:sp.getBoundingClientRect()}}
+ return null}
+function cnCarryStart(t){const T=cnPickLetter();if(!T){cnSet('dig');cn.until=t+1700;cnHole(cn.x,cn.y);cnBeh();return}cnPlanStart({k:'bite',ph:'go',el:T.sp,L:T.q.left>110,ok:Math.random()<.65,end:0})}
+function cnTugEnd(){const pl=cn.plan;if(pl&&pl.el){pl.el.classList.remove('boing');pl.el.style.transform='';pl.el.style.transformOrigin=''}cn.plan=null;cn.sc=1;if(pl&&pl.k==='bite'&&pl.el&&!(cn.carry&&cn.carry.src===pl.el))cnUnbite(pl.el);if(cn.carry){cnUnbite(cn.carry.src);cn.carry=null;cnLetter()}cnEl.style.zIndex=60;cnEl.style.overflow='';cnSet('walk')}
 function cnPlanStart(pl){cn.plan=pl;cnEl.style.zIndex=60;cnSet('walk')}
 function cnTugStart(b){const q=b.getBoundingClientRect(),L=q.left>110;b.style.setProperty('--d',L?-1:1);cnPlanStart({k:'tug',el:b,ph:'go',L,end:0,mv:0})}
 function cnClimbable(b){const q=b.getBoundingClientRect();return q.height>=44&&q.width>=100}
@@ -425,6 +434,15 @@ function cnPlan(t,dt){const pl=cn.plan,b=pl.el;
    b.style.transform='scaleX('+(1+pl.mv/pl.w+Math.sin(t/45)*.012)+')';
    if(t-pl.t0>2000){b.style.transform='';b.classList.add('boing');setTimeout(()=>b.classList.remove('boing'),600);cnSet('tumble');cnSay(cn.x,cn.y,'Ui!');pl.ph='tumble';pl.end=t+600}}
   else if(pl.ph==='tumble'){if(t>pl.end){b.style.transformOrigin='';pl.ph='back';cn.dir=Math.random()<.5?1:-1;cnSet('walk')}}
+  else{if(my-cn.y<=sp){cn.y=my;cnDone(t)}else cn.y+=sp}}
+ else if(pl.k==='bite'){if(cn.carry)cnLetter();
+  if(pl.ph==='go'){const q=b.getBoundingClientRect(),tx=pl.L?q.left-60:q.right+10,ty=q.top+q.height/2-30;
+   if(cnStep(tx,ty,sp)){cn.dir=pl.L?1:-1;cnSet('tug');pl.ph='pull';pl.t0=t;b.classList.add('cnxon')}}
+  else if(pl.ph==='pull'){const k=Math.min(1,(t-pl.t0)/1400);cn.x-=cn.dir*14*dt;b.style.transform='translateX('+(-cn.dir*k*9)+'px) rotate('+Math.sin(t/38)*(6+k*10)+'deg)';
+   if(k>=1){b.style.transform='';b.classList.remove('cnxon');
+    if(pl.ok){b.style.visibility='hidden';cn.carry={ch:b.textContent,c:getComputedStyle(b).color,until:t+5500+Math.random()*2500,src:b};cnSay(cn.x,cn.y,'Peguei!');cnSet('walk');pl.ph='back';pl.el=null}
+    else{cnUnbite(b);pl.el=null;cnSet('tumble');cnSay(cn.x,cn.y,'Ué!');pl.ph='tumble';pl.end=t+600}}}
+  else if(pl.ph==='tumble'){if(t>pl.end){pl.ph='back';cn.dir=Math.random()<.5?1:-1;cnSet('walk')}}
   else{if(my-cn.y<=sp){cn.y=my;cnDone(t)}else cn.y+=sp}}
  else if(pl.k==='climb'){const q=b.getBoundingClientRect();
   if(pl.ph==='go'){const tx=pl.L?q.left-62:q.right-10,ty=q.bottom-30;
